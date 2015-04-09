@@ -1,0 +1,6 @@
+DirectXMesh, a shared source library for performing various geometry content processing operations including generating normals and tangent frames, triangle adjacency computations, and vertex cache optimization.
+
+See this [blog post](http://blogs.msdn.com/b/chuckw/archive/2014/06/27/directxmesh.aspx) for an overview
+
+# CodePlex
+DirectXMesh is hosted on [CodePlex](http://go.microsoft.com/fwlink/?LinkID=324981). See that website for documentation, issues tracking, and discussions.

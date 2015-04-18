@@ -9,15 +9,16 @@ All the functions in the library are in the **DirectX** C++ namespace.
 # Adding to a VS solution
 In your application's solution, right-click on the Solution and use "Add \ Existing Project..." to add the appropriate .vcxproj file to your solution.
 
-* DirectXMesh_Desktop_2015 is for Windows desktop applications building with VS 2015. 
-* DirectXMesh_Desktop_2013 is for Windows desktop applications building with VS 2013 Express for Desktop, VS 2013 Community, VS 2013 Professional or higher. 
-* DirectXMesh_Desktop_2012 is for Windows desktop applications building with VS 2012 Express for Desktop, VS 2012 Professional or higher 
-* DirectXMesh_Desktop_2010 is for Windows desktop applications building with VS 2010 using the Windows 8.1 SDK 
-* DirectXMesh_Windows81 is for Windows Store apps building with VS 2013 targeting Windows 8.1 
-* DirectXMesh_Windows8 is for Windows Store apps building with VS 2012 targeting Windows 8 
-* DirectXMesh_WindowsPhone81 is for Windows phone 8.1 apps building with VS 2013 Update 2 or later. 
-* DirectXMesh_XboxOneXDK is for Xbox One exclusive applications building with VS 2012 using the Xbox One XDK 
-* DirectXMesh_XboxOneADK is for Xbox One hub apps building with VS 2012 using the Xbox One ADK
+* _DirectXMesh_Desktop_2015_ is for Windows desktop applications building with VS 2015. 
+* _DirectXMesh_Desktop_2013_ is for Windows desktop applications building with VS 2013 Express for Desktop, VS 2013 Community, VS 2013 Professional or higher. 
+* _DirectXMesh_Desktop_2012_ is for Windows desktop applications building with VS 2012 Express for Desktop, VS 2012 Professional or higher 
+* _DirectXMesh_Desktop_2010_ is for Windows desktop applications building with VS 2010 using the Windows 8.1 SDK 
+* _DirectXMesh_Windows10_ is for universal Windows apps building with VS 2015 targeting Windows  10
+* _DirectXMesh_Windows81_ is for Windows Store apps building with VS 2013 targeting Windows 8.1 
+* _DirectXMesh_Windows8_ is for Windows Store apps building with VS 2012 targeting Windows 8 
+* _DirectXMesh_WindowsPhone81_ is for Windows phone 8.1 apps building with VS 2013 Update 2 or later. 
+* _DirectXMesh_XboxOneXDK_ is for Xbox One exclusive applications building with VS 2012 using the Xbox One XDK 
+* _DirectXMesh_XboxOneADK_ is for Xbox One hub apps building with VS 2012 using the Xbox One ADK
 
 In your application's project, right-click on the Project and use "References...", then "Add New Reference...", and then check the DirectXMesh project name and click OK. For a Windows Store app, Windows phone, or Xbox One solution, you need to set Reference Assembly Output to false since DirectXMesh is a static C++ library and not a WinRT component.
 

@@ -2,6 +2,8 @@ DirectXMesh, a shared source library for performing various geometry content pro
 
 See this [blog post](http://blogs.msdn.com/b/chuckw/archive/2014/06/27/directxmesh.aspx) for an overview
 
+[[DirectXMesh]] library
+
 # CodePlex
 DirectXMesh is hosted on [CodePlex](http://go.microsoft.com/fwlink/?LinkID=324981). See that website for documentation, issues tracking, and discussions.
 

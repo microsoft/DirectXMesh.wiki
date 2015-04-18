@@ -4,3 +4,6 @@ See this [blog post](http://blogs.msdn.com/b/chuckw/archive/2014/06/27/directxme
 
 # CodePlex
 DirectXMesh is hosted on [CodePlex](http://go.microsoft.com/fwlink/?LinkID=324981). See that website for documentation, issues tracking, and discussions.
+
+# Porting from D3DX
+See [this post](http://blogs.msdn.com/b/chuckw/archive/2013/08/21/living-without-d3dx.aspx) for a complete listing of D3DX equivalents.

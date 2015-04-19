@@ -6,6 +6,8 @@ See this [blog post](http://blogs.msdn.com/b/chuckw/archive/2014/06/27/directxme
 
 [[Meshconvert]] utility
 
+[[Resources]]
+
 # CodePlex
 DirectXMesh is hosted on [CodePlex](http://go.microsoft.com/fwlink/?LinkID=324981). See that website for documentation, issues tracking, and discussions.
 

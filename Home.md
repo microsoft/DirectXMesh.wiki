@@ -1,4 +1,4 @@
-![DirectX Logo](https://github.com/Microsoft/DirectXMesh/wiki/X_jpg.jpg)DirectXMesh, a shared source library for performing various geometry content processing operations including generating normals and tangent frames, triangle adjacency computations, and vertex cache optimization.
+![DirectX Logo](https://github.com/Microsoft/DirectXMesh/wiki/X_jpg.jpg) **DirectXMesh**, a shared source library for performing various geometry content processing operations including generating normals and tangent frames, triangle adjacency computations, and vertex cache optimization.
 
 See this [blog post](http://blogs.msdn.com/b/chuckw/archive/2014/06/27/directxmesh.aspx) for an overview
 

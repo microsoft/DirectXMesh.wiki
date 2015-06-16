@@ -6,6 +6,43 @@ The majority of the header files here are intended for internal implementation o
 # Namespace
 All the functions in the library are in the **DirectX** C++ namespace.
 
+# Classes
+* **VBReader** - Vertex buffer reader class for extracting elements from a VB
+* **VBWriter** - Vertex buffer writer class for inserting elements into a VB
+
+# Functions
+
+## Normals, tangents, and bi-tangents
+* **ComputeNormals** - Generates vertex normals for a mesh
+* **ComputeTangentFrame** - Generates per-vertex tangent and bi-tangent information
+
+## Adjacency computation
+* **GenerateAdjacencyAndPointReps** - Generates the adjacency and/or point representatives for a mesh
+* **ConvertPointRepsToAdjacency** - Converts a supplied point representatives array to mesh adjacency
+* **GenerateGSAdjacency** - Generates an index buffer suited for use with the Geometry Shader including adjacency information
+
+## Mesh cleanup and validation
+* **Validate** - Checks if the mesh description is invalid, and optionally includes diagnostic messages describing the problem(s) encountered
+* **Clean** - These functions "clean" a mesh by eliminating common problems by modifying indices, adjacency, and/or duplicating vertices. 
+
+## Mesh optimization
+* **AttributeSort** - Reorders the faces grouping together all those that use the same attribute id
+* **OptimizeFaces** / **OptimizeFacesEx** - Reorders faces to improve post-transform vertex cache reuse
+* **OptimizeVertices** - Reorders vertices in order of use by the index buffer which optimizes for the vertex shader pre-transform cache
+
+## Remap functions
+* **FinalizeIB** - Finishes mesh optimization by updating an index buffer based on a vertex remap
+* **FinalizeVB** - Finishes mesh optimization by reordering vertices and/or adding duplicated vertices for the vertex buffer
+* **FinalizeVBAndPointReps** - Finishes mesh optimization by reordering vertices and/or adding duplicated vertices for the vertex buffer, and the point representatives
+* **ReorderIB** - Reorders a 16-bit or 32-bit index buffer based on a face remap array
+* **ReorderIBAndAdjacency** - Reorders a 16-bit or 32-bit index buffer and adjacency based on a face remap array
+
+## Utility functions
+* **IsValidVB** - Returns false if the DXGI format is not valid for use in a Vertex Buffer (VB) input layout
+* **IsValidIB** - Returns false if the DXGI format is not valid for use as an Index Buffer (IB) format
+* **BytesPerElement** - Returns the number of bytes per element for a given DXGI format. _This function returns 0 for a format that is not valid for use as a VB input layout or an IB._
+* **IsValid** - Returns false if the given Direct3D 11 input layout description is invalid.
+
 # Adding to a VS solution
 In your application's solution, right-click on the Solution and use "Add \ Existing Project..." to add the appropriate .vcxproj file to your solution.
 

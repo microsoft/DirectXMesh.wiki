@@ -61,9 +61,7 @@ VBO is supported as a runtime format for DirectXTK's Model class.
 
 [[Meshconvert]]
 
-To aid in debugging, here is a simple console program for dumping out the content of a VBO in a human-readable form.
-
-vbodump.cpp
+To aid in debugging, here is a [simple console program](https://github.com/Microsoft/DirectXMesh/wiki/vbodump.cpp) for dumping out the content of a VBO in a human-readable form.
 
 See [[VBO]]
 

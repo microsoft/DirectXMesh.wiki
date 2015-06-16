@@ -8,6 +8,8 @@ See this [blog post](http://blogs.msdn.com/b/chuckw/archive/2014/06/27/directxme
 
 [[Meshconvert]] utility
 
+[[Geometry formats]]
+
 [[Resources]]
 
 # CodePlex

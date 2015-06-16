@@ -2,6 +2,49 @@ This DirectXMesh sample is an implementation of the **meshconvert** command-line
 
 _The original tool imported from legacy X files. This version imports from Wavefront OBJ or VBO files._
 
+# Syntax
+``Meshconvert.exe`` uses the following command syntax:
+
+    meshconvert [-n | -na | -ne] [-t | -tb] [-cw] [-op] [-c] [-ta | -ga]
+    [-sdkmesh | -cmo | -vbo] [-nodds] [-flip | -fliptc]
+    [-o <filename] [-y] [-nologo] <file-name(s)>
+
+The file-name parameter indicates the file(s) to convert.
+
+The optional command-line switches are described in the following table.
+
+# Optional Switches Description 
+* **-n**: generate normals weighted by angle
+* **-na**: generate normals weighted by area
+* **-ne**: generate normals weighted equally
+
+* **-t**: generate tangents. 
+* **-tb**: generate tangents and bi-tangents (aka bi-normals).
+
+* **-cw**: faces are clockwise (defaults to counter-clockwise) for generating normal
+
+* **-op**: vertex cache optimize the mesh (implies -c)
+
+* **-c**: mesh cleaning including vertex duplication for attribute sets.
+
+* **-ta**: when generating adjacency use topological adjacency (the default) 
+* **-ga**: when generating adjacency use geometric adjacency (uses epsilon of 1e-5f)
+
+* **-sdkmesh**: output an .SDKMESH file (the default) 
+* **-cmo**: output a .CMO file (requires normals, tangents and texture coordinates). 
+* **-vbo**: output a .VBO file (requires normals and texture coordinates).
+
+* **-nodds**: prevents extension renaming in exported materials. By default, texture filenames are converted from an existing image extension to .dds assuming they are going to be processed by 'texconv'. This flag prevents the renaming and leaves the original extension.
+
+* **-flip**: reverses the winding of faces 
+* **-fliptc**: reverses the winding of the faces and flips the texture coordinate (assumes no wrapping)
+
+* **-o _filename_**: specifies output filename which is otherwise generated from the input file name. Use of this switch supports only one input file.
+
+* **-y**: overwrite existing output file if any. By default, the tool will abort if the output file already exists.
+
+* **-nologo**: suppress copyright message
+
 # Example
 
     meshconvert cup.obj -n -op

@@ -68,4 +68,20 @@ vbodump.cpp
 See [[VBO]]
 
 # Wavefront OBJ
+Alias Wavefront OBJ is a text-based geometry format. It's simple format makes it simple to parse, and is useful as a simple source file format. The parsing costs make it a poor choice for a runtime format.
+
+The Visual Studio content pipeline supports this as a source format for creating CMO files.
+
+[Wikipedia article](http://en.wikipedia.org/wiki/Wavefront_.obj_file)
+
+## Example Code
+See the _Utilities_ folder in the distribution.
+
 # X File
+The X file format refers to files with the .x file name extension. X files were introduced with DirectX 2.0. A binary version of this format was subsequently released with DirectX 3.0, which is also described in this documentation. DirectX 6.0 introduced interfaces and methods that enable reading from and writing to .x files. Support was maintained through Direct3D 9, but was deprecated for Direct3D 10 and later.
+
+The XFile APIs are only supported by the legacy DirectX SDK in the D3DX9 DLL.
+
+The binary version of X files were intended as a runtime format, but the text version of X files have become a source file used by various community model libraries, and is supported by various freeware tools.
+
+See [MSDN](http://msdn.microsoft.com/en-us/library/windows/desktop/bb173014.aspx)

@@ -29,7 +29,7 @@ Note that *AddStream* can accept a stride of 0 which means to use the stride imp
 
 # Extracting vertex data
 
-The reader is designed to extract an array of XMVECTOR values given the layout semantic name and semantic index.
+The reader is designed to extract an array of ``XMVECTOR`` values given the layout semantic name and semantic index.
 
     struct aligned_deleter { void operator()(void* p) { _aligned_free(p); } };
 
@@ -45,5 +45,4 @@ _To simplify implementation of applications, the reader will accept either ``POS
 
 # Further Reading
 
-[Semantics](url:http://msdn.microsoft.com/en-us/library/windows/desktop/bb509647.aspx)
-
+[Semantics](http://msdn.microsoft.com/en-us/library/windows/desktop/bb509647.aspx)

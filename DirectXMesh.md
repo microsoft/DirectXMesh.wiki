@@ -7,8 +7,8 @@ The majority of the header files here are intended for internal implementation o
 All the functions in the library are in the **DirectX** C++ namespace.
 
 # Classes
-* **VBReader** - Vertex buffer reader class for extracting elements from a VB
-* **VBWriter** - Vertex buffer writer class for inserting elements into a VB
+* [[VBReader]] - Vertex buffer reader class for extracting elements from a VB
+* [[VBWriter]] - Vertex buffer writer class for inserting elements into a VB
 
 # Functions
 

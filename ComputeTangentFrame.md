@@ -38,7 +38,7 @@ Generates per-vertex tangent and bi-tangent information
 
 # Parameters
 
-The _normals_ parameter can be computed from the mesh indices and vertex positions using [ComputeNormals].
+The _normals_ parameter can be computed from the mesh indices and vertex positions using [[ComputeNormals]].
 
 The _tangents_ can be optionally returned as a 4-vector where the .w component indicates 'handedness' which allows for an easy reconstruction of the bi-tangent in the shader.
 

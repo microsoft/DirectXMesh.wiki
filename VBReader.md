@@ -46,3 +46,4 @@ _To simplify implementation of applications, the reader will accept either ``POS
 # Further Reading
 
 [Semantics](url:http://msdn.microsoft.com/en-us/library/windows/desktop/bb509647.aspx)
+

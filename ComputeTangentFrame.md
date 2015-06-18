@@ -1,50 +1,40 @@
 Generates per-vertex tangent and bi-tangent information
 
     HRESULT ComputeTangentFrame(
-       _In_reads_(nFaces*3) const uint16_t* indices, _In_ size_t nFaces,
-       _In_reads_(nVerts) const XMFLOAT3* positions,
-       _In_reads_(nVerts) const XMFLOAT3* normals,
-       _In_reads_(nVerts) const XMFLOAT2* texcoords, _In_ size_t nVerts, 
-       _Out_writes_opt_(nVerts) XMFLOAT3* tangents,
-       _Out_writes_opt_(nVerts) XMFLOAT3* bitangents );
+       const uint16_t* indices, size_t nFaces,
+       const XMFLOAT3* positions, const XMFLOAT3* normals,
+       const XMFLOAT2* texcoords, size_t nVerts, 
+       XMFLOAT3* tangents, XMFLOAT3* bitangents );
 
     HRESULT ComputeTangentFrame(
-       _In_reads_(nFaces*3) const uint32_t* indices, _In_ size_t nFaces,
-       _In_reads_(nVerts) const XMFLOAT3* positions,
-       _In_reads_(nVerts) const XMFLOAT3* normals,
-       _In_reads_(nVerts) const XMFLOAT2* texcoords, _In_ size_t nVerts, 
-       _Out_writes_opt_(nVerts) XMFLOAT3* tangents,
-       _Out_writes_opt_(nVerts) XMFLOAT3* bitangents );
+       const uint32_t* indices, size_t nFaces,
+       const XMFLOAT3* positions, const XMFLOAT3* normals,
+       const XMFLOAT2* texcoords, size_t nVerts, 
+       XMFLOAT3* tangents, XMFLOAT3* bitangents );
 
     HRESULT ComputeTangentFrame(
-       _In_reads_(nFaces*3) const uint16_t* indices, _In_ size_t nFaces,
-       _In_reads_(nVerts) const XMFLOAT3* positions,
-       _In_reads_(nVerts) const XMFLOAT3* normals,
-       _In_reads_(nVerts) const XMFLOAT2* texcoords, _In_ size_t nVerts, 
-       _Out_writes_opt_(nVerts) XMFLOAT4* tangents,
-       _Out_writes_opt_(nVerts) XMFLOAT3* bitangents );
+       const uint16_t* indices, size_t nFaces,
+       const XMFLOAT3* positions, const XMFLOAT3* normals,
+       const XMFLOAT2* texcoords, size_t nVerts, 
+       XMFLOAT4* tangents, XMFLOAT3* bitangents );
 
     HRESULT ComputeTangentFrame(
-       _In_reads_(nFaces*3) const uint32_t* indices, _In_ size_t nFaces,
-       _In_reads_(nVerts) const XMFLOAT3* positions,
-       _In_reads_(nVerts) const XMFLOAT3* normals,
-       _In_reads_(nVerts) const XMFLOAT2* texcoords, _In_ size_t nVerts, 
-       _Out_writes_opt_(nVerts) XMFLOAT4* tangents,
-       _Out_writes_opt_(nVerts) XMFLOAT3* bitangents );
+       const uint32_t* indices, size_t nFaces,
+       const XMFLOAT3* positions, const XMFLOAT3* normals,
+       const XMFLOAT2* texcoords, size_t nVerts, 
+       XMFLOAT4* tangents, XMFLOAT3* bitangents );
 
     HRESULT ComputeTangentFrame(
-       _In_reads_(nFaces*3) const uint16_t* indices, _In_ size_t nFaces,
-       _In_reads_(nVerts) const XMFLOAT3* positions,
-       _In_reads_(nVerts) const XMFLOAT3* normals,
-       _In_reads_(nVerts) const XMFLOAT2* texcoords, _In_ size_t nVerts, 
-       _Out_writes_(nVerts) XMFLOAT4* tangents );
+       const uint16_t* indices, size_t nFaces,
+       const XMFLOAT3* positions, const XMFLOAT3* normals,
+       const XMFLOAT2* texcoords, size_t nVerts, 
+       XMFLOAT4* tangents );
 
     HRESULT ComputeTangentFrame(
-       _In_reads_(nFaces*3) const uint32_t* indices, _In_ size_t nFaces,
-       _In_reads_(nVerts) const XMFLOAT3* positions,
-       _In_reads_(nVerts) const XMFLOAT3* normals,
-       _In_reads_(nVerts) const XMFLOAT2* texcoords, _In_ size_t nVerts, 
-       _Out_writes_(nVerts) XMFLOAT4* tangents );
+       const uint32_t* indices, size_t nFaces,
+       const XMFLOAT3* positions, const XMFLOAT3* normals,
+       const XMFLOAT2* texcoords, size_t nVerts, 
+       XMFLOAT4* tangents );
 
 # Parameters
 

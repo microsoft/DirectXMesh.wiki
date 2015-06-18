@@ -13,8 +13,14 @@ All the functions in the library are in the **DirectX** C++ namespace.
 # Functions
 
 ## Normals, tangents, and bi-tangents
-* **ComputeNormals** - Generates vertex normals for a mesh
-* **ComputeTangentFrame** - Generates per-vertex tangent and bi-tangent information
+Geometric meshes often must include surface information for lighting computations.
+
+A _normal_ is defined as surface normal perpendicular to the mesh. Triangular meshes imply a _face normal_ defined by the winding order of the vertices of the triangles (typically counter-clockwise, although clock-wise winding can also be used). For efficient rendering, _vertex normals_ are used for rendering rather than _face normals_.
+
+A _tangent_ and a _bi-tangent_ are gradient direction vectors along the surface of a mesh. Together with the _normal_ they describe a full 3-axis coordinate system useful for many advanced lighting techniques.
+
+* [[ComputeNormals]] - Generates vertex normals for a mesh
+* [[ComputeTangentFrame]] - Generates per-vertex tangent and bi-tangent information
 
 ## Adjacency computation
 * **GenerateAdjacencyAndPointReps** - Generates the adjacency and/or point representatives for a mesh

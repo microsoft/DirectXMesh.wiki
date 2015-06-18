@@ -21,7 +21,7 @@ _flags_: A combination of control flags
 * ``CNORM_WIND_CW`` is used to indicate that the face winding order is clockwise, rather than the default of counter-clockwise winding. This impacts the direction of the generated face normals used in this computation.
 
 # Remarks
-These functions assume the triangular mesh description is valid. See [Mesh cleanup and validation]
+These functions assume the triangular mesh description is valid. See [[Validate]] and [[Clean]]
 
 # Example
 

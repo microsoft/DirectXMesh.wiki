@@ -23,9 +23,15 @@ A _tangent_ and a _bi-tangent_ are gradient direction vectors along the surface 
 * [[ComputeTangentFrame]] - Generates per-vertex tangent and bi-tangent information
 
 ## Adjacency computation
-* **GenerateAdjacencyAndPointReps** - Generates the adjacency and/or point representatives for a mesh
-* **ConvertPointRepsToAdjacency** - Converts a supplied point representatives array to mesh adjacency
-* **GenerateGSAdjacency** - Generates an index buffer suited for use with the Geometry Shader including adjacency information
+A useful property of geometric meshes is the adjacency relationship between faces of the mesh as defined by sharing triangle edges.
+
+The _adjacency_ is represented as an array of ``uint32_t`` index values with 3 entries for each triangular face in the mesh.  Each entry is the _face index_ of the triangular face that is adjacent to one edge of the triangular face (hence as there are three edges, there can be up to 3 triangular faces that share an edge). If there is no adjacent face, the index is set to -1u ( a.k.a. ``static_cast<uint32_t>(-1)``).
+
+The _point representative_ (aka point rep) is an array of ``uint32_t`` index values with one entry for each vertex in the mesh. Each entry is the _vertex index_ of a vertex with a unique position. If there are no vertices that share the same location, each entry of the pointrep array is the identity (i.e. ``pointrep[ i ]`` is i). If there are duplicated vertex positions in the mesh, then some entry will point to another 'representative' vertex index.
+
+* [[GenerateAdjacencyAndPointReps]] - Generates the adjacency and/or point representatives for a mesh
+* [[ConvertPointRepsToAdjacency]] - Converts a supplied point representatives array to mesh adjacency
+* [[GenerateGSAdjacency]] - Generates an index buffer suited for use with the Geometry Shader including adjacency information
 
 ## Mesh cleanup and validation
 * **Validate** - Checks if the mesh description is invalid, and optionally includes diagnostic messages describing the problem(s) encountered

@@ -15,4 +15,4 @@ If _pointRep_ is nullptr, then the identity is assumed (i.e. ``pointRep[i]`` is 
 
 # Remarks
 
-These functions assume the triangular mesh description and pointreps are valid. See [Validate]
+These functions assume the triangular mesh description and pointreps are valid. See [[Validate]]

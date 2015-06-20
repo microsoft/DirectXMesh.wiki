@@ -93,15 +93,21 @@ _Note that depending on feature level, some 'valid' DXGI formats may not be supp
 Parameters
 The following standard parameters are used throughout the library:
 
-* _indices_: A 16-bit or 32-bit indexed description of the triangles in a mesh. This must have 3 * nFaces entries, and every group of 3 describes the vertices for a triangle face. This is the index buffer data suited for use with D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST. 
-An entry of -1u is reserved as 'unused' (Direct3D 11 interprets this special value as a strip restart). Any face containing one or more -1u entries is considered an 'unused' face.
+* _indices_: A 16-bit or 32-bit indexed description of the triangles in a mesh. This must have 3 * nFaces entries, and every group of 3 describes the vertices for a triangle face. This is the index buffer data suited for use with ``D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST``. An entry of ``-1u`` is reserved as 'unused' (Direct3D 11 interprets this special value as a strip restart). Any face containing one or more ``-1u`` entries is considered an 'unused' face.
+
 * _nFaces_: Number of faces in the mesh.
+
 * _positions_: The vertex positions of the mesh as indexed by entries in indices. This must have nVerts entries.
+
 * _texcoords_: The UV texture coordinates of the mesh as indexed by entries in indices. This must have nVerts entries.
+
 * _nVerts_: Number of vertices in the mesh.
-* _pointRep_: A 32-bit index array with nVerts entries containing the point representatives for each vertex in a mesh. Can be -1u to indicate an unused entry. See  Adjacency computation for more information.
-* _adjacency_: A 32-bit index array with nFaces * 3 entries containing the  edge adjacencies for each face in a mesh. Can be -1u to indicate an unused entry. See  Adjacency computation for more information.
-* _attributes_: A 3-2bit index array with nFaces entries which contains the  attribute id for each face in the mesh.
+
+* _pointRep_: A 32-bit index array with nVerts entries containing the point representatives for each vertex in a mesh. Can be ``-1u`` to indicate an unused entry.
+
+* _adjacency_: A 32-bit index array with nFaces * 3 entries containing the  edge adjacencies for each face in a mesh. Can be ``-1u`` to indicate an unused entry.
+
+* _attributes_: A 32-bit index array with nFaces entries which contains the attribute id for each face in the mesh.
 
 # Adding to a VS solution
 In your application's solution, right-click on the Solution and use "Add \ Existing Project..." to add the appropriate .vcxproj file to your solution.

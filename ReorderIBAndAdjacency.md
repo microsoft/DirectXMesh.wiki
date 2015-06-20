@@ -33,3 +33,4 @@ This is the pseudo-code of how to apply a face remap.
                 newIndices[ j*3 + i ] = indices[ origFace*3 + i ]
                 newAdjacency[ j*3 + i ] = adjacency[ origFace*3 + i ]
 
+This version is used to maintain the adjacency array after a face remap. If the adjacency is not needed, use [[ReorderIB]] instead.

@@ -30,7 +30,7 @@ Reorders faces to improve post-transform vertex cache reuse.
 
 # Parameters
 
-_faceRemap_ is an array describing the reordering. See [[ReorderIB]] and [[ReorderIBAndAdjacency]] for details.
+_faceRemap_ is an array describing the reordering, and must have _nFaces_ entries. See [[ReorderIB]] and [[ReorderIBAndAdjacency]] for details.
 
 _Note this matches the D3DXMesh::Optimize method and D3DXOptimizeFaces function definitions of the face remap array._
 

@@ -1,0 +1,38 @@
+Finishes mesh optimization by reordering vertices and/or adding duplicated vertices for the vertex buffer. 
+
+    HRESULT FinalizeVB(
+       const void* vbin, size_t stride, size_t nVerts,
+       const uint32_t* dupVerts, size_t nDupVerts,
+       const uint32_t* vertexRemap, void* vbout );
+
+    HRESULT FinalizeVB(
+       void* vb, size_t stride, size_t nVerts,
+       const uint32_t* vertexRemap );
+
+# Parameters
+
+The _vbin_ buffer (or _vb_ for in-place finalize) must be _nVerts_*_stride_ bytes.
+
+The _vbout_ buffer must be (_nVerts_+_nDupVerts_)*_stride_ bytes.
+
+A _vertexRemap_ is an array with _nVerts_+_nDupVerts_ elements that describes how to reorder the vertices of the original mesh. This maps the original vertex location to the optimized location. See [[OptimizeVertices]].
+
+_dupVerts_ contains _nDupVerts_ elements indicating vertices that need duplicating. Each entry indicates the index of the original vbin vertex buffer to duplicate. The _vertexRemap_ array also indicates reorder information for the duplicated vertices. _dupVerts_ can be nullptr if _nDupVerts_ is 0.
+
+# Remarks
+
+This is the pseudo-code for applying a vertex remap to a vertex buffer:
+
+    for each j in nVerts
+        newIndex = vertexRemap[ j ]
+        if ( newIndex != -1 )
+           memcpy( newVB + newIndex * stride,
+                   oldVB + j * stride,
+                   stride )
+  
+    for each j in nDupVerts
+       newIndex = vertexRemap[ j + nVerts ]
+       if ( newIndex != -1 )
+           memcpy( newVB + newIndex * stride,
+                   oldVB + dup[ j ] * stride,
+                   stride )

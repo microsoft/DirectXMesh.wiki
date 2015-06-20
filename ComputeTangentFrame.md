@@ -50,6 +50,8 @@ The _tangents_ can be optionally returned as a 4-vector where the .w component i
     float3 tan1 = tangent.xyz;
     float3 tan2 = cross( normal, tangent.xyz ) * tangent.w;
 
+In the overloads that take both _tangents_ and _bitangents_, either but not both can be nullptr.
+
 # Remark
 
 Note that _bi-normal_ is another common term used for _bi-tangent_, although technically a bi-normal only applies in 2D and not 3D. The Direct3D HLSL semantic name for the _bi-tangent_ is ``BINORMAL``.

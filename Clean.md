@@ -36,7 +36,7 @@ This does not eliminate degenerate triangles, but if _adjacency_ is provided it 
 
 This function will ensure partial 'unused' faces are fully marked as unused, and if _adjacency_ is provided it ensures that unused triangles are not neighbors of other faces.
 
-This is an initial step in performing full [Mesh optimization], particularly the attribute duplication. Use of _breakBowties_ is optional for mesh optimization.
+This is an initial step in performing full mesh optimization, particularly the attribute duplication. Use of _breakBowties_ is optional for mesh optimization.
 
 # Example
 

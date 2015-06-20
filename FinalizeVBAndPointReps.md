@@ -18,7 +18,7 @@ The _prin_ buffer (or the _pointRep_ for in-place finalize) must have _nVerts_ e
 
 The _vbout_ buffer must be (_nVerts_+_nDupVerts_)*_stride_ bytes.
 
-The _prout_buffer must have _nVerts_+_nDupVerts_ entries.
+The _prout_ buffer must have _nVerts_+_nDupVerts_ entries.
 
 A _vertexRemap_ is an array with _nVerts_+_nDupVerts_ elements that describes how to reorder the vertices of the original mesh. This maps the original vertex location to the optimized location. See [[OptimizeVertices]]. It can be nullptr for an 'identity' remap when just performing duplication.
 

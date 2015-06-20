@@ -27,3 +27,5 @@ This is the pseudo-code of how to apply a face remap.
        if ( origFace != -1 )
            for each i in 0..2
                 newIndices[ j*3 + i ] = indices[ origFace*3 + i ]
+
+After applying the face remap, the adjacency is invalid. To maintain the adjacency, use [[ReorderIBAndAdjacency]]

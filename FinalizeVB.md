@@ -36,3 +36,5 @@ This is the pseudo-code for applying a vertex remap to a vertex buffer:
            memcpy( newVB + newIndex * stride,
                    oldVB + dup[ j ] * stride,
                    stride )
+
+After applying the vertex remap, any point reps are invalid as the vertices have been moved. To maintain a point reps array, use [[FinalizeVBAndPointReps]]

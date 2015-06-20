@@ -4,25 +4,29 @@ Reorders faces to improve post-transform vertex cache reuse.
        const uint16_t* indices, size_t nFaces,
        const uint32_t* adjacency,
        uint32_t* faceRemap,
-       uint32_t vertexCache = OPTFACES_V_DEFAULT, uint32_t restart = OPTFACES_R_DEFAULT );
+       uint32_t vertexCache = OPTFACES_V_DEFAULT,
+       uint32_t restart = OPTFACES_R_DEFAULT );
 
     HRESULT OptimizeFaces(
        const uint32_t* indices, size_t nFaces,
        const uint32_t* adjacency,
        uint32_t* faceRemap,
-       uint32_t vertexCache = OPTFACES_V_DEFAULT, uint32_t restart = OPTFACES_R_DEFAULT );
+       uint32_t vertexCache = OPTFACES_V_DEFAULT,
+       uint32_t restart = OPTFACES_R_DEFAULT );
 
     HRESULT OptimizeFacesEx(
        const uint16_t* indices, size_t nFaces,
        const uint32_t* adjacency, const uint32_t* attributes,
        uint32_t* faceRemap,
-       uint32_t vertexCache = OPTFACES_V_DEFAULT, uint32_t restart = OPTFACES_R_DEFAULT );
+       uint32_t vertexCache = OPTFACES_V_DEFAULT,
+       uint32_t restart = OPTFACES_R_DEFAULT );
 
     HRESULT OptimizeFacesEx(
        const uint32_t* indices, size_t nFaces,
        const uint32_t* adjacency, const uint32_t* attributes,
        uint32_t* faceRemap,
-       uint32_t vertexCache = OPTFACES_V_DEFAULT, uint32_t restart = OPTFACES_R_DEFAULT );
+       uint32_t vertexCache = OPTFACES_V_DEFAULT,
+       uint32_t restart = OPTFACES_R_DEFAULT );
 
 # Parameters
 

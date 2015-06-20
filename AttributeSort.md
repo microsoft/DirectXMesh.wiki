@@ -1,0 +1,16 @@
+Reorders the faces grouping together all those that use the same attribute id.
+
+_This optimizes draw submission by minimizing state changes and maximizing draw batches._
+
+    HRESULT AttributeSort(
+       size_t nFaces, uint32_t* attributes, uint32_t* faceRemap );
+
+# Parameters
+
+The _attributes_ array is sorted by this function, and is used as both an input and an output.
+
+_faceRemap_ indicates the new face ordering. See [[ReorderIB]] and [[ReorderIBAndAdjacency]] for details.
+
+# Remarks
+
+This function does not duplicate any vertices. The ideal attribute sort for vertex pre-transform cache optimization ensures that each vertex is only used once for a given attribute. This can be accomplished by calling [[Clean]] before doing this sort.

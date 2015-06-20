@@ -8,9 +8,9 @@ Returns the byte offsets for each element of an input layout and the implied ver
 
 _vbDecl_: Input layout description, which is nDecl elements long.
 
-_offsets_: Must have nDecl elements of space. Can be nullptr.
+_offsets_: Returns the offset for each element in the description. Must have nDecl elements of space. Can be nullptr.
 
-_strides_: Must have ``D3D11_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT`` of space. Can be nullptr.
+_strides_: Returns the stride of each VB in the description (or 0 if that the slot is unused). Must have ``D3D11_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT`` of space. Can be nullptr.
 
 # Example
 

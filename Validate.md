@@ -20,6 +20,8 @@ _flags_: Combination of control flags to indicate what issues to detect.
 * ``VALIDATE_UNUSED`` is used to detect issues with 'unused' triangles such as partial 'unused' faces. If _adjacency_ is provided, it also validates that 'unused' faces are not neighbors of other faces.
 * ``VALIDATE_ASYMMETRIC_ADJ`` is used to check that every neighbor face links back to the original face. This requires _adjacency_.
 
+Depending on the flags combinations, _adjacency_ can be nullptr.
+
 _msgs_: An optional string description of the problems encountered. This is an empty string if the mesh is valid. Can be nullptr if messages are not desired.
 
 # Return values

@@ -444,7 +444,7 @@ bool DumpAnimation( const wchar_t* fname, const uint8_t* meshData, size_t dataSi
         return false;
     }
 
-    wprintf( L"ANIM %s\n\tVersion %u, %s\n\t%u frames, %u keys, %s, %u FPS\n", fname,
+    wprintf( L"ANIM %ls\n\tVersion %u, %ls\n\t%u frames, %u keys, %ls, %u FPS\n", fname,
              header->Version, (header->IsBigEndian) ? L"BigEndian" : L"LittleEndian",
              header->NumFrames, header->NumAnimationKeys, type, header->AnimationFPS );
 
@@ -459,7 +459,7 @@ bool DumpAnimation( const wchar_t* fname, const uint8_t* meshData, size_t dataSi
     
     for( UINT j = 0; j < header->NumFrames; ++j )
     {
-        wprintf(L"\t Frame %u '%S'\n", j, frameArray[j].FrameName );
+        wprintf(L"\t Frame %u '%hs'\n", j, frameArray[j].FrameName );
 
         size_t base = size_t(frameArray[j].DataOffset) + sizeof( SDKANIMATION_FILE_HEADER );
 
@@ -524,7 +524,7 @@ void DumpDecl( const DXUT::D3DVERTEXELEMENT9* decl, size_t max )
         default: format = L"*Unknown*"; break;
         }
 
-        wprintf( L"\t\t\"%s\", %u, %s, %u, %u\n", usage, decl[j].UsageIndex, format, decl[j].Stream, decl[j].Offset );
+        wprintf( L"\t\t\"%ls\", %u, %ls, %u, %u\n", usage, decl[j].UsageIndex, format, decl[j].Stream, decl[j].Offset );
     }
 }
 
@@ -540,7 +540,7 @@ static void DumpIB( UINT id, const index_t* ib, size_t count, bool full )
     size_t lowbound = 5;
     size_t hibound = ( nFaces > 5 ) ? ( nFaces - 5 ) : 0;
 
-    wprintf(L"\tIB #%u - %Iu indices (%Iu faces) %s\n", id, count, nFaces, (sizeof(index_t) == 2) ? L"IT_16BIT" : L"IT_32BIT");
+    wprintf(L"\tIB #%u - %Iu indices (%Iu faces) %ls\n", id, count, nFaces, (sizeof(index_t) == 2) ? L"IT_16BIT" : L"IT_32BIT");
 
     if ( !full )
         return;
@@ -627,7 +627,7 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
         return false;
     }
 
-    wprintf( L"SDKMESH %s\n\tVersion %u, %s\n\t%u meshes, %u VBs, %u IBs, %u subsets, %u frames, %u materials\n", fname,
+    wprintf( L"SDKMESH %ls\n\tVersion %u, %ls\n\t%u meshes, %u VBs, %u IBs, %u subsets, %u frames, %u materials\n", fname,
              header->Version, (header->IsBigEndian) ? L"BigEndian" : L"LittleEndian",
              header->NumMeshes, header->NumVertexBuffers, header->NumIndexBuffers, header->NumTotalSubsets, header->NumFrames, header->NumMaterials );
 
@@ -749,7 +749,7 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
              || mh.IndexBuffer >= header->NumIndexBuffers
              || mh.VertexBuffers[0] >= header->NumVertexBuffers )
         {
-            wprintf( L"WARNING: Invalid mesh '%S' found - #%u\n", mh.Name, meshIndex );
+            wprintf( L"WARNING: Invalid mesh '%hs' found - #%u\n", mh.Name, meshIndex );
         }
         else
         {
@@ -762,8 +762,13 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
                 wcscat_s( str, tmp );
             }
 
-            wprintf( L"\t Mesh #%u '%S'\n\t\t%u VBs [%s ], %u IB, %u subsets, %u bones\n", meshIndex, mh.Name,
+            wprintf( L"\t Mesh #%u '%hs'\n\t\t%u VBs [%ls ], %u IB, %u subsets, %u bones\n", meshIndex, mh.Name,
                      mh.NumVertexBuffers, str, mh.IndexBuffer, mh.NumSubsets, mh.NumFrameInfluences );
+
+            wprintf( L"\t\tBoundsMin: (%f,%f,%f)\n",
+                      mh.BoundingBoxCenter.x - mh.BoundingBoxExtents.x, mh.BoundingBoxCenter.y - mh.BoundingBoxExtents.y, mh.BoundingBoxCenter.z - mh.BoundingBoxExtents.z );
+            wprintf( L"\t\tBoundsMax: (%f,%f,%f)\n",
+                      mh.BoundingBoxCenter.x + mh.BoundingBoxExtents.x, mh.BoundingBoxCenter.y + mh.BoundingBoxExtents.y, mh.BoundingBoxCenter.z + mh.BoundingBoxExtents.z );
 
             if ( dataSize < mh.SubsetOffset
                  || (dataSize < mh.SubsetOffset + mh.NumSubsets*sizeof(UINT) ) )
@@ -782,6 +787,7 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
                 if ( sIndex >= header->NumTotalSubsets )
                 {
                     wprintf( L"ERROR: Invalid subset reference found (%u, %u)\n", sIndex, header->NumTotalSubsets );
+                    return false;
                 }
                 else
                 {
@@ -802,7 +808,7 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
 
                     case DXUT::PT_QUAD_PATCH_LIST:
                     case DXUT::PT_TRIANGLE_PATCH_LIST:
-                        wprintf( L"ERROR: Direct3D9 era tessellation not supported, found in subset %u '%S'\n", sIndex, subset.Name);
+                        wprintf( L"ERROR: Direct3D9 era tessellation not supported, found in subset %u '%hs'\n", sIndex, subset.Name);
                         break;
 
                     default:
@@ -814,11 +820,11 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
                     {
                         if ( subset.MaterialID >= header->NumMaterials )
                         {
-                            wprintf( L"WARNING: Subset %u '%S' has invalid material index (%u, %u)\n", sIndex, subset.Name, subset.MaterialID, header->NumMaterials );
+                            wprintf( L"WARNING: Subset %u '%hs' has invalid material index (%u, %u)\n", sIndex, subset.Name, subset.MaterialID, header->NumMaterials );
                         }
                         else
                         {
-                            wprintf( L"\t\t Subset %u '%S' - material %u, %s, start %I64u, count %I64u\n", sIndex, subset.Name,
+                            wprintf( L"\t\t Subset %u '%hs'\n\t\t\t material %u, %ls, start %I64u, count %I64u\n", sIndex, subset.Name,
                                     subset.MaterialID, primType, subset.IndexStart, subset.IndexCount );
                         }
                     }
@@ -841,6 +847,12 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
                     if ( influences[j] >= header->NumFrames )
                     {
                         wprintf( L"ERROR: Invalid frame influence reference (%u)\n", influences[j] );
+                        return false;
+                    }
+
+                    if ( fulldump )
+                    {
+                        // TODO - 
                     }
                 }
             }
@@ -853,29 +865,29 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
     {
         auto& mat = materialArray[ matIndex ];
 
-        wprintf( L"\t Material %u '%S'\n", matIndex, mat.Name );
+        wprintf( L"\t Material %u '%hs'\n", matIndex, mat.Name );
 
         if ( !fulldump )
             continue;
 
         if ( *mat.MaterialInstancePath )
         {
-            wprintf( L"\t\t Path: '%S'\n", mat.MaterialInstancePath );
+            wprintf( L"\t\t Path: '%hs'\n", mat.MaterialInstancePath );
         }
 
         if ( *mat.DiffuseTexture )
         {
-            wprintf( L"\t\t Diffuse: '%S'\n", mat.DiffuseTexture );
+            wprintf( L"\t\t Diffuse: '%hs'\n", mat.DiffuseTexture );
         }
 
         if ( *mat.NormalTexture )
         {
-            wprintf( L"\t\t Normal: '%S'\n", mat.NormalTexture );
+            wprintf( L"\t\t Normal: '%hs'\n", mat.NormalTexture );
         }
 
         if ( *mat.SpecularTexture )
         {
-            wprintf( L"\t\t Specular: '%S'\n", mat.SpecularTexture );
+            wprintf( L"\t\t Specular: '%hs'\n", mat.SpecularTexture );
         }
 
         wprintf(L"\t\t A: (%f, %f, %f, %f)\n\t\t D: (%f, %f, %f, %f)\n\t\t S: (%f, %f, %f, %f) ^%f\n\t\t E: (%f, %f, %f, %f)\n",
@@ -894,7 +906,55 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
         {
             auto& frame = frameArray[ j ];
 
-            wprintf( L"\t Frame %u '%S'\n", j, frame.Name );
+            wprintf( L"\t Frame %u '%hs'\n", j, frame.Name );
+
+            if ( frame.Mesh != INVALID_MESH && frame.Mesh >= header->NumMeshes )
+            {
+                wprintf( L"ERROR: Invalid frame mesh reference (%u)\n", frame.Mesh );
+                return false;
+            }
+
+            if ( frame.ParentFrame != INVALID_FRAME && frame.ParentFrame >= header->NumFrames )
+            {
+                wprintf( L"ERROR: Invalid frame parent reference (%u)\n", frame.ParentFrame );
+                return false;
+            }
+
+            if ( frame.ChildFrame != INVALID_FRAME && frame.ChildFrame >= header->NumFrames )
+            {
+                wprintf( L"ERROR: Invalid frame child reference (%u)\n", frame.ChildFrame );
+                return false;
+            }
+
+            if ( frame.SiblingFrame != INVALID_FRAME && frame.SiblingFrame >= header->NumFrames )
+            {
+                wprintf( L"ERROR: Invalid frame sibling reference (%u)\n", frame.SiblingFrame );
+                return false;
+            }
+
+            if ( fulldump )
+            {
+                if ( frame.ParentFrame != INVALID_FRAME )
+                    wprintf( L"\t\t Parent: %u ('%hs')\n", frame.ParentFrame, frameArray[ frame.ParentFrame ].Name );
+
+                if ( frame.ChildFrame != INVALID_FRAME )
+                    wprintf( L"\t\t Child: %u ('%hs')\n", frame.ChildFrame, frameArray[ frame.ChildFrame ].Name );
+
+                if ( frame.SiblingFrame != INVALID_FRAME )
+                    wprintf( L"\t\t Sibling: %u ('%hs')\n", frame.SiblingFrame, frameArray[ frame.SiblingFrame ].Name );
+
+                if ( frame.Mesh != INVALID_MESH )
+                {
+                    wprintf( L"\t\t Mesh %u ('%hs')\n", frame.Mesh, meshArray[ frame.Mesh ].Name );
+                }
+
+                if ( frame.AnimationDataIndex != INVALID_ANIMATION_DATA )
+                {
+                    wprintf( L"\t\t Animation %u\n", frame.AnimationDataIndex );
+                }
+
+                // TODO - 
+            }
         }
     }
 
@@ -908,7 +968,7 @@ int wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
     UNREFERENCED_PARAMETER( envp );
     if ( argc != 2 && argc != 3 )
     {
-       wprintf( L"Usage: %s <filename.sdkmesh> | <filename.sdkmesh_anim> [-full]\n", argv[0] );
+       wprintf( L"Usage: %ls <filename.sdkmesh> | <filename.sdkmesh_anim> [-full]\n", argv[0] );
        return -1;
     }
 
@@ -922,7 +982,7 @@ int wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
         }
         else
         {
-            wprintf( L"ERROR: Unknown switch '%s'\n", argv[2] );
+            wprintf( L"ERROR: Unknown switch '%ls'\n", argv[2] );
             return -1;
         }
     }
@@ -941,7 +1001,7 @@ int wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
     HRESULT hr = LoadDataFromFile( argv[1], data, dataSize, isanim );
     if(FAILED(hr))
     {
-        wprintf( L"ERROR: failed to load %s\n", argv[1] );
+        wprintf( L"ERROR: failed to load %ls\n", argv[1] );
         return -1;
     }
 

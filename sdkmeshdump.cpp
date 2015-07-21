@@ -824,8 +824,8 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
                         }
                         else
                         {
-                            wprintf( L"\t\t Subset %u '%hs'\n\t\t\t material %u, %ls, start %I64u, count %I64u\n", sIndex, subset.Name,
-                                    subset.MaterialID, primType, subset.IndexStart, subset.IndexCount );
+                            wprintf( L"\t\t Subset %u '%hs'\n\t\t\t material %u, %ls\n\t\t\tindex start %I64u, index count %I64u\n\t\t\tvertex start %I64u, vertex count %I64u\n", sIndex, subset.Name,
+                                    subset.MaterialID, primType, subset.IndexStart, subset.IndexCount, subset.VertexStart, subset.VertexCount );
                         }
                     }
                 }

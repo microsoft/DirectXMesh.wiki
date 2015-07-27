@@ -129,6 +129,6 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the _DirectXMesh_ project name and click OK. For a universal Windows app, Windows Store app, Windows phone, or Xbox One solution, you need to set _Reference Assembly Output_ to false since DirectXMesh is a static C++ library and not a WinRT component.
 
-In your application's project settings, on the "C++ / General" page set Configuration to "All Configurations", set Platform to "All Platforms", and then add the relative path to `DirectXMesh;`--assuming you have the DirectXMesh folder in the same directory as your sln file, it should be `$(SolutionDir$)\DirectXMesh;`--to the _Additional Include Directories_ properties. Click Apply.
+In your application's project settings, on the "C++ / General" page set Configuration to "All Configurations", set Platform to "All Platforms", and then add the relative path to `DirectXMesh;`--assuming you have the DirectXMesh folder in the same directory as your ``sln`` file, it should be `$(SolutionDir$)\DirectXMesh;`--to the _Additional Include Directories_ properties. Click Apply.
 
 See the [Visual C++ Team Blog](http://blogs.msdn.com/b/vcblog/archive/2010/05/03/flexible-project-to-project-references.aspx)

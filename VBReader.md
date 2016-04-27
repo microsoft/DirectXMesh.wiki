@@ -5,7 +5,7 @@ _Note: This class supports multi-stream vertex buffer descriptions, but does not
 # Initialization
 The reader is initialized by providing a input layout description for the vertex buffer data, and then one or more memory buffers for the input streams.
 
-    std::unique_ptr<VBReader> reader( new VBReader() );
+    auto reader = std::make_unique<VBReader>();
 
     D3D11_INPUT_ELEMENT_DESC layout[] =
     {

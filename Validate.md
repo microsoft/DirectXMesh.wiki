@@ -34,7 +34,7 @@ Other possible failure codes include ``E_INVALIDARG`` and ``E_OUTOFMEMORY``.
 
 # Example
 
-    std::unique_ptr<WaveFrontReader<uint16_t>> mesh( new WaveFrontReader<uint16_t>() );
+    auto mesh = std::unique_ptr<WaveFrontReader<uint16_t>>();
 
     if ( FAILED( mesh->Load( L"test.obj" ) ) )
        // Error

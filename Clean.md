@@ -40,7 +40,7 @@ This is an initial step in performing full mesh optimization, particularly the a
 
 # Example
 
-    std::unique_ptr<WaveFrontReader<uint16_t>> mesh( new WaveFrontReader<uint16_t>() );
+    auto mesh = std::unique_ptr<WaveFrontReader<uint16_t>>();
 
     if ( FAILED( mesh->Load( L"test.obj" ) ) )
        // Error

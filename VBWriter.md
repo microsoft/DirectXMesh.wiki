@@ -6,7 +6,7 @@ _Note: This class supports multi-stream vertex buffer descriptions, but does not
 
 The writer is initialized by providing a input layout description for the vertex buffer data, and then one or more memory buffers for the output streams.
 
-    std::unique_ptr<VBWriter> writer( new VBWriter() );
+    auto writer = std::make_unique<VBWriter>();
 
     D3D11_INPUT_ELEMENT_DESC layout[] =
     {

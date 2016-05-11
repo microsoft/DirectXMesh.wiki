@@ -989,7 +989,7 @@ int wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
 
     bool isanim = false;
     {
-        WCHAR ext[_MAX_EXT];
+        wchar_t ext[_MAX_EXT];
         _wsplitpath_s( argv[1], nullptr, 0, nullptr, 0, nullptr, 0, ext, _MAX_EXT );
 
         if ( !_wcsicmp( ext, L".sdkmesh_anim" ) )

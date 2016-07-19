@@ -6,7 +6,7 @@ _The original tool imported from legacy X files. This version imports from Wavef
 ``Meshconvert.exe`` uses the following command syntax:
 
     meshconvert [-n | -na | -ne] [-t | -tb] [-cw] [-op] [-c] [-ta | -ga]
-    [-sdkmesh | -cmo | -vbo] [-nodds] [-flip] [-flipv] [-flipz]
+    [-sdkmesh | -cmo | -vbo] [-nodds] [-flip] [-flipu] [-flipv] [-flipz]
     [-o <filename] [-y] [-nologo] <file-name(s)>
 
 The file-name parameter indicates the file(s) to convert.
@@ -37,6 +37,7 @@ The optional command-line switches are described in the following table.
 * **-nodds**: prevents extension renaming in exported materials. By default, texture filenames are converted from an existing image extension to .dds assuming they are going to be processed by 'texconv'. This flag prevents the renaming and leaves the original extension.
 
 * **-flip**: reverses the winding of faces 
+* **-flipu**: inverts the u texture coordinate
 * **-flipv**: inverts the v texture coordinate (Direct3D vs. OpenGL image orientation)
 * **-flipz**: negates the z component (RH vs. LH view systems)
 

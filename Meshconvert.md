@@ -7,7 +7,7 @@ _The original tool imported from legacy X files. This version imports from Wavef
 
     meshconvert [-r] [-n | -na | -ne] [-t | -tb] [-cw] [-op] [-c] [-ta | -ga]
     [-sdkmesh | -cmo | -vbo] [-nodds] [-flip] [-flipu] [-flipv] [-flipz]
-    [-o <filename] [-y] [-nologo] <file-name(s)>
+    [-o <filename>] [-y] [-nologo] <file-name(s)>
 
 The file-name parameter indicates the file(s) to convert.
 

@@ -5,7 +5,7 @@ _The original tool imported from legacy X files. This version imports from Wavef
 # Syntax
 ``Meshconvert.exe`` uses the following command syntax:
 
-    meshconvert [-n | -na | -ne] [-t | -tb] [-cw] [-op] [-c] [-ta | -ga]
+    meshconvert [-r] [-n | -na | -ne] [-t | -tb] [-cw] [-op] [-c] [-ta | -ga]
     [-sdkmesh | -cmo | -vbo] [-nodds] [-flip] [-flipu] [-flipv] [-flipz]
     [-o <filename] [-y] [-nologo] <file-name(s)>
 
@@ -14,38 +14,40 @@ The file-name parameter indicates the file(s) to convert.
 The optional command-line switches are described in the following table.
 
 # Optional Switches Description 
-* **-n**: generate normals weighted by angle
-* **-na**: generate normals weighted by area
-* **-ne**: generate normals weighted equally
+**-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
 
-* **-t**: generate tangents. 
-* **-tb**: generate tangents and bi-tangents (aka bi-normals).
+**-n**: generate normals weighted by angle
+**-na**: generate normals weighted by area
+**-ne**: generate normals weighted equally
 
-* **-cw**: faces are clockwise (defaults to counter-clockwise) for generating normal
+**-t**: generate tangents. 
+**-tb**: generate tangents and bi-tangents (aka bi-normals).
 
-* **-op**: vertex cache optimize the mesh (implies -c)
+**-cw**: faces are clockwise (defaults to counter-clockwise) for generating normal
 
-* **-c**: mesh cleaning including vertex duplication for attribute sets.
+**-op**: vertex cache optimize the mesh (implies -c)
 
-* **-ta**: when generating adjacency use topological adjacency (the default) 
-* **-ga**: when generating adjacency use geometric adjacency (uses epsilon of 1e-5f)
+**-c**: mesh cleaning including vertex duplication for attribute sets.
 
-* **-sdkmesh**: output an .SDKMESH file (the default) 
-* **-cmo**: output a .CMO file (requires normals, tangents and texture coordinates). 
-* **-vbo**: output a .VBO file (requires normals and texture coordinates).
+**-ta**: when generating adjacency use topological adjacency (the default) 
+**-ga**: when generating adjacency use geometric adjacency (uses epsilon of 1e-5f)
 
-* **-nodds**: prevents extension renaming in exported materials. By default, texture filenames are converted from an existing image extension to .dds assuming they are going to be processed by 'texconv'. This flag prevents the renaming and leaves the original extension.
+**-sdkmesh**: output an .SDKMESH file (the default) 
+**-cmo**: output a .CMO file (requires normals, tangents and texture coordinates). 
+**-vbo**: output a .VBO file (requires normals and texture coordinates).
 
-* **-flip**: reverses the winding of faces 
-* **-flipu**: inverts the u texture coordinate
-* **-flipv**: inverts the v texture coordinate (Direct3D vs. OpenGL image orientation)
-* **-flipz**: negates the z component (RH vs. LH view systems)
+**-nodds**: prevents extension renaming in exported materials. By default, texture filenames are converted from an existing image extension to .dds assuming they are going to be processed by 'texconv'. This flag prevents the renaming and leaves the original extension.
 
-* **-o _filename_**: specifies output filename which is otherwise generated from the input file name. Use of this switch supports only one input file.
+**-flip**: reverses the winding of faces 
+**-flipu**: inverts the u texture coordinate
+**-flipv**: inverts the v texture coordinate (Direct3D vs. OpenGL image orientation)
+**-flipz**: negates the z component (RH vs. LH view systems)
 
-* **-y**: overwrite existing output file if any. By default, the tool will abort if the output file already exists.
+**-o _filename_**: specifies output filename which is otherwise generated from the input file name. Use of this switch supports only one input file.
 
-* **-nologo**: suppress copyright message
+**-y**: overwrite existing output file if any. By default, the tool will abort if the output file already exists.
+
+**-nologo**: suppress copyright message
 
 # Example
 

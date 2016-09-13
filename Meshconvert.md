@@ -16,11 +16,11 @@ The optional command-line switches are described in the following table.
 # Optional Switches Description 
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
 
-**-n**: generate normals weighted by angle
-**-na**: generate normals weighted by area
+**-n**: generate normals weighted by angle  
+**-na**: generate normals weighted by area  
 **-ne**: generate normals weighted equally
 
-**-t**: generate tangents. 
+**-t**: generate tangents.   
 **-tb**: generate tangents and bi-tangents (aka bi-normals).
 
 **-cw**: faces are clockwise (defaults to counter-clockwise) for generating normal
@@ -29,18 +29,18 @@ The optional command-line switches are described in the following table.
 
 **-c**: mesh cleaning including vertex duplication for attribute sets.
 
-**-ta**: when generating adjacency use topological adjacency (the default) 
+**-ta**: when generating adjacency use topological adjacency (the default)   
 **-ga**: when generating adjacency use geometric adjacency (uses epsilon of 1e-5f)
 
-**-sdkmesh**: output an .SDKMESH file (the default) 
-**-cmo**: output a .CMO file (requires normals, tangents and texture coordinates). 
+**-sdkmesh**: output an .SDKMESH file (the default)   
+**-cmo**: output a .CMO file (requires normals, tangents and texture coordinates).   
 **-vbo**: output a .VBO file (requires normals and texture coordinates).
 
 **-nodds**: prevents extension renaming in exported materials. By default, texture filenames are converted from an existing image extension to .dds assuming they are going to be processed by 'texconv'. This flag prevents the renaming and leaves the original extension.
 
-**-flip**: reverses the winding of faces 
-**-flipu**: inverts the u texture coordinate
-**-flipv**: inverts the v texture coordinate (Direct3D vs. OpenGL image orientation)
+**-flip**: reverses the winding of faces   
+**-flipu**: inverts the u texture coordinate  
+**-flipv**: inverts the v texture coordinate (Direct3D vs. OpenGL image orientation)  
 **-flipz**: negates the z component (RH vs. LH view systems)
 
 **-o _filename_**: specifies output filename which is otherwise generated from the input file name. Use of this switch supports only one input file.

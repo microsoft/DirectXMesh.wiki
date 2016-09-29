@@ -14,6 +14,8 @@
 #include <stdio.h>
 #include <memory>
 
+#include <dxgiformat.h>
+
 #include <DirectXMath.h>
 
 using namespace DirectX;
@@ -90,6 +92,10 @@ namespace DXUT
         D3DDECLTYPE_FLOAT16_4 = 16,  // Four 16-bit floating point values
 
         D3DDECLTYPE_UNUSED = 17,  // When the type field in a decl is unused.
+
+        // These are extensions for DXGI-based versions of Direct3D
+        D3DDECLTYPE_DXGI_R10G10B10A2_UNORM = 32 + DXGI_FORMAT_R10G10B10A2_UNORM,
+        D3DDECLTYPE_DXGI_R11G11B10_FLOAT = 32 + DXGI_FORMAT_R11G11B10_FLOAT,
     };
 
 #pragma pack(push,4)
@@ -521,6 +527,8 @@ void DumpDecl( const DXUT::D3DVERTEXELEMENT9* decl, size_t max )
         case D3DDECLTYPE_DEC3N: format = L"*D3DDECLTYPE_DEC3N*"; break;
         case D3DDECLTYPE_FLOAT16_2: format = L"DXGI_FORMAT_R16G16_FLOAT"; break;
         case D3DDECLTYPE_FLOAT16_4: format = L"DXGI_FORMAT_R16G16B16A16_FLOAT"; break;
+        case D3DDECLTYPE_DXGI_R10G10B10A2_UNORM: format = L"DXGI_FORMAT_R10G10B10A2_UNORM"; break;
+        case D3DDECLTYPE_DXGI_R11G11B10_FLOAT: format = L"DXGI_FORMAT_R11G11B10_FLOAT"; break;
         default: format = L"*Unknown*"; break;
         }
 

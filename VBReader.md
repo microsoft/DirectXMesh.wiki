@@ -43,6 +43,9 @@ The reader is designed to extract an array of ``XMVECTOR`` values given the layo
 
 _To simplify implementation of applications, the reader will accept either ``POSITION`` or ``SV_Position`` as an alias for the actual semantic name provided in the layout._
 
-# Further Reading
+# Biased data
+The ``Read`` method takes an optional bool _x2bias_ that defaults to false. If set to true, then ``DXGI_FORMAT_x_UNORM`` and ``DXGI_FORMAT_R11G11B10_FLOAT`` values are scaled so that the 0 to 1 range becomes -1 to 1. Typically this is used to store normals in compressed formats such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
+
+# Further reading
 
 [Semantics](http://msdn.microsoft.com/en-us/library/windows/desktop/bb509647.aspx)

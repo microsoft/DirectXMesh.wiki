@@ -29,6 +29,10 @@ The writer is initialized by providing a input layout description for the vertex
     if ( FAILED( writer->Initialize( layout, 2 ) ) )
        // Error
 
+    // For Direct3D 12, use:
+    //    D3D12_INPUT_LAYOUT_DESC desc = { layout, 2 };
+    //    if ( FAILED( reader->Initialize( desc ) ) )
+
     std::unique_ptr<uint8_t[]> vb( new uint8_t[ sizeof(Vertex) * nVerts ] );
 
     memset( vb.get(), 0, sizeof(Vertex) * nVerts );

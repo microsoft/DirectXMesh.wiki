@@ -84,7 +84,7 @@ _Note that depending on feature level, some 'valid' DXGI formats may not be supp
 * **BytesPerElement** - Returns the number of bytes per element for a given DXGI format. This function returns 0 for a format that is not valid for use as a VB input layout or an IB. For example, ``DXGI_FORMAT_R32G32B32_FLOAT`` returns 12 bytes.
 
 ### Input Layout Descriptor Utilities
-* **IsValid** - Returns false if the given Direct3D 11 input layout description is invalid. _This performs many but not all of the same checks that the Direct3D debug layer performs._
+* [[IsValid]] - Returns false if the given Direct3D 11 input layout description is invalid. _This performs many but not all of the same checks that the Direct3D debug layer performs._
 
 * [[ComputeInputLayout]] - Returns the byte offsets for each element of an input layout and the implied vertex stride from a given Direct3D 11 input layout description.
 

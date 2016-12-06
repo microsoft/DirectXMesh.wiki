@@ -1,4 +1,4 @@
-This C++ class is used to read elements from vertex buffer(s) based on a Direct3D 11 input layout description. Data is extracted by individual semantics (i.e. POSITION or NORMALS).
+This C++ class is used to read elements from vertex buffer(s) based on a Direct3D input layout description. Data is extracted by individual semantics (i.e. ``POSITION`` or ``NORMALS``).
 
 _Note: This class supports multi-stream vertex buffer descriptions, but does not support instancing vertex buffers._
 

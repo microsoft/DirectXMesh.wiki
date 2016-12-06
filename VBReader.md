@@ -2,6 +2,12 @@ This C++ class is used to read elements from vertex buffer(s) based on a Direct3
 
 _Note: This class supports multi-stream vertex buffer descriptions, but does not support instancing vertex buffers._
 
+# Header
+
+    #include "DirectXMesh.h"
+
+> By default, the library supports Direct3D 11. If you want to support Direct3D 12, then you need to ``#include <d3d12.h>`` before you do ``#include "DirectXMesh.h"``.
+
 # Initialization
 The reader is initialized by providing a input layout description for the vertex buffer data, and then one or more memory buffers for the input streams.
 

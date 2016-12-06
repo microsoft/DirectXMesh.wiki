@@ -28,6 +28,10 @@ The reader is initialized by providing a input layout description for the vertex
     if ( FAILED( reader->Initialize( layout, 2 ) ) )
        // Error
 
+    // For Direct3D 12, use:
+    //    D3D12_INPUT_LAYOUT_DESC desc = { layout, 2 };
+    //    if ( FAILED( reader->Initialize( desc ) ) )
+
     if ( FAILED( reader->AddStream( vbdata, nVerts, 0, sizeof(Vertex) ) ) )
        // Error
 

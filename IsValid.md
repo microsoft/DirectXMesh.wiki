@@ -12,6 +12,10 @@ Returns true if the given Direct3D input layout is valid, or false otherwise.
 
 _vbDecl_: Input layout description, which is _nDecl_ elements long.
 
+# Remark
+
+This performs many but not all of the same checks that the Direct3D debug layer performs.
+
 # Example
 
     const D3D11_INPUT_ELEMENT_DESC inputLayout[] =
@@ -27,3 +31,4 @@ _vbDecl_: Input layout description, which is _nDecl_ elements long.
 
     if (!IsValid(inputLayout, _countof(inputLayout)))
         // error
+

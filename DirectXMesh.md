@@ -3,6 +3,8 @@ The DirectXMesh library includes various geometry processing functions. This is 
 # Headers
 The majority of the header files here are intended for internal implementation of the library only (DirectXMeshP.h and scoped.h). Only **DirectXMesh.h** (and **DirectXMesh.inl**) is meant as a 'public' header for the library.
 
+> By default, the library supports Direct3D 11. If you want to support Direct3D 12, then you need to ``#include <d3d12.h>`` before you do ``#include "DirectXMesh.h"``.
+
 # Namespace
 All the functions in the library are in the **DirectX** C++ namespace.
 

@@ -4,6 +4,12 @@ Returns the byte offsets for each element of an input layout and the implied ver
        const D3D11_INPUT_ELEMENT_DESC* vbDecl, size_t nDecl,
        uint32_t* offsets, uint32_t* strides );
 
+# Header
+
+    #include "DirectXMesh.h"
+
+> By default, the library supports Direct3D 11. If you want to support Direct3D 12, then you need to ``#include <d3d12.h>`` before you do ``#include "DirectXMesh.h"``.
+
 # Parameters
 
 _vbDecl_: Input layout description, which is nDecl elements long.

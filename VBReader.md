@@ -52,6 +52,11 @@ _To simplify implementation of applications, the reader will accept either ``POS
 # Biased data
 The ``Read`` method takes an optional bool _x2bias_ that defaults to false. If set to true, then ``DXGI_FORMAT_x_UNORM`` and ``DXGI_FORMAT_R11G11B10_FLOAT`` values are scaled so that the 0 to 1 range becomes -1 to 1. Typically this is used to store normals in compressed formats such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 
+# Accessors
+The ``GetElement11`` method can be used to obtain the original Direct3D 11 input layout element from the semantic information.
+
+The ``GetElement12`` method can be used to obtain the original Direct3D 12 input layout element from the semantic information.
+
 # Further reading
 
 [Semantics](http://msdn.microsoft.com/en-us/library/windows/desktop/bb509647.aspx)

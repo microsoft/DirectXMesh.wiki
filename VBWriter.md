@@ -1,5 +1,7 @@
 This C++ class is used to write elements into vertex buffer(s) based on a Direct3D input layout description. Data is provided as arrays by individual semantics (i.e. ``POSITION`` or ``NORMALS``).
 
+This can be used to 'edit' an existing Vertex Buffer by overwriting some or all of the elements of the layout, or to create a fresh vertex buffer interleaving and encoding the data for use with Direct3D.
+
 _Note: This class supports multi-stream vertex buffer descriptions, but does not support instancing vertex buffers._
 
 # Header

@@ -50,10 +50,16 @@ The writer is designed to insert an array of ``XMVECTOR`` values given the layou
 
     std::unique_ptr<XMVECTOR[], aligned_deleter> buff(
         reinterpret_cast<XMVECTOR*>( _aligned_malloc( sizeof(XMVECTOR) * nVerts, 16 ) ) );
+    std::unique_ptr<XMVECTOR[], aligned_deleter> buff2(
+        reinterpret_cast<XMVECTOR*>( _aligned_malloc( sizeof(XMVECTOR) * nVerts, 16 ) ) );
 
     // Store position data into XMVECTOR buff array
+    // Store texcoord data into XMVECTOR buff2 array
 
     if ( FAILED( writer->Write( buff.get(), "POSITION", 0, nVerts ) ) )
+       // Error
+
+    if ( FAILED( writer->Write( buff2.get(), "TEXCOORD", 0, nVerts ) ) )
        // Error
 
 _To simplify implementation of applications, the writer will accept either ``POSITION`` or ``SV_Position`` as an alias for the actual semantic name provided in the layout._

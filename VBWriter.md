@@ -37,6 +37,7 @@ The writer is initialized by providing a input layout description for the vertex
 
     std::unique_ptr<uint8_t[]> vb( new uint8_t[ sizeof(Vertex) * nVerts ] );
 
+    // We are creating a new VB, so a good practice would be to zero-fill it.
     memset( vb.get(), 0, sizeof(Vertex) * nVerts );
 
     if ( FAILED( writer->AddStream( vb.get(), nVerts, 0, sizeof(Vertex) ) ) )

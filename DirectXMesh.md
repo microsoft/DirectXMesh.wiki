@@ -120,13 +120,64 @@ The following standard parameters are used throughout the library:
 # Adding to a VS solution
 In your application's solution, right-click on the Solution and use **Add \ Existing Project...** to add the appropriate ``.vcxproj`` file to your solution.
 
-* _DirectXMesh_Desktop_2015_ is for Windows desktop applications for Windows Vista SP2 or later building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher
-* _DirectXTex_Desktop_2015_Win10_ is for Windows desktop applications for Windows 10 building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher. _Required for Direct3D 12 support_.
-* _DirectXMesh_Desktop_2013_ is for Windows desktop applications for Windows Vista SP2 or later building with VS 2013 Express for Desktop, VS 2013 Community, VS 2013 Professional or higher
-* _DirectXMesh_Windows10_ is for universal Windows apps building with VS 2015 and the Windows 10 Tools targeting Windows 10
-* _DirectXMesh_Windows81_ is for Windows Store apps building with VS 2013 targeting Windows 8.1
-* _DirectXMesh_WindowsPhone81_ is for Windows phone 8.1 apps building with VS 2013 Update 2 or later
-* _DirectXMesh_XboxOneXDK_2015_ is for Xbox One exclusive applications building with VS 2015 using the Xbox One XDK
+<table>
+ <tr>
+  <td>DirectXMesh_Desktop_2017</td>
+  <td>Windows desktop applications for Windows Vista SP2 or later building with VS 2017 Community, Professional or higher with the Windows 10 SDK (15063).</td>
+ </tr>
+ <tr>
+  <td>DirectXMesh_Desktop_2017_Win10</td>
+  <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (15063).<br /><I>This includes DirectX 12 support.</I></td>
+ </tr>
+ <tr>
+  <td>DirectXMesh_Windows10</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (15063).<br /><I>The Windows SDK (14393) is also required unless you modify the minimum supported OS setting</I>.<br /><I>This includes DirectX 12 support.</I></td>
+ </tr>
+ <tr>
+  <td>DirectXMesh_XboxOneXDK_2017</td>
+  <td>Xbox One exclusive apps building with VS 2017 using the Xbox One XDK (<I>March 2017 or later</I>).</td>
+ </tr>
+</table>
+
+> For VS 2017, use of the [15.3 update](https://blogs.msdn.microsoft.com/chuckw/2017/08/14/visual-studio-2017-15-3-update/) or later is recommended.
+
+<table>
+ <tr>
+  <td>DirectXMesh_Desktop_2015</td>
+  <td>Windows desktop applications for Windows Vista SP2 or later building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher.</td>
+ </tr>
+ <tr>
+  <td>DirectXMesh_Desktop_2015_Win10</td>
+  <td>Windows desktop applications for Windows 10 building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher.<br /><I>This includes DirectX 12 support.</I></td>
+ </tr>
+ <tr>
+  <td>DirectXMesh_Windows10_2015</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2015 with the Windows 10 SDK (14393).<br /><I>This includes DirectX 12 support.</I></td>
+ </tr>
+ <tr>
+  <td>DirectXMesh_XboxOneXDK_2015</td>
+  <td>Xbox One exclusive apps building with VS 2015 using the Xbox One XDK.</td>
+ </tr>
+</table>
+
+> For VS 2015, use of the [Update 3](https://blogs.msdn.microsoft.com/chuckw/2016/06/27/visual-studio-2015-update-3/) is recommended.
+
+<table>
+ <tr>
+  <td>DirectXMesh_Desktop_2013</td>
+  <td>Windows desktop applications for Windows Vista SP2 or later building with VS 2013 Express for Desktop, VS 2013 Community, VS 2013 Professional or higher.</td>
+ </tr>
+ <tr>
+  <td>DirectXMesh_Windows81</td>
+  <td>Windows Store apps building with VS 2013 targeting Windows 8.1.</td>
+ </tr>
+ <tr>
+  <td>DirectXMesh_WindowsPhone81</td>
+  <td>Windows phone 8.1 apps building with VS 2013 Update 2 or later.</td>
+ </tr>
+</table>
+
+> For VS 2013, use of the [Update 5](https://blogs.msdn.microsoft.com/chuckw/2015/07/20/visual-studio-2013-update-5/) is recommended.
 
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the _DirectXMesh_ project name and click OK. For a universal Windows app, Windows Store app, Windows phone, or Xbox One solution, you need to set _Reference Assembly Output_ to false since DirectXMesh is a static C++ library and not a WinRT component.
 

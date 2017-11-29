@@ -100,8 +100,8 @@ Parameters
 The following standard parameters are used throughout the library:
 
 * _indices_: A 16-bit or 32-bit indexed description of the triangles in a mesh. This must have ``3 * nFaces`` entries, and every group of 3 describes the vertices for a triangle face.
- * This is the index buffer data suited for use with ``D3D1x_PRIMITIVE_TOPOLOGY_TRIANGLELIST``.
- * An entry of ``-1u`` is reserved as 'unused' (Direct3D interprets this special value as a strip restart). Any face containing one or more ``-1u`` entries is considered an 'unused' face.
+  * This is the index buffer data suited for use with ``D3D1x_PRIMITIVE_TOPOLOGY_TRIANGLELIST``.
+  * An entry of ``-1u`` is reserved as 'unused' (Direct3D interprets this special value as a strip restart). Any face containing one or more ``-1u`` entries is considered an 'unused' face.
 
 * _nFaces_: Number of triangular faces in the mesh.
 

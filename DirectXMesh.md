@@ -113,9 +113,9 @@ The following standard parameters are used throughout the library:
 
 * _pointRep_: A 32-bit index array with nVerts entries containing the point representatives for each vertex in a mesh. Can be ``-1u`` to indicate an unused entry.
 
-* _adjacency_: A 32-bit index array with nFaces * 3 entries containing the  edge adjacencies for each face in a mesh. Can be ``-1u`` to indicate an unused entry.
+* _adjacency_: A 32-bit index array with nFaces * 3 entries containing the edge adjacencies for each face in a mesh. Can be ``-1u`` to indicate an unused entry. _These are in the same face order as the indices_ array.
 
-* _attributes_: A 32-bit index array with nFaces entries which contains the attribute id for each face in the mesh. Typically this is a 'material ID' or some other grouping that indicates sections of the mesh that can be submitted for drawing as a unit.
+* _attributes_: A 32-bit index array with nFaces entries which contains the attribute id for each face in the mesh. Typically this is a 'material ID' or some other grouping that indicates sections of the mesh that can be submitted for drawing as a unit. _These are in the same face order as the indices_ array.
 
 # Adding to a VS solution
 In your application's solution, right-click on the Solution and use **Add \ Existing Project...** to add the appropriate ``.vcxproj`` file to your solution.

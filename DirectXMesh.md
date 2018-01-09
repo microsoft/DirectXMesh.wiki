@@ -118,7 +118,7 @@ The following standard parameters are used throughout the library:
   * Should be set to ``-1u`` to indicate an unused entry (i.e. there is no adjacent triangle on that edge)
   * These are in the same face order as the _indices_ array.
 
-* **attributes**: A 32-bit index array with nFaces entries which contains the attribute id for each face in the mesh. Typically this is a 'material ID' or some other grouping that indicates sections of the mesh that can be submitted for drawing as a unit. _These are in the same face order as the indices_ array.
+* **attributes**: A 32-bit index array with nFaces entries which contains the attribute id for each face in the mesh. Typically this is a 'material ID' or some other grouping that indicates sections of the mesh that can be submitted for drawing as a unit.
   * These are in the same face order as the _indices_ array.
 
 # Adding to a VS solution

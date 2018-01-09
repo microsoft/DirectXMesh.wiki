@@ -111,12 +111,13 @@ The following standard parameters are used throughout the library:
 
 * **nVerts**: Number of vertices in the mesh.
 
-* **pointRep**: A 32-bit index array with _nVerts_ entries containing the point representatives for each vertex in a mesh. Can be ``-1u`` to indicate an unused entry.
+* **pointRep**: A 32-bit index array with _nVerts_ entries containing the point representatives for each vertex in a mesh.
+  * Should be set to ``-1u`` to indicate an unused entry.
   * These are in the same vertex order as the _positions_ array.
 
 * **adjacency**: A 32-bit index array with ``nFaces * 3`` entries containing the edge adjacencies for each face in a mesh.
   * Each triple describes the adjacent face triangles for a given face in the following edge order: ``(v1v2 / v2v3 / v3v1)``.
-  * Should be set to ``-1u`` to indicate an unused entry (i.e. there is no adjacent triangle on that edge)
+  * Should be set to ``-1u`` to indicate an unused entry (i.e. there is no adjacent triangle on that edge).
   * These are in the same face order as the _indices_ array.
 
 * **attributes**: A 32-bit index array with nFaces entries which contains the attribute id for each face in the mesh. Typically this is a 'material ID' or some other grouping that indicates sections of the mesh that can be submitted for drawing as a unit.

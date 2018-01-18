@@ -200,7 +200,7 @@ static HRESULT LoadDataFromFile( _In_z_ const wchar_t* fileName,
         return HRESULT_FROM_WIN32( GetLastError() );
 
     // Get the file size
-    LARGE_INTEGER FileSize = {0};
+    LARGE_INTEGER FileSize = {};
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
     FILE_STANDARD_INFO fileInfo;
@@ -476,7 +476,7 @@ int wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
             }
 
             {
-                wchar_t root[ MAX_PATH ] = {0};
+                wchar_t root[ MAX_PATH ] = {};
                 auto last = wcsrchr( psName, '_' );
                 if ( last )
                 {

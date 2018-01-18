@@ -348,7 +348,7 @@ static HRESULT LoadDataFromFile( _In_z_ const wchar_t* fileName,
         return HRESULT_FROM_WIN32( GetLastError() );
 
     // Get the file size
-    LARGE_INTEGER FileSize = {0};
+    LARGE_INTEGER FileSize = {};
 
 #if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
     FILE_STANDARD_INFO fileInfo;
@@ -761,7 +761,7 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
         }
         else
         {
-            wchar_t str[128] = {0};
+            wchar_t str[128] = {};
 
             for( size_t j = 0; j < mh.NumVertexBuffers; ++j )
             {

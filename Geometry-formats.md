@@ -27,7 +27,12 @@ To aid in debugging, here is a [simple console program](https://github.com/Micro
 # Collada DAE
 Collada DAE is a interchange format for 3D assets that is useful as a source format, but makes a poor choice as a runtime format.
 
-https://collada.org/
+# glTF
+GL Transmission Format 2.0 is an open source 3D asset format that consist of a JSON text file and binary blob files. It's gaining adoption in game engines due to the fact that it natively uses a Physically Based Rendering (PBR) shader model.
+
+[Khronos](https://www.khronos.org/gltf/)
+
+[GitHub](https://github.com/KhronosGroup/glTF/blob/master/README.md)
 
 # SDKMesh
 The SDKMesh format is a sample runtime format that was created for Direct3D 10 as a replacement for the legacy  X File format for use in the DirectX SDK samples.

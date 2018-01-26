@@ -28,6 +28,8 @@ Reorders faces to improve post-transform vertex cache reuse using the Hoppe algo
        uint32_t vertexCache = OPTFACES_V_DEFAULT,
        uint32_t restart = OPTFACES_R_DEFAULT );
 
+See also [OptimizeFacesLRU]
+
 # Parameters
 
 _faceRemap_ is an array describing the reordering, and must have _nFaces_ entries. See [[ReorderIB]] and [[ReorderIBAndAdjacency]] for details.

@@ -46,7 +46,7 @@ Direct3D can render valid meshes with the same visual results no matter how the 
 
 * [[AttributeSort]] - Reorders the faces grouping together all those that use the same attribute id
 * [[OptimizeFaces]] - Reorders faces to improve post-transform vertex cache reuse using the Hoppe algorithm
-* [[OptimizeFaceLRU]] - Reorders faces to improve post-transform vertex cache reuse using the Forsyth algorithm
+* [[OptimizeFacesLRU]] - Reorders faces to improve post-transform vertex cache reuse using the Forsyth algorithm
 * [[OptimizeVertices]] - Reorders vertices in order of use by the index buffer which optimizes for the vertex shader pre-transform cache
 
 ### Performing a mesh optimization

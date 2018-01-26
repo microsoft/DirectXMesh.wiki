@@ -1,4 +1,4 @@
-Reorders faces to improve post-transform vertex cache reuse.
+Reorders faces to improve post-transform vertex cache reuse using the Hoppe algorithm.
 
     HRESULT OptimizeFaces(
        const uint16_t* indices, size_t nFaces,

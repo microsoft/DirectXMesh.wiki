@@ -21,3 +21,5 @@ See [this post](http://blogs.msdn.com/b/chuckw/archive/2013/08/21/living-without
 # Credits
 
 The DirectXMesh library is the work of Chuck Walbourn, with contributions from Dr. Hugues Hoppe, Alex Nankervis, Craig Peeper, and the numerous other Microsoft engineers who developed the D3DX utility library over the years.
+
+Thanks to Adrian Stone (Game Angst) for the public domain implementation of Tom Forsyth's linear-speed vertex cache optimization, and thanks to Tom Forsyth for his contribution.

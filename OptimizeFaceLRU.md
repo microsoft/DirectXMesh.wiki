@@ -28,7 +28,7 @@ _faceRemap_ is an array describing the reordering, and must have _nFaces_ entrie
 
 _Note this matches the D3DXMesh::Optimize method and D3DXOptimizeFaces function definitions of the face remap array._
 
-_vertexCache_ is the size of the vertex cache to assume for the optimization. This number should range from 1 to 64, and defaults to 32.
+_vertexCache_ is the size of the vertex cache to simulate for the optimization. This number should range from 1 to 64, and defaults to 32.
 
 # Remarks
 The primary benefits of using Forsyth's algorithm are:

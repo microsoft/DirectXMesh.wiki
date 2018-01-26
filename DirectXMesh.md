@@ -53,7 +53,7 @@ Direct3D can render valid meshes with the same visual results no matter how the 
 A complete mesh optimization includes the following steps:
 
 <table>
- <tr><td>**Hoppe**</td><td>**Forsyth**</td></tr>
+ <tr><td><b>Hoppe</b></td><td><b>Forsyth</b></td></tr>
  <tr><td>GenerateAdjacencyAndPointReps</td><td></td></tr>
  <tr><td>Clean </td><td>Clean </td></tr>
  <tr><td>AttributeSort </td><td>AttributeSort </td></tr>

@@ -22,6 +22,8 @@ Reorders faces to improve post-transform vertex cache reuse using the Forsyth al
        uint32_t* faceRemap,
        uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
 
+See also [[OptimizeFaces]]
+
 # Parameters
 
 _faceRemap_ is an array describing the reordering, and must have _nFaces_ entries. See [[ReorderIB]] for details.

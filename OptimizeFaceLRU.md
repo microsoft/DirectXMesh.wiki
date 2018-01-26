@@ -34,7 +34,7 @@ _vertexCache_ is the size of the vertex cache to simulate for the optimization. 
 The primary benefits of using Forsyth's algorithm are:
 
 1. Adjacency is not required
-2. If the simulated cache size is too large for the target hardware, performance drop-off tends to be more graceful than the Hoppe algorithm. 
+2. If the simulated cache size is too large for the target hardware, performance drop-off tends to be more graceful than the Hoppe algorithm. Therefore a less conservative simulated cache size is required in practice.
 
 Degenerate and 'unused' faces are skipped by the optimization, so they do not appear in the remap order.
 

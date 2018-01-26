@@ -49,6 +49,8 @@ Note that optimizing for a _vertexCache_ larger than is present on the hardware 
 
 Degenerate and 'unused' faces are skipped by the optimization, so they do not appear in the remap order.
 
+> There are models where the optimization fails to produce a faster ordering. For this reason, you should evaluate the original and optimized models with [[ComputeVertexCacheMissRate]]. If the new model is worse, use the original.
+
 # Example
 
     auto mesh = std::unique_ptr<WaveFrontReader<uint16_t>>();

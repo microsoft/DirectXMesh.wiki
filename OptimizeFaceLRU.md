@@ -48,10 +48,6 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
     size_t nFaces = mesh->indices.size() / 3;
     size_t nVerts = mesh->vertices.size();
 
-    std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
-    for( size_t j = 0; j < nVerts; ++j )
-       pos[ j ] = mesh->vertices[ j ].position;
-
     std::unique_ptr<uint32_t[]> faceRemap( new uint32_t[ nFaces ] );
     if ( FAILED( OptimizeFacesLRU( &mesh->indices.front(), nFaces,
        faceRemap.get() ) ) )

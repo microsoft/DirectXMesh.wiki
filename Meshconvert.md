@@ -5,7 +5,7 @@ _The original tool imported from legacy X files. This version imports from Wavef
 # Syntax
 ``Meshconvert.exe`` uses the following command syntax:
 
-    meshconvert [-r] [-n | -na | -ne] [-t | -tb] [-cw] [-op] [-c] [-ta | -ga]
+    meshconvert [-r] [-n | -na | -ne] [-t | -tb] [-cw] [-op | -oplru] [-c] [-ta | -ga]
     [-sdkmesh | -cmo | -vbo] [-nodds] [-flip] [-flipu] [-flipv] [-flipz]
     [-o <filename>] [-y]
     [-nologo] [-flist <filename>]
@@ -27,7 +27,8 @@ The optional command-line switches are described in the following table.
 
 **-cw**: faces are clockwise (defaults to counter-clockwise) for generating normal
 
-**-op**: vertex cache optimize the mesh (implies -c)
+**-op**: vertex cache optimize the mesh (implies -c) using the Hoppe algorithm.   
+**-oplru**: vertex cache optimize the mesh (implies -c) using the Forsyth algorithm.
 
 **-c**: mesh cleaning including vertex duplication for attribute sets.
 

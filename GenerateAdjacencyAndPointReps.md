@@ -14,7 +14,7 @@ Generates the adjacency and/or point representatives for a mesh.
 
 # Parameters
 
-_epsilon_: Threshold used when comparing positions for shared/duplicate positions. This value can be 0 for bit-wise identical vertex positions.
+_epsilon_: Threshold used when comparing positions for shared/duplicate positions for geometric adjancecy. This value can be 0 for bit-wise identical vertex positions, which results in topological adjacency.
 
 If _pointRep_ is nullptr, it is still generated as part of the computation but is not returned to the caller.
 

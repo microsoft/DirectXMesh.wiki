@@ -29,7 +29,7 @@ This should be done after all required face reordering. See [[ReorderIB]] and [[
 This is the pseudo-code for how to apply a vertex remap to an index buffer:
 
     for each j in nVerts
-        vertexRemapInverse[vertexRemap[j]] = k
+        vertexRemapInverse[ vertexRemap[ j ] ] = j
 
     for each i in (nFaces *3 )
        newIndices[ i ] = vertexRemapInverse[ indices[ i ] ]

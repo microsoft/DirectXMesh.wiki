@@ -20,7 +20,7 @@ The _vbout_ buffer must be (_nVerts_+_nDupVerts_)*_stride_ bytes.
 
 The _prout_ buffer must have _nVerts_+_nDupVerts_ entries.
 
-A _vertexRemap_ is an array with _nVerts_+_nDupVerts_ elements that describes how to reorder the vertices of the original mesh: ``oldLoc = faceRemap[newLoc]``. See [[OptimizeVertices]]. It can be nullptr for an 'identity' remap when just performing duplication.
+A _vertexRemap_ is an array with _nVerts_+_nDupVerts_ elements that describes how to reorder the vertices of the original mesh: ``oldLoc = vertexRemap[newLoc]``. See [[OptimizeVertices]]. It can be nullptr for an 'identity' remap when just performing duplication.
 
 _dupVerts_ contains _nDupVerts_ elements indicating vertices that need duplicating. Each entry indicates the index of the original vbin vertex buffer to duplicate. The _vertexRemap_ array also indicates reorder information for the duplicated vertices. _dupVerts_ can be nullptr if _nDupVerts_ is 0.
 

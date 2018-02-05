@@ -20,7 +20,7 @@ Finishes mesh optimization by updating an index buffer based on a vertex remap.
 
 # Parameters
 
-A _vertexRemap_ is an array with _nVerts_ elements that describes how to reorder the vertices of the original mesh. This maps the original vertex location to the optimized location (i.e. ``oldLoc = vertexRemap[newLoc]``). See [[OptimizeVertices]].
+A _vertexRemap_ is an array with _nVerts_ elements that describes how to reorder the vertices of the original mesh (i.e. ``oldLoc = vertexRemap[newLoc]``). See [[OptimizeVertices]].
 
 # Remarks
 

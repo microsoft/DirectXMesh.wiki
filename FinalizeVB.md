@@ -24,15 +24,15 @@ _dupVerts_ contains _nDupVerts_ elements indicating vertices that need duplicati
 This is the pseudo-code for applying a vertex remap to a vertex buffer:
 
     for each j in nVerts
-        vertexRemapInverse[ vertexRemap[ j ] ] = j
-
-    for each j in nVerts
-        newIndex = vertexRemapInverse[ j ]
-        if ( newIndex != -1 )
-           memcpy( newVB + newIndex * stride,
-                   oldVB + j * stride,
+        srcIndex = vertexRemap[ j ]
+        if ( srcIndex != -1 )
+           memcpy( newVB + j * stride,
+                   oldVB + srcIndex * stride,
                    stride )
   
+    for each j in nVerts
+        vertexRemapInverse[ vertexRemap[ j ] ] = j
+
     for each j in nDupVerts
        newIndex = vertexRemapInverse[ j + nVerts ]
        if ( newIndex != -1 )

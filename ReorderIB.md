@@ -16,7 +16,7 @@ Reorders a 16-bit or 32-bit index buffer based on a face remap array.
 
 # Parameters
 
-A _faceRemap_ is an array with _nFaces_ elements that describes how to reorder the faces of the original mesh. For each face in the optimized mesh, it provides the original location of that face. See [[AttributeSort]] and [[OptimizeFaces]].
+A _faceRemap_ is an array with _nFaces_ elements that describes how to reorder the faces of the original mesh. For each face in the optimized mesh, it provides the original location of that face (i.e. ``oldLoc = faceRemap[newLoc]``). See [[AttributeSort]] and [[OptimizeFaces]].
 
 # Remarks
 

@@ -9,7 +9,7 @@ _This optimizes draw submission by minimizing state changes and maximizing draw 
 
 The _attributes_ array is sorted by this function, and is used as both an input and an output.
 
-_faceRemap_ indicates the new face ordering. See [[ReorderIB]] and [[ReorderIBAndAdjacency]] for details.
+_faceRemap_ indicates the new face ordering: ``oldLoc = faceRemap[newLoc]``. See [[ReorderIB]] and [[ReorderIBAndAdjacency]] for details.
 
 # Remarks
 

@@ -9,7 +9,7 @@ Reorders vertices in order of use by the index buffer which optimizes for the ve
        uint32_t* vertexRemap );
 
 # Parameters
-_vertexRemap_ is an array describing the reordering, and must be _nVerts_ in size. See [[FinalizeIB]], [[FinalizeVB]], and [[FinalizeVBAndPointReps]] for details.
+_vertexRemap_ is an array describing the reordering, and must be _nVerts_ in size: ``oldLoc = vertexRemap[newLoc]``. See [[FinalizeIB]], [[FinalizeVB]], and [[FinalizeVBAndPointReps]] for details.
 
 _Note this matches the D3DXMesh::Optimize method and D3DXOptimizeVertices function definitions of the vertex remap array._
 

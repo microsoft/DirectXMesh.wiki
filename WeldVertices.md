@@ -53,6 +53,8 @@ It is recommended that after you perform welding that you use [[OptimizeVertices
 
     if ( FAILED( WeldVertices(newIndices.get(), nFaces, nVerts, preps.get(), nullptr,
         {
+            static const XMVECTORF32 s_Epsilon = { { { 1e-20f, 1e-20f, 1e-20f, 1e-20f } } };
+
             XMVECTOR vA = XMLoadFloat3(&mesh->vertices[ v0 ].position);
             XMVECTOR vB = XMLoadFloat3(&mesh->vertices[ v1 ].position);
 

@@ -32,6 +32,14 @@ After applying the vertex remap, any point reps are invalid as the vertices have
 
 # Example
 
+    auto mesh = std::unique_ptr<WaveFrontReader<uint16_t>>();
+
+    if ( FAILED( mesh->Load( L"test.obj" ) ) )
+       // Error
+
+    size_t nFaces = mesh->indices.size() / 3;
+    size_t nVerts = mesh->vertices.size();
+
     std::unique_ptr<uint32_t[]> vertRemap( new uint32_t[ nVerts ] );
     size_t trailingUnused = 0;
     if ( FAILED( OptimizeVertices( indices, nFaces, nVerts,

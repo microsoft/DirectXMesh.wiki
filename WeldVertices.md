@@ -78,11 +78,12 @@ It is recommended that after you perform welding that you use [[OptimizeVertices
 
     std::unique_ptr<uint32_t[]> vertRemap( new uint32_t[ nVerts ] );
     size_t trailingUnused = 0;
-    if ( FAILED( OptimizeVertices( newIndices.get(), nFaces, nVerts, vertRemap.get(), &trailingUnused ) ) )
+    if ( FAILED( OptimizeVertices( newIndices.get(), nFaces, nVerts,
+        vertRemap.get(), &trailingUnused ) ) )
        // Error
 
     std::unique_ptr<WaveFrontReader<uint16_t>::Vertex> vb(
-       new WaveFrontReader<uint16_t>::Vertex[ nVerts ] );
+       new WaveFrontReader<uint16_t>::Vertex[ nVerts - trailingUnused ] );
 
     if ( FAILED( CompactVB( mesh->vertices.data(),
        sizeof(WaveFrontReader<uint16_t>::Vertex),

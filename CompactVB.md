@@ -17,6 +17,8 @@ _trailingUnused_ is the number of "unused" vertex positions at the end of the re
 
 # Remarks
 
+This function is typically used in conjunction with [[WeldVertices]].
+
 This is the pseudo-code for applying a vertex remap to a vertex buffer:
 
     for each j in nVerts
@@ -27,3 +29,21 @@ This is the pseudo-code for applying a vertex remap to a vertex buffer:
                    stride )
 
 After applying the vertex remap, any point reps are invalid as the vertices have been moved.
+
+# Example
+
+    std::unique_ptr<uint32_t[]> vertRemap( new uint32_t[ nVerts ] );
+    size_t trailingUnused = 0;
+    if ( FAILED( OptimizeVertices( indices, nFaces, nVerts,
+        vertRemap.get(), &trailingUnused ) ) )
+       // Error
+
+    std::unique_ptr<WaveFrontReader<uint16_t>::Vertex> vb(
+       new WaveFrontReader<uint16_t>::Vertex[ nVerts - trailingUnused ] );
+
+    if ( FAILED( CompactVB( mesh->vertices.data(),
+       sizeof(WaveFrontReader<uint16_t>::Vertex),
+       nVerts, trailingUnused, vertRemap.get(), vb.get() ) ) )
+       // Error
+
+

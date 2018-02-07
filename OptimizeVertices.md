@@ -2,16 +2,18 @@ Reorders vertices in order of use by the index buffer which optimizes for the ve
 
     HRESULT OptimizeVertices(
        const uint16_t* indices, size_t nFaces, size_t nVerts,
-       uint32_t* vertexRemap );
+       uint32_t* vertexRemap, size_t* trailingUnused = nullptr );
 
     HRESULT OptimizeVertices(
        const uint32_t* indices, size_t nFaces, size_t nVerts,
-       uint32_t* vertexRemap );
+       uint32_t* vertexRemap, size_t* trailingUnused = nullptr );
 
 # Parameters
 _vertexRemap_ is an array describing the reordering, and must be _nVerts_ in size: ``oldLoc = vertexRemap[newLoc]``. See [[FinalizeIB]], [[FinalizeVB]], and [[FinalizeVBAndPointReps]] for details.
 
-_Note this matches the D3DXMesh::Optimize method and D3DXOptimizeVertices function definitions of the vertex remap array._
+> Note this matches the D3DXMesh::Optimize method and D3DXOptimizeVertices function definitions of the vertex remap array.
+
+_trailingUnused_ is an optional output parameter that returns the number of "unused" vertex positions in the remap array. In the optimized remap, these will always be at the end of the list. You can use this value in combination with [[CompactVB]] to trim out unused vertex data.
 
 # Remarks
 Any 'unused' vertices are eliminated and the extra space is left at the end of the vertex buffer when applied.

@@ -44,7 +44,7 @@ It is recommended that after you perform welding that you use [[OptimizeVertices
        pos[ j ] = mesh->vertices[ j ].position;
 
     std::unique_ptr<uint32_t[]> preps( new uint32_t[ nVerts ] );
-    if ( FAILED( GenerateAdjacencyAndPointReps( &mesh->indices.front(), nFaces,
+    if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
        pos.get(), nVerts, 0.f, preps.get(), nullptr ) ) )
        // Error
 
@@ -77,17 +77,15 @@ It is recommended that after you perform welding that you use [[OptimizeVertices
         // Error
 
     std::unique_ptr<uint32_t[]> vertRemap( new uint32_t[ nVerts ] );
-    if ( FAILED( OptimizeVertices( newIndices.get(), nFaces, nVerts, vertRemap.get() ) ) )
-       // Error
-
-    if ( FAILED( FinalizeIB( newIndices.get(), nFaces, vertRemap.get(), nVerts ) ) )
+    size_t trailingUnused = 0;
+    if ( FAILED( OptimizeVertices( newIndices.get(), nFaces, nVerts, vertRemap.get(), &trailingUnused ) ) )
        // Error
 
     std::unique_ptr<WaveFrontReader<uint16_t>::Vertex> vb(
        new WaveFrontReader<uint16_t>::Vertex[ nVerts ] );
 
-    if ( FAILED( FinalizeVB( &mesh->vertices.front(),
+    if ( FAILED( CompactVB( mesh->vertices.data(),
        sizeof(WaveFrontReader<uint16_t>::Vertex),
-       nVerts, nullptr, 0, vertRemap.get(), vb.get() ) ) )
+       nVerts, trailingUnused, vertRemap.get(), vb.get() ) ) )
        // Error
 

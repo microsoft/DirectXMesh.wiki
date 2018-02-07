@@ -1,11 +1,13 @@
 Welds together replicated vertices that have equal attributes using a supplied test function.
 
-    HRESULT WeldVertices( uint16_t* indices, size_t nFaces,
+    HRESULT WeldVertices(
+        uint16_t* indices, size_t nFaces,
         size_t nVerts, const uint32_t* pointRep,
         uint32_t* vertexRemap,
         std::function<bool (uint32_t v0, uint32_t v1)> weldTest );
 
-    HRESULT WeldVertices( uint32_t* indices, size_t nFaces,
+    HRESULT WeldVertices(
+        uint32_t* indices, size_t nFaces,
         size_t nVerts, const uint32_t* pointRep,
         uint32_t* vertexRemap,
         std::function<bool (uint32_t v0, uint32_t v1)> weldTest );

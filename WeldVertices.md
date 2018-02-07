@@ -17,7 +17,7 @@ The _indices_ array is provided as an input, and is modified by the weld operati
 
 _pointRep_ is required for the weld vertices operation and should be computed using [[GenerateAdjacencyAndPointReps]]. The choice of the epsilon parameter passed to that function determines the candidate set of potential vertices to weld, and if 0 is used topographical point-representatives are computed.
 
-_vertexRemap_ is an array describing the welded vertices, and must be _nVerts_ in size: ``oldLoc = vertexRemap[newLoc]``. This parameter is optional and can be nullptr.
+_vertexRemap_ is an array describing the welded vertices, and must be _nVerts_ in size: ``oldLoc = vertexRemap[newLoc]``. Removed vertices will be set to ``uint32_t(-1)``. This parameter is optional and can be nullptr.
 
 _weldTest_ is invoked to compare two vertices which are candidates for welding based on the point-representatives.
 

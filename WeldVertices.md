@@ -49,7 +49,7 @@ It is recommended that after you perform welding that you use [[OptimizeVertices
        // Error
 
     std::unique_ptr<uint16_t[]> newIndices( new uint16_t[ nFaces * 3 ] );
-    memcpy(newIndices.get(), mesh->indices.data(), sizeof(uint16_t) * nFaces * 3;
+    memcpy(newIndices.get(), mesh->indices.data(), sizeof(uint16_t) * nFaces * 3);
 
     if ( FAILED( WeldVertices(newIndices.get(), nFaces, nVerts, preps.get(), nullptr,
         {

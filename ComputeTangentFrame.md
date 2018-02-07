@@ -60,7 +60,7 @@ Due to the C++ overload resolution rules, if you want to call ComputeTangentFram
 
     std::unique_ptr<XMFLOAT3[]> bitangents( new XMFLOAT3[ nVerts ] );
 
-    if ( FAILED( ComputeTangentFrame( &mesh->indices.front(), nFaces,
+    if ( FAILED( ComputeTangentFrame( mesh->indices.data(), nFaces,
        pos.get(), normals.get(), texcoords.get(), nVerts,
        static_cast<XMFLOAT3*>(nullptr), bitangents.get() ) ) )
        // Error
@@ -84,7 +84,7 @@ Due to the C++ overload resolution rules, if you want to call ComputeTangentFram
 
     std::unique_ptr<XMFLOAT3[]> normals( new XMFLOAT3[ nVerts ] );
 
-    if ( FAILED( ComputeNormals( &mesh->indices.front(), nFaces,
+    if ( FAILED( ComputeNormals( mesh->indices.data(), nFaces,
        pos.get(), nVerts, CNORM_DEFAULT, normals.get() ) ) )
        // Error
 
@@ -98,7 +98,7 @@ Due to the C++ overload resolution rules, if you want to call ComputeTangentFram
     std::unique_ptr<XMFLOAT3[]> tangents( new XMFLOAT3[ nVerts ] );
     std::unique_ptr<XMFLOAT3[]> bitangents( new XMFLOAT3[ nVerts ] );
 
-    if ( FAILED( ComputeTangentFrame( &mesh->indices.front(), nFaces,
+    if ( FAILED( ComputeTangentFrame( mesh->indices.data(), nFaces,
        pos.get(), normals.get(), texcoords.get(), nVerts,
        tangents.get(), bitangents.get() ) ) )
        // Error

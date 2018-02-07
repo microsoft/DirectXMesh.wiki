@@ -41,7 +41,7 @@ These functions assume the triangular mesh description is valid. See [[Validate]
        pos[ j ] = mesh->vertices[ j ].position;
 
     std::unique_ptr<XMFLOAT3[]> normals( new XMFLOAT3[ nVerts ] );
-    if ( FAILED( ComputeNormals( &mesh->indices.front(), nFaces,
+    if ( FAILED( ComputeNormals( mesh->indices.data(), nFaces,
        pos.get(), nVerts, CNORM_DEFAULT, normals.get() ) ) )
        // Error
 

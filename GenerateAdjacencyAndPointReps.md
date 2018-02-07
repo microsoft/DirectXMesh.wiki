@@ -42,13 +42,13 @@ This computes a topological adjacency:
 
     std::unique_ptr<uint32_t[]> adj( new uint32_t[ mesh->indices.size() ] );
     if ( FAILED ( GenerateAdjacencyAndPointReps(
-       &mesh->indices.front(), nFaces,
+       mesh->indices.data(), nFaces,
        pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )
        // Error
 
 Changing the last statement to use a non-zero epsilon returns a geometric adjacency:
 
     if ( FAILED ( GenerateAdjacencyAndPointReps(
-       &mesh->indices.front(), nFaces,
+       mesh->indices.data(), nFaces,
        pos.get(), nVerts, 1e-5f, nullptr, adj.get() ) ) )
        // Error

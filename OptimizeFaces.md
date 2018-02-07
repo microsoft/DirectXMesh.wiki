@@ -66,17 +66,17 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
        pos[ j ] = mesh->vertices[ j ].position;
 
     std::unique_ptr<uint32_t[]> adj( new uint32_t[ mesh->indices.size() ] );
-    if ( FAILED( GenerateAdjacencyAndPointReps( &mesh->indices.front(), nFaces,
+    if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
        pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )
        // Error
 
     std::unique_ptr<uint32_t[]> faceRemap( new uint32_t[ nFaces ] );
-    if ( FAILED( OptimizeFaces( &mesh->indices.front(), nFaces, adj.get(),
+    if ( FAILED( OptimizeFaces( mesh->indices.data(), nFaces, adj.get(),
        faceRemap.get() ) ) )
        // Error
 
     std::unique_ptr<uint16_t[]> newIndices( new uint16_t[ nFaces * 3 ] );
-    if ( FAILED( ReorderIB( &mesh->indices.front(), nFaces, faceRemap.get(),
+    if ( FAILED( ReorderIB( mesh->indices.data(), nFaces, faceRemap.get(),
        newIndices.get() ) ) )
        // Error
 

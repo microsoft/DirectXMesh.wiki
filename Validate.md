@@ -42,7 +42,7 @@ Other possible failure codes include ``E_INVALIDARG`` and ``E_OUTOFMEMORY``.
     size_t nFaces = mesh->indices.size() / 3;
     size_t nVerts = mesh->vertices.size();
 
-    hr = Validate( &mesh->indices.front(), nFaces, nVerts, nullptr, VALIDATE_DEFAULT );
+    hr = Validate( mesh->indices.data(), nFaces, nVerts, nullptr, VALIDATE_DEFAULT );
     if ( FAILED(hr) )
        // E_FAIL indicates that mesh failed validation
 

@@ -33,8 +33,8 @@ The ResourceLoading sample used a vertex layout of ``{ XMFLOAT3 position, XMFLOA
         
     std::vector<Vertex> vertices;
     vertices.resize( numVertices );
-    vboFile.read( reinterpret_cast<char*>( &vertices.front() ), sizeof(Vertex) * numVertices );
+    vboFile.read( reinterpret_cast<char*>( vertices.data() ), sizeof(Vertex) * numVertices );
 
     std::vector<uint16_t> indices;
     indices.resize( numIndices );
-    vboFile.read( reinterpret_cast<char*>( &indices.front() ), sizeof(uint16_t) * numIndices );
+    vboFile.read( reinterpret_cast<char*>( indices.data() ), sizeof(uint16_t) * numIndices );

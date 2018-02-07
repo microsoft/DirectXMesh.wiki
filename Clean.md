@@ -53,12 +53,12 @@ This is an initial step in performing full mesh optimization, particularly the a
        pos[ j ] = mesh->vertices[ j ].position;
 
     std::unique_ptr<uint32_t[]> adj( new uint32_t[ mesh->indices.size() ] );
-    if ( FAILED( GenerateAdjacencyAndPointReps( &mesh->indices.front(), nFaces,
+    if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
        pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )
        // Error
 
     std::unique_ptr<uint16_t[]> indices( new uint16_t[ nFaces * 3 ] );
-    memcpy( indices.get(), &mesh->indices.front(), sizeof(uint16_t) * nFaces * 3 ) );
+    memcpy( indices.get(), mesh->indices.data(), sizeof(uint16_t) * nFaces * 3 ) );
 
     std::vector<uint32_t> dupVerts;
     hr = Clean( indices.get(), nFaces, nVerts, adj.get(), nullptr, dupVerts, true );

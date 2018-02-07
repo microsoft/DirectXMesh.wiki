@@ -52,12 +52,12 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
     size_t nFaces = mesh->indices.size() / 3;
 
     std::unique_ptr<uint32_t[]> faceRemap( new uint32_t[ nFaces ] );
-    if ( FAILED( OptimizeFacesLRU( &mesh->indices.front(), nFaces,
+    if ( FAILED( OptimizeFacesLRU( mesh->indices.data(), nFaces,
        faceRemap.get() ) ) )
        // Error
 
     std::unique_ptr<uint16_t[]> newIndices( new uint16_t[ nFaces * 3 ] );
-    if ( FAILED( ReorderIB( &mesh->indices.front(), nFaces, faceRemap.get(),
+    if ( FAILED( ReorderIB( mesh->indices.data(), nFaces, faceRemap.get(),
        newIndices.get() ) ) )
        // Error
 

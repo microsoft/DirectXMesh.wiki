@@ -8,6 +8,7 @@
 // http://go.microsoft.com/fwlink/?LinkId=226208
 //
 // Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
 //--------------------------------------------------------------------------------------
 
 #include <windows.h>

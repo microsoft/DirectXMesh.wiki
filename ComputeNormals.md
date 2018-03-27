@@ -25,7 +25,7 @@ These functions assume the triangular mesh description is valid. See [[Validate]
 
 # Example
 
-    auto mesh = std::unique_ptr<WaveFrontReader<uint16_t>>();
+    auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
 
     if ( FAILED( mesh->Load( L"test.obj" ) ) )
        // Error

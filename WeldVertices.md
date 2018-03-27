@@ -31,7 +31,7 @@ It is recommended that after you perform welding that you use [[OptimizeVertices
 
 # Example
 
-    auto mesh = std::unique_ptr<WaveFrontReader<uint16_t>>();
+    auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
 
     if ( FAILED( mesh->Load( L"test.obj" ) ) )
        // Error

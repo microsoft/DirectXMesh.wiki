@@ -44,7 +44,7 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
 
 # Example
 
-    auto mesh = std::unique_ptr<WaveFrontReader<uint16_t>>();
+    auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
 
     if ( FAILED( mesh->Load( L"test.obj" ) ) )
        // Error

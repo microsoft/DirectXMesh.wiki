@@ -259,7 +259,7 @@ static void DumpVB( UINT id, const VSD3DStarter::Vertex* vb, size_t count, bool 
     size_t lowbound = 5;
     size_t hibound = ( count > 5 ) ? ( count - 5 ) : 0;
     
-    wprintf(L"\tVB #%u - %Iu vertices\n", id, count);
+    wprintf(L"\tVB #%u - %zu vertices\n", id, count);
 
     if ( !full )
         return;
@@ -300,7 +300,7 @@ static void DumpSkinVB( UINT id, const VSD3DStarter::SkinningVertex* vb, size_t 
     size_t lowbound = 5;
     size_t hibound = ( count > 5 ) ? ( count - 5 ) : 0;
     
-    wprintf(L"\tSkinningVB #%u - %Iu vertices\n", id, count);
+    wprintf(L"\tSkinningVB #%u - %zu vertices\n", id, count);
 
     if ( !full )
         return;
@@ -335,7 +335,7 @@ static void DumpIB( UINT id, const index_t* ib, size_t count, bool full )
     size_t lowbound = 5;
     size_t hibound = ( nFaces > 5 ) ? ( nFaces - 5 ) : 0;
 
-    wprintf(L"\tIB #%u - %Iu indices (%Iu faces)\n", id, count, nFaces);
+    wprintf(L"\tIB #%u - %zu indices (%zu faces)\n", id, count, nFaces);
 
     if ( !full )
         return;
@@ -432,7 +432,7 @@ int wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
         usedSize += sizeof(UINT);
         EOFCHECK;
 
-        wprintf( L" Mesh #%Iu '%s'\n\tMaterials (%u)\n", mesh, meshName, *nMats );
+        wprintf( L" Mesh #%zu '%s'\n\tMaterials (%u)\n", mesh, meshName, *nMats );
 
         for( UINT j = 0; j < *nMats; ++j )
         {
@@ -596,7 +596,7 @@ int wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
                 }
                 else if ( ( it->StartIndex + it->PrimCount*3 ) > ibs[ it->IndexBufferIndex ] )
                 {
-                    wprintf( L"ERROR: Submesh %u references invalid indices in IB %u with %Iu indices (%u, %u)\n", j,
+                    wprintf( L"ERROR: Submesh %u references invalid indices in IB %u with %zu indices (%u, %u)\n", j,
                              it->IndexBufferIndex, ibs[it->IndexBufferIndex], it->StartIndex, it->PrimCount );
                 }
             }

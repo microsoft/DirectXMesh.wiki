@@ -131,7 +131,7 @@ static void DumpVB( const VBO::vertex_t* vb, size_t count, bool full )
     size_t lowbound = 5;
     size_t hibound = ( count > 5 ) ? ( count - 5 ) : 0;
     
-    wprintf(L"%Iu vertices\n", count);
+    wprintf(L"%zu vertices\n", count);
 
     if ( !full )
         return;
@@ -167,7 +167,7 @@ static void DumpIB( const index_t* ib, size_t count, bool full )
     size_t lowbound = 5;
     size_t hibound = ( nFaces > 5 ) ? ( nFaces - 5 ) : 0;
 
-    wprintf(L"%Iu indices (%Iu faces)\n", count, nFaces);
+    wprintf(L"%zu indices (%zu faces)\n", count, nFaces);
 
     if ( !full )
         return;

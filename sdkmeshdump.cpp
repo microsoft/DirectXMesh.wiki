@@ -549,7 +549,7 @@ static void DumpIB( UINT id, const index_t* ib, size_t count, bool full )
     size_t lowbound = 5;
     size_t hibound = ( nFaces > 5 ) ? ( nFaces - 5 ) : 0;
 
-    wprintf(L"\tIB #%u - %Iu indices (%Iu faces) %ls\n", id, count, nFaces, (sizeof(index_t) == 2) ? L"IT_16BIT" : L"IT_32BIT");
+    wprintf(L"\tIB #%u - %zu indices (%zu faces) %ls\n", id, count, nFaces, (sizeof(index_t) == 2) ? L"IT_16BIT" : L"IT_32BIT");
 
     if ( !full )
         return;

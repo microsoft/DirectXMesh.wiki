@@ -19,8 +19,7 @@ int main()
         return 1;
     }
 
-    D3DPRESENT_PARAMETERS d3dpp; 
-    ZeroMemory( &d3dpp, sizeof(d3dpp) );
+    D3DPRESENT_PARAMETERS d3dpp = {};
     d3dpp.Windowed   = TRUE;
     d3dpp.SwapEffect = D3DSWAPEFFECT_COPY;
 

@@ -711,7 +711,7 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
             return false;
         }
    
-        wprintf( L"\tVB #%u - %I64u vertices, %I64u stride\n", j, vh.NumVertices, vh.StrideBytes );
+        wprintf( L"\tVB #%u - %llu vertices, %llu stride\n", j, vh.NumVertices, vh.StrideBytes );
 
         DumpDecl( vh.Decl, MAX_VERTEX_ELEMENTS );
     }
@@ -833,7 +833,7 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
                         }
                         else
                         {
-                            wprintf( L"\t\t Subset %u '%hs'\n\t\t\t material %u, %ls\n\t\t\tindex start %I64u, index count %I64u\n\t\t\tvertex start %I64u, vertex count %I64u\n", sIndex, subset.Name,
+                            wprintf( L"\t\t Subset %u '%hs'\n\t\t\t material %u, %ls\n\t\t\tindex start %llu, index count %llu\n\t\t\tvertex start %llu, vertex count %llu\n", sIndex, subset.Name,
                                     subset.MaterialID, primType, subset.IndexStart, subset.IndexCount, subset.VertexStart, subset.VertexCount );
                         }
                     }

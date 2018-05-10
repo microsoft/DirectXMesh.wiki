@@ -133,6 +133,7 @@ The following standard parameters are used throughout the library:
   * These are in the same face order as the _indices_ array.
 
 # Adding to a VS solution
+## Using project-to-project references
 In your application's solution, right-click on the Solution and use **Add \ Existing Project...** to add the appropriate ``.vcxproj`` file to your solution.
 
 <table>
@@ -182,3 +183,12 @@ In your application's project, right-click on the **Project** and use "Reference
 In your application's project settings, on the "C++ / General" page set Configuration to "All Configurations", set Platform to "All Platforms", and then add the relative path to `DirectXMesh;`--assuming you have the DirectXMesh folder in the same directory as your ``sln`` file, it should be `$(SolutionDir$)\DirectXMesh;`--to the _Additional Include Directories_ properties. Click Apply.
 
 See the [Visual C++ Team Blog](http://blogs.msdn.com/b/vcblog/archive/2010/05/03/flexible-project-to-project-references.aspx)
+
+## Using NuGet package manager
+Alternatively you can use NuGet to install one of the DirectXMesh packages. Use *Project / Manage NuGet Packages...* then select "Online" and search for "DirectXMesh".
+
+* Use Id: [directxmesh_desktop_2015](https://www.nuget.org/packages/directxmesh_desktop_2015/) for Windows desktop C++ applications building with VS 2015 or VS 2017 Community, VS 2015 or VS 2017 Professional or higher.
+* Use id: [directxmesh_uwp](https://www.nuget.org/packages/directxmesh_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2015 or VS 2017 Community, VS 2015 or VS 2017 Professional or higher. _This includes DirectX 12 support._
+
+You should use the NuGet interface to check for updates if you have an older version installed.
+

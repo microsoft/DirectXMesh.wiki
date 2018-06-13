@@ -5,7 +5,7 @@ _The original tool imported from legacy X files. This version imports from Wavef
 # Syntax
 ``Meshconvert.exe`` uses the following command syntax:
 
-    meshconvert [-r] [-n | -na | -ne] [-t | -tb] [-cw] [-op | -oplru] [-c] [-ta | -ga]
+    meshconvert [-r] [-n | -na | -ne] [-t | -tb] [-cw] [-ib32] [-op | -oplru] [-c] [-ta | -ga]
     [-sdkmesh | -cmo | -vbo] [-nodds] [-flip] [-flipu] [-flipv] [-flipz]
     [-o <filename>] [-y]
     [-nologo] [-flist <filename>]
@@ -26,6 +26,8 @@ The optional command-line switches are described in the following table.
 **-tb**: generate tangents and bi-tangents (aka bi-normals).
 
 **-cw**: faces are clockwise (defaults to counter-clockwise) for generating normal
+
+**-ib32**: Forces the use of 32-bit indices for ``SDKMESH`` output. By default it will attempt to write 16-bit indices if possible. This switch is not supported by ``CMO`` or ``VBO``.
 
 **-op**: vertex cache optimize the mesh (implies -c) using the Hoppe algorithm.   
 **-oplru**: vertex cache optimize the mesh (implies -c) using the Forsyth algorithm.

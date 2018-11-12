@@ -10,13 +10,13 @@ The Autodesk FBX file format is an interchange format for 3D assets. It is extre
 [Samples Content Exporter](http://go.microsoft.com/fwlink/?LinkId=226208)
 
 # CMO
-Compiled Mesh Object (CMO) is a simple runtime format that is supported by the Visual Studio content pipeline (VS 2012, VS 2013). This support provides the ability for Visual Studio to build a CMO from an  Autodesk FBX,  Collada DAE, or  Wavefront OBJ file.
+Compiled Mesh Object (CMO) is a simple runtime format that is supported by the Visual Studio content pipeline (introduced in VS 2012). This support provides the ability for Visual Studio to build a CMO from an  Autodesk FBX,  Collada DAE, or  Wavefront OBJ file.
 
 CMO is supported as a runtime format for DirectXTK's Model class.
 
 [Visual Studio Starter Kit](http://aka.ms/vs3dkitwin)
 
-[Visual Studio content pipeline](http://msdn.microsoft.com/en-us/library/hh315737.aspx)
+[Visual Studio content pipeline](https://docs.microsoft.com/en-us/visualstudio/designers/working-with-3-d-assets-for-games-and-apps)
 
 [DirectX Tool Kit](http://go.microsoft.com/fwlink/?LinkId=248929)
 
@@ -85,4 +85,4 @@ The XFile APIs are only supported by the legacy DirectX SDK in the D3DX9 DLL.
 
 The binary version of X files were intended as a runtime format, but the text version of X files have become a source file used by various community model libraries, and is supported by various freeware tools.
 
-See [MSDN](http://msdn.microsoft.com/en-us/library/windows/desktop/bb173014.aspx)
+See [Microsoft docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d9/dx9-graphics-reference-x-file-format)

@@ -1,14 +1,16 @@
-These functions "clean" a mesh by eliminating common problems (see [[Validate]]) by modifying indices, adjacency, and/or duplicating vertices. 
+These functions "clean" a mesh by eliminating common problems (see [[Validate]]) by modifying indices, adjacency, and/or duplicating vertices.
 
-    HRESULT Clean(
-       uint16_t* indices, size_t nFaces, size_t nVerts,
-       uint32_t* adjacency, const uint32_t* attributes,
-       std::vector<uint32_t>& dupVerts, bool breakBowties=false );
+```cpp
+HRESULT Clean(
+   uint16_t* indices, size_t nFaces, size_t nVerts,
+   uint32_t* adjacency, const uint32_t* attributes,
+   std::vector<uint32_t>& dupVerts, bool breakBowties=false );
 
-    HRESULT Clean(
-       uint32_t* indices, size_t nFaces, size_t nVerts,
-       uint32_t* adjacency, const uint32_t* attributes,
-       std::vector<uint32_t>& dupVerts, bool breakBowties=false );
+HRESULT Clean(
+   uint32_t* indices, size_t nFaces, size_t nVerts,
+   uint32_t* adjacency, const uint32_t* attributes,
+   std::vector<uint32_t>& dupVerts, bool breakBowties=false );
+```
 
 # Parameters
 
@@ -28,7 +30,7 @@ This function will fail if the _indices_ or _adjacency_ values are out-of-range 
 
 The return value of ``HRESULT_FROM_WIN32( ERROR_ARITHMETIC_OVERFLOW )`` indicates that the combined input nVerts plus the number of duplicated dupVerts exceeds 32-bits.
 
-_Since that cleanup occurs in phases, so some changes may have already been applied to provided buffers even on an error result._
+> Since that cleanup occurs in phases, so some changes may have already been applied to provided buffers even on an error result.
 
 # Remarks
 
@@ -40,27 +42,29 @@ This is an initial step in performing full mesh optimization, particularly the a
 
 # Example
 
-    auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+```cpp
+auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
 
-    if ( FAILED( mesh->Load( L"test.obj" ) ) )
-       // Error
+if ( FAILED( mesh->Load( L"test.obj" ) ) )
+   // Error
 
-    size_t nFaces = mesh->indices.size() / 3;
-    size_t nVerts = mesh->vertices.size();
+size_t nFaces = mesh->indices.size() / 3;
+size_t nVerts = mesh->vertices.size();
 
-    std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
-    for( size_t j = 0; j < nVerts; ++j )
-       pos[ j ] = mesh->vertices[ j ].position;
+std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+for( size_t j = 0; j < nVerts; ++j )
+   pos[ j ] = mesh->vertices[ j ].position;
 
-    std::unique_ptr<uint32_t[]> adj( new uint32_t[ mesh->indices.size() ] );
-    if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
-       pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )
-       // Error
+std::unique_ptr<uint32_t[]> adj( new uint32_t[ mesh->indices.size() ] );
+if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
+   pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )
+   // Error
 
-    std::unique_ptr<uint16_t[]> indices( new uint16_t[ nFaces * 3 ] );
-    memcpy( indices.get(), mesh->indices.data(), sizeof(uint16_t) * nFaces * 3 ) );
+std::unique_ptr<uint16_t[]> indices( new uint16_t[ nFaces * 3 ] );
+memcpy( indices.get(), mesh->indices.data(), sizeof(uint16_t) * nFaces * 3 ) );
 
-    std::vector<uint32_t> dupVerts;
-    hr = Clean( indices.get(), nFaces, nVerts, adj.get(), nullptr, dupVerts, true );
-    if ( FAILED(hr) )
-       // Error
+std::vector<uint32_t> dupVerts;
+hr = Clean( indices.get(), nFaces, nVerts, adj.get(), nullptr, dupVerts, true );
+if ( FAILED(hr) )
+   // Error
+```

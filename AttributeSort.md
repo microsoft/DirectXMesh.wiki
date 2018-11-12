@@ -1,9 +1,11 @@
 Reorders the faces grouping together all those that use the same attribute id.
 
-_This optimizes draw submission by minimizing state changes and maximizing draw batches._
+> This optimizes draw submission by minimizing state changes and maximizing draw batches.
 
-    HRESULT AttributeSort(
-       size_t nFaces, uint32_t* attributes, uint32_t* faceRemap );
+```cpp
+HRESULT AttributeSort(
+   size_t nFaces, uint32_t* attributes, uint32_t* faceRemap );
+```
 
 # Parameters
 

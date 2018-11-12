@@ -3,6 +3,10 @@ The DirectXMesh library includes various geometry processing functions. This is 
 # Headers
 The majority of the header files here are intended for internal implementation of the library only (DirectXMeshP.h and scoped.h). Only **DirectXMesh.h** (and **DirectXMesh.inl**) is meant as a 'public' header for the library.
 
+```cpp
+#include "DirectXMesh.h"
+```
+
 > By default, the library supports Direct3D 11. If you want to support Direct3D 12, then you need to ``#include <d3d12.h>`` before you do ``#include "DirectXMesh.h"``.
 
 # Namespace
@@ -39,7 +43,7 @@ The _point representative_ (aka point rep) is an array of ``uint32_t`` index val
 Triangular mesh descriptions can contain a number of errors which result in invalid or failed geometric operations. There are also a number of cases where a triangular mesh description can cause mesh algorithms to fail. These functions can detect and resolve such issues.
 
 * [[Validate]] - Checks if the mesh description is invalid, and optionally includes diagnostic messages describing the problem(s) encountered
-* [[Clean]] - These functions "clean" a mesh by eliminating common problems by modifying indices, adjacency, and/or duplicating vertices. 
+* [[Clean]] - These functions "clean" a mesh by eliminating common problems by modifying indices, adjacency, and/or duplicating vertices.
 
 ## Mesh utilities
 
@@ -178,7 +182,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 
 > For VS 2015, use of the [Update 3](https://blogs.msdn.microsoft.com/chuckw/2016/06/27/visual-studio-2015-update-3/) is recommended.
 
-In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the _DirectXMesh_ project name and click OK. For a universal Windows app, Windows Store app, Windows phone, or Xbox One solution, you need to set _Reference Assembly Output_ to false since DirectXMesh is a static C++ library and not a WinRT component.
+In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the _DirectXMesh_ project name and click OK. For a Universal Windows Platform (UWP) app or Xbox One solution, you need to set _Reference Assembly Output_ to false since DirectXMesh is a static C++ library and not a WinRT component.
 
 In your application's project settings, on the "C++ / General" page set Configuration to "All Configurations", set Platform to "All Platforms", and then add the relative path to `DirectXMesh;`--assuming you have the DirectXMesh folder in the same directory as your ``sln`` file, it should be `$(SolutionDir$)\DirectXMesh;`--to the _Additional Include Directories_ properties. Click Apply.
 
@@ -191,4 +195,3 @@ Alternatively you can use NuGet to install one of the DirectXMesh packages. Use 
 * Use id: [directxmesh_uwp](https://www.nuget.org/packages/directxmesh_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2015 or VS 2017 Community, VS 2015 or VS 2017 Professional or higher. _This includes DirectX 12 support._
 
 You should use the NuGet interface to check for updates if you have an older version installed.
-

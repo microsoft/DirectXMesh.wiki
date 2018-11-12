@@ -1,22 +1,26 @@
 Finishes mesh optimization by updating an index buffer based on a vertex remap.
 
-    HRESULT FinalizeIB(
-       const uint16_t* ibin, size_t nFaces,
-       const uint32_t* vertexRemap, size_t nVerts,
-       uint16_t* ibout );
+```cpp
+HRESULT FinalizeIB(
+   const uint16_t* ibin, size_t nFaces,
+   const uint32_t* vertexRemap, size_t nVerts,
+   uint16_t* ibout );
 
-    HRESULT FinalizeIB(
-       uint16_t* ib, size_t nFaces,
-       const uint32_t* vertexRemap, size_t nVerts );
+HRESULT FinalizeIB(
+   uint16_t* ib, size_t nFaces,
+   const uint32_t* vertexRemap, size_t nVerts );
+```
 
-    HRESULT FinalizeIB(
-       const uint3_t* ibin, size_t nFaces,
-       const uint32_t* vertexRemap, size_t nVerts,
-       uint32_t* ibout );
+```cpp
+HRESULT FinalizeIB(
+   const uint3_t* ibin, size_t nFaces,
+   const uint32_t* vertexRemap, size_t nVerts,
+   uint32_t* ibout );
 
-    HRESULT FinalizeIB(
-       uint32_t* ib, size_t nFaces,
-       const uint32_t* vertexRemap, size_t nVerts );
+HRESULT FinalizeIB(
+   uint32_t* ib, size_t nFaces,
+   const uint32_t* vertexRemap, size_t nVerts );
+```
 
 # Parameters
 
@@ -28,8 +32,10 @@ This should be done after all required face reordering. See [[ReorderIB]] and [[
 
 This is the pseudo-code for how to apply a vertex remap to an index buffer:
 
-    for each j in nVerts
-        vertexRemapInverse[ vertexRemap[ j ] ] = j
+```cpp
+for each j in nVerts
+    vertexRemapInverse[ vertexRemap[ j ] ] = j
 
-    for each i in (nFaces *3 )
-       newIndices[ i ] = vertexRemapInverse[ indices[ i ] ]
+for each i in (nFaces *3 )
+   newIndices[ i ] = vertexRemapInverse[ indices[ i ] ]
+```

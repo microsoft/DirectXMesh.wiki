@@ -1,40 +1,44 @@
 Generates per-vertex tangent and bi-tangent information
 
-    HRESULT ComputeTangentFrame(
-       const uint16_t* indices, size_t nFaces,
-       const XMFLOAT3* positions, const XMFLOAT3* normals,
-       const XMFLOAT2* texcoords, size_t nVerts, 
-       XMFLOAT3* tangents, XMFLOAT3* bitangents );
+```cpp
+HRESULT ComputeTangentFrame(
+   const uint16_t* indices, size_t nFaces,
+   const XMFLOAT3* positions, const XMFLOAT3* normals,
+   const XMFLOAT2* texcoords, size_t nVerts,
+   XMFLOAT3* tangents, XMFLOAT3* bitangents );
 
-    HRESULT ComputeTangentFrame(
-       const uint32_t* indices, size_t nFaces,
-       const XMFLOAT3* positions, const XMFLOAT3* normals,
-       const XMFLOAT2* texcoords, size_t nVerts, 
-       XMFLOAT3* tangents, XMFLOAT3* bitangents );
+HRESULT ComputeTangentFrame(
+   const uint16_t* indices, size_t nFaces,
+   const XMFLOAT3* positions, const XMFLOAT3* normals,
+   const XMFLOAT2* texcoords, size_t nVerts,
+   XMFLOAT4* tangents, XMFLOAT3* bitangents );
 
-    HRESULT ComputeTangentFrame(
-       const uint16_t* indices, size_t nFaces,
-       const XMFLOAT3* positions, const XMFLOAT3* normals,
-       const XMFLOAT2* texcoords, size_t nVerts, 
-       XMFLOAT4* tangents, XMFLOAT3* bitangents );
+HRESULT ComputeTangentFrame(
+   const uint16_t* indices, size_t nFaces,
+   const XMFLOAT3* positions, const XMFLOAT3* normals,
+   const XMFLOAT2* texcoords, size_t nVerts,
+   XMFLOAT4* tangents );
+```
 
-    HRESULT ComputeTangentFrame(
-       const uint32_t* indices, size_t nFaces,
-       const XMFLOAT3* positions, const XMFLOAT3* normals,
-       const XMFLOAT2* texcoords, size_t nVerts, 
-       XMFLOAT4* tangents, XMFLOAT3* bitangents );
+```cpp
+HRESULT ComputeTangentFrame(
+   const uint32_t* indices, size_t nFaces,
+   const XMFLOAT3* positions, const XMFLOAT3* normals,
+   const XMFLOAT2* texcoords, size_t nVerts,
+   XMFLOAT3* tangents, XMFLOAT3* bitangents );
 
-    HRESULT ComputeTangentFrame(
-       const uint16_t* indices, size_t nFaces,
-       const XMFLOAT3* positions, const XMFLOAT3* normals,
-       const XMFLOAT2* texcoords, size_t nVerts, 
-       XMFLOAT4* tangents );
+HRESULT ComputeTangentFrame(
+   const uint32_t* indices, size_t nFaces,
+   const XMFLOAT3* positions, const XMFLOAT3* normals,
+   const XMFLOAT2* texcoords, size_t nVerts,
+   XMFLOAT4* tangents, XMFLOAT3* bitangents );
 
-    HRESULT ComputeTangentFrame(
-       const uint32_t* indices, size_t nFaces,
-       const XMFLOAT3* positions, const XMFLOAT3* normals,
-       const XMFLOAT2* texcoords, size_t nVerts, 
-       XMFLOAT4* tangents );
+HRESULT ComputeTangentFrame(
+   const uint32_t* indices, size_t nFaces,
+   const XMFLOAT3* positions, const XMFLOAT3* normals,
+   const XMFLOAT2* texcoords, size_t nVerts,
+   XMFLOAT4* tangents );
+```
 
 # Parameters
 
@@ -42,13 +46,15 @@ The _normals_ parameter can be computed from the mesh indices and vertex positio
 
 The _tangents_ can be optionally returned as a 4-vector where the .w component indicates 'handedness' which allows for an easy reconstruction of the bi-tangent in the shader.
 
-    float3 normal : NORMAL0
-    float4 tangent : TANGENT0
+```cpp
+float3 normal : NORMAL0
+float4 tangent : TANGENT0
 
-    ...
+...
 
-    float3 tan1 = tangent.xyz;
-    float3 tan2 = cross( normal, tangent.xyz ) * tangent.w;
+float3 tan1 = tangent.xyz;
+float3 tan2 = cross( normal, tangent.xyz ) * tangent.w;
+```
 
 In the overloads that take both _tangents_ and _bitangents_, either but not both can be nullptr.
 
@@ -58,50 +64,54 @@ Note that _bi-normal_ is another common term used for _bi-tangent_, although tec
 
 Due to the C++ overload resolution rules, if you want to call ComputeTangentFrame for only the binormal output and not the tangent output, you need to use an explicit cast on the nullptr parameter:
 
-    std::unique_ptr<XMFLOAT3[]> bitangents( new XMFLOAT3[ nVerts ] );
+```cpp
+std::unique_ptr<XMFLOAT3[]> bitangents( new XMFLOAT3[ nVerts ] );
 
-    if ( FAILED( ComputeTangentFrame( mesh->indices.data(), nFaces,
-       pos.get(), normals.get(), texcoords.get(), nVerts,
-       static_cast<XMFLOAT3*>(nullptr), bitangents.get() ) ) )
-       // Error
+if ( FAILED( ComputeTangentFrame( mesh->indices.data(), nFaces,
+   pos.get(), normals.get(), texcoords.get(), nVerts,
+   static_cast<XMFLOAT3*>(nullptr), bitangents.get() ) ) )
+   // Error
+```
 
 # Example
 
-    auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+```cpp
+auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
 
-    if ( FAILED( mesh->Load( L"test.obj" ) ) )
-       // Error
+if ( FAILED( mesh->Load( L"test.obj" ) ) )
+   // Error
 
-    if ( mesh->hasNormals )
-       // Skip next computation
+if ( mesh->hasNormals )
+   // Skip next computation
 
-    size_t nFaces = mesh->indices.size() / 3;
-    size_t nVerts = mesh->vertices.size();
+size_t nFaces = mesh->indices.size() / 3;
+size_t nVerts = mesh->vertices.size();
 
-    std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
-    for( size_t j = 0; j < nVerts; ++j )
-       pos[ j ] = mesh->vertices[ j ].position;
+std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+for( size_t j = 0; j < nVerts; ++j )
+   pos[ j ] = mesh->vertices[ j ].position;
 
-    std::unique_ptr<XMFLOAT3[]> normals( new XMFLOAT3[ nVerts ] );
+std::unique_ptr<XMFLOAT3[]> normals( new XMFLOAT3[ nVerts ] );
 
-    if ( FAILED( ComputeNormals( mesh->indices.data(), nFaces,
-       pos.get(), nVerts, CNORM_DEFAULT, normals.get() ) ) )
-       // Error
+if ( FAILED( ComputeNormals( mesh->indices.data(), nFaces,
+   pos.get(), nVerts, CNORM_DEFAULT, normals.get() ) ) )
+   // Error
 
-    if ( !mesh->hasTexcoords )
-       // Skip next computation
+if ( !mesh->hasTexcoords )
+   // Skip next computation
 
-    std::unique_ptr<XMFLOAT2[]> texcoords( new XMFLOAT2[ nVerts ] );
-    for( size_t j = 0; j < nVerts; ++j )
-       texcoords[ j ] = mesh->vertices[ j ].textureCoordinate;
+std::unique_ptr<XMFLOAT2[]> texcoords( new XMFLOAT2[ nVerts ] );
+for( size_t j = 0; j < nVerts; ++j )
+   texcoords[ j ] = mesh->vertices[ j ].textureCoordinate;
 
-    std::unique_ptr<XMFLOAT3[]> tangents( new XMFLOAT3[ nVerts ] );
-    std::unique_ptr<XMFLOAT3[]> bitangents( new XMFLOAT3[ nVerts ] );
+std::unique_ptr<XMFLOAT3[]> tangents( new XMFLOAT3[ nVerts ] );
+std::unique_ptr<XMFLOAT3[]> bitangents( new XMFLOAT3[ nVerts ] );
 
-    if ( FAILED( ComputeTangentFrame( mesh->indices.data(), nFaces,
-       pos.get(), normals.get(), texcoords.get(), nVerts,
-       tangents.get(), bitangents.get() ) ) )
-       // Error
+if ( FAILED( ComputeTangentFrame( mesh->indices.data(), nFaces,
+   pos.get(), normals.get(), texcoords.get(), nVerts,
+   tangents.get(), bitangents.get() ) ) )
+   // Error
+```
 
 # Further Reading
 Lengyel, Eric. "Computing Tangent Space Basis Vectors for an Arbitrary Mesh". Terathon Software 3D Graphics Library, 2001

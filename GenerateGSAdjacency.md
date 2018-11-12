@@ -1,12 +1,14 @@
 Generates an index buffer suited for use with the Geometry Shader including adjacency information.
 
-    HRESULT GenerateGSAdjacency(
-       const uint16_t* indices, size_t nFaces, const uint32_t* pointRep,
-       const uint32_t* adjacency, size_t nVerts, uint16_t* indicesAdj );
+```cpp
+HRESULT GenerateGSAdjacency(
+   const uint16_t* indices, size_t nFaces, const uint32_t* pointRep,
+   const uint32_t* adjacency, size_t nVerts, uint16_t* indicesAdj );
 
-    HRESULT GenerateGSAdjacency(
-       const uint32_t* indices, size_t nFaces, const uint32_t* pointRep,
-       const uint32_t* adjacency, size_t nVerts, uint32_t* indicesAdj );
+HRESULT GenerateGSAdjacency(
+   const uint32_t* indices, size_t nFaces, const uint32_t* pointRep,
+   const uint32_t* adjacency, size_t nVerts, uint32_t* indicesAdj );
+```
 
 # Parameters
 
@@ -20,4 +22,4 @@ These functions assume the triangular mesh description, pointrep, and adjacency 
 
 # Further Reading
 
-[Primitive Topologies](http://msdn.microsoft.com/en-us/library/windows/desktop/bb205124.aspx)
+[Primitive Topologies](https://docs.microsoft.com/en-us/windows/desktop/direct3d11/d3d10-graphics-programming-guide-primitive-topologies)

@@ -1,22 +1,26 @@
 Reorders a 16-bit or 32-bit index buffer and adjacency based on a face remap array.
 
-    HRESULT ReorderIBAndAdjacency(
-       const uint16_t* ibin, size_t nFaces, const uint32_t* adjin,
-       const uint32_t* faceRemap,
-       uint16_t* ibout, uint32_t* adjout );
+```cpp
+HRESULT ReorderIBAndAdjacency(
+   const uint16_t* ibin, size_t nFaces, const uint32_t* adjin,
+   const uint32_t* faceRemap,
+   uint16_t* ibout, uint32_t* adjout );
 
-    HRESULT ReorderIBAndAdjacency(
-       uint16_t* ib, size_t nFaces, uint32_t* adj,
-       const uint32_t* faceRemap );
+HRESULT ReorderIBAndAdjacency(
+   uint16_t* ib, size_t nFaces, uint32_t* adj,
+   const uint32_t* faceRemap );
+```
 
-    HRESULT ReorderIBAndAdjacency(
-       const uint32_t* ibin, size_t nFaces, const uint32_t* adjin,
-       const uint32_t* faceRemap,
-       uint32_t* ibout, uint32_t* adjout );
+```cpp
+HRESULT ReorderIBAndAdjacency(
+   const uint32_t* ibin, size_t nFaces, const uint32_t* adjin,
+   const uint32_t* faceRemap,
+   uint32_t* ibout, uint32_t* adjout );
 
-    HRESULT ReorderIBAndAdjacency(
-       uint32_t* ib, size_t nFaces, uint32_t* adj,
-       const uint32_t* faceRemap );
+HRESULT ReorderIBAndAdjacency(
+   uint32_t* ib, size_t nFaces, uint32_t* adj,
+   const uint32_t* faceRemap );
+```
 
 # Parameters
 
@@ -26,11 +30,13 @@ A _faceRemap_ is an array with _nFaces_ elements that describes how to reorder t
 
 This is the pseudo-code of how to apply a face remap.
 
-    for each j in nFaces
-       origFace = faceRemap[ j ]
-       if (origFace != -1)
-           for each i in 0..2
-                newIndices[ j*3 + i ] = indices[ origFace*3 + i ]
-                newAdjacency[ j*3 + i ] = adjacency[ origFace*3 + i ]
+```cpp
+for each j in nFaces
+   origFace = faceRemap[ j ]
+   if (origFace != -1)
+       for each i in 0..2
+            newIndices[ j*3 + i ] = indices[ origFace*3 + i ]
+            newAdjacency[ j*3 + i ] = adjacency[ origFace*3 + i ]
+```
 
 This version is used to maintain the adjacency array after a face remap. If the adjacency is not needed, use [[ReorderIB]] instead.

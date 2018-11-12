@@ -1,16 +1,18 @@
 Generates vertex normals for a mesh.
 
-    HRESULT ComputeNormals(
-       const uint16_t* indices, size_t nFaces,
-       const XMFLOAT3* positions, size_t nVerts, 
-       DWORD flags,
-       XMFLOAT3* normals );
+```cpp
+HRESULT ComputeNormals(
+   const uint16_t* indices, size_t nFaces,
+   const XMFLOAT3* positions, size_t nVerts,
+   DWORD flags,
+   XMFLOAT3* normals );
 
-    HRESULT ComputeNormals(
-       const uint32_t* indices, size_t nFaces,
-       const XMFLOAT3* positions, size_t nVerts, 
-       DWORD flags,
-       XMFLOAT3* normals );
+HRESULT ComputeNormals(
+   const uint32_t* indices, size_t nFaces,
+   const XMFLOAT3* positions, size_t nVerts,
+   DWORD flags,
+   XMFLOAT3* normals );
+```
 
 # Parameters
 
@@ -25,25 +27,27 @@ These functions assume the triangular mesh description is valid. See [[Validate]
 
 # Example
 
-    auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+```cpp
+auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
 
-    if ( FAILED( mesh->Load( L"test.obj" ) ) )
-       // Error
+if ( FAILED( mesh->Load( L"test.obj" ) ) )
+   // Error
 
-    if ( mesh->hasNormals )
-       // Skip next computation
+if ( mesh->hasNormals )
+   // Skip next computation
 
-    size_t nFaces = mesh->indices.size() / 3;
-    size_t nVerts = mesh->vertices.size();
+size_t nFaces = mesh->indices.size() / 3;
+size_t nVerts = mesh->vertices.size();
 
-    std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
-    for( size_t j = 0; j < nVerts; ++j )
-       pos[ j ] = mesh->vertices[ j ].position;
+std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+for( size_t j = 0; j < nVerts; ++j )
+   pos[ j ] = mesh->vertices[ j ].position;
 
-    std::unique_ptr<XMFLOAT3[]> normals( new XMFLOAT3[ nVerts ] );
-    if ( FAILED( ComputeNormals( mesh->indices.data(), nFaces,
-       pos.get(), nVerts, CNORM_DEFAULT, normals.get() ) ) )
-       // Error
+std::unique_ptr<XMFLOAT3[]> normals( new XMFLOAT3[ nVerts ] );
+if ( FAILED( ComputeNormals( mesh->indices.data(), nFaces,
+   pos.get(), nVerts, CNORM_DEFAULT, normals.get() ) ) )
+   // Error
+```
 
 # Further Reading
 
@@ -55,4 +59,3 @@ Nelson Max, "Weights for Computing Vertex Normals from Facet Normals"
 
 Max Wagner, "Generating Vertex Normals"
 [link](http://www.emeyex.com/site/tuts/VertexNormals.pdf)
-

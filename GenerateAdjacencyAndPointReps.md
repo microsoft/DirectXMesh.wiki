@@ -1,16 +1,18 @@
 Generates the adjacency and/or point representatives for a mesh.
 
-    HRESULT GenerateAdjacencyAndPointReps(
-       const uint16_t* indices, size_t nFaces,
-       const XMFLOAT3* positions, size_t nVerts, 
-       float epsilon,
-       uint32_t* pointRep, uint32_t* adjacency );
+```cpp
+HRESULT GenerateAdjacencyAndPointReps(
+   const uint16_t* indices, size_t nFaces,
+   const XMFLOAT3* positions, size_t nVerts,
+   float epsilon,
+   uint32_t* pointRep, uint32_t* adjacency );
 
-    HRESULT GenerateAdjacencyAndPointReps(
-       const uint32_t* indices, size_t nFaces,
-       const XMFLOAT3* positions, size_t nVerts, 
-       float epsilon,
-       uint32_t* pointRep, uint32_t* adjacency );
+HRESULT GenerateAdjacencyAndPointReps(
+   const uint32_t* indices, size_t nFaces,
+   const XMFLOAT3* positions, size_t nVerts,
+   float epsilon,
+   uint32_t* pointRep, uint32_t* adjacency );
+```
 
 # Parameters
 
@@ -28,27 +30,31 @@ These functions assume the triangular mesh description is valid. See [[Validate]
 
 This computes a topological adjacency:
 
-    auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+```cpp
+auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
 
-    if ( FAILED( mesh->Load( L"test.obj" ) ) )
-       // Error
+if ( FAILED( mesh->Load( L"test.obj" ) ) )
+   // Error
 
-    size_t nFaces = mesh->indices.size() / 3;
-    size_t nVerts = mesh->vertices.size();
+size_t nFaces = mesh->indices.size() / 3;
+size_t nVerts = mesh->vertices.size();
 
-    std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
-    for( size_t j = 0; j < nVerts; ++j )
-       pos[ j ] = mesh->vertices[ j ].position;
+std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+for( size_t j = 0; j < nVerts; ++j )
+   pos[ j ] = mesh->vertices[ j ].position;
 
-    std::unique_ptr<uint32_t[]> adj( new uint32_t[ mesh->indices.size() ] );
-    if ( FAILED ( GenerateAdjacencyAndPointReps(
-       mesh->indices.data(), nFaces,
-       pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )
-       // Error
+std::unique_ptr<uint32_t[]> adj( new uint32_t[ mesh->indices.size() ] );
+if ( FAILED ( GenerateAdjacencyAndPointReps(
+   mesh->indices.data(), nFaces,
+   pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )
+   // Error
+```
 
 Changing the last statement to use a non-zero epsilon returns a geometric adjacency:
 
-    if ( FAILED ( GenerateAdjacencyAndPointReps(
-       mesh->indices.data(), nFaces,
-       pos.get(), nVerts, 1e-5f, nullptr, adj.get() ) ) )
-       // Error
+```cpp
+if ( FAILED ( GenerateAdjacencyAndPointReps(
+   mesh->indices.data(), nFaces,
+   pos.get(), nVerts, 1e-5f, nullptr, adj.get() ) ) )
+   // Error
+```

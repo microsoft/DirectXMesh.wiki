@@ -1,18 +1,22 @@
 Reorders a 16-bit or 32-bit index buffer based on a face remap array.
 
-    HRESULT ReorderIB(
-       const uint16_t* ibin, size_t nFaces, const uint32_t* faceRemap,
-       uint16_t* ibout );
+```cpp
+HRESULT ReorderIB(
+   const uint16_t* ibin, size_t nFaces, const uint32_t* faceRemap,
+   uint16_t* ibout );
 
-    HRESULT ReorderIB(
-       uint16_t* ib, size_t nFaces, const uint32_t* faceRemap );
+HRESULT ReorderIB(
+   uint16_t* ib, size_t nFaces, const uint32_t* faceRemap );
+```
 
-    HRESULT ReorderIB(
-       const uint32_t* ibin, size_t nFaces, const uint32_t* faceRemap,
-       uint32_t* ibout );
+```cpp
+HRESULT ReorderIB(
+   const uint32_t* ibin, size_t nFaces, const uint32_t* faceRemap,
+   uint32_t* ibout );
 
-    HRESULT ReorderIB(
-       uint32_t* ib, size_t nFaces, const uint32_t* faceRemap );
+HRESULT ReorderIB(
+   uint32_t* ib, size_t nFaces, const uint32_t* faceRemap );
+```
 
 # Parameters
 
@@ -22,10 +26,12 @@ A _faceRemap_ is an array with _nFaces_ elements that describes how to reorder t
 
 This is the pseudo-code of how to apply a face remap.
 
-    for each j in nFaces
-       origFace = faceRemap[ j ]
-       if ( origFace != -1 )
-           for each i in 0..2
-                newIndices[ j*3 + i ] = indices[ origFace*3 + i ]
+```cpp
+for each j in nFaces
+   origFace = faceRemap[ j ]
+   if ( origFace != -1 )
+       for each i in 0..2
+            newIndices[ j*3 + i ] = indices[ origFace*3 + i ]
+```
 
 After applying the face remap, the adjacency is invalid. To maintain the adjacency, use [[ReorderIBAndAdjacency]]

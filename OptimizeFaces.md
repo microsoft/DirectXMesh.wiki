@@ -1,32 +1,36 @@
 Reorders faces to improve post-transform vertex cache reuse using the Hoppe algorithm.
 
-    HRESULT OptimizeFaces(
-       const uint16_t* indices, size_t nFaces,
-       const uint32_t* adjacency,
-       uint32_t* faceRemap,
-       uint32_t vertexCache = OPTFACES_V_DEFAULT,
-       uint32_t restart = OPTFACES_R_DEFAULT );
+```cpp
+HRESULT OptimizeFaces(
+   const uint16_t* indices, size_t nFaces,
+   const uint32_t* adjacency,
+   uint32_t* faceRemap,
+   uint32_t vertexCache = OPTFACES_V_DEFAULT,
+   uint32_t restart = OPTFACES_R_DEFAULT );
 
-    HRESULT OptimizeFaces(
-       const uint32_t* indices, size_t nFaces,
-       const uint32_t* adjacency,
-       uint32_t* faceRemap,
-       uint32_t vertexCache = OPTFACES_V_DEFAULT,
-       uint32_t restart = OPTFACES_R_DEFAULT );
+ HRESULT OptimizeFacesEx(
+    const uint16_t* indices, size_t nFaces,
+    const uint32_t* adjacency, const uint32_t* attributes,
+    uint32_t* faceRemap,
+    uint32_t vertexCache = OPTFACES_V_DEFAULT,
+    uint32_t restart = OPTFACES_R_DEFAULT );
+```
 
-    HRESULT OptimizeFacesEx(
-       const uint16_t* indices, size_t nFaces,
-       const uint32_t* adjacency, const uint32_t* attributes,
-       uint32_t* faceRemap,
-       uint32_t vertexCache = OPTFACES_V_DEFAULT,
-       uint32_t restart = OPTFACES_R_DEFAULT );
+```cpp
+HRESULT OptimizeFaces(
+   const uint32_t* indices, size_t nFaces,
+   const uint32_t* adjacency,
+   uint32_t* faceRemap,
+   uint32_t vertexCache = OPTFACES_V_DEFAULT,
+   uint32_t restart = OPTFACES_R_DEFAULT );
 
-    HRESULT OptimizeFacesEx(
-       const uint32_t* indices, size_t nFaces,
-       const uint32_t* adjacency, const uint32_t* attributes,
-       uint32_t* faceRemap,
-       uint32_t vertexCache = OPTFACES_V_DEFAULT,
-       uint32_t restart = OPTFACES_R_DEFAULT );
+HRESULT OptimizeFacesEx(
+   const uint32_t* indices, size_t nFaces,
+   const uint32_t* adjacency, const uint32_t* attributes,
+   uint32_t* faceRemap,
+   uint32_t vertexCache = OPTFACES_V_DEFAULT,
+   uint32_t restart = OPTFACES_R_DEFAULT );
+```
 
 See also [[OptimizeFacesLRU]]
 
@@ -34,7 +38,7 @@ See also [[OptimizeFacesLRU]]
 
 _faceRemap_ is an array describing the reordering, and must have _nFaces_ entries: ``oldLoc = faceRemap[newLoc]``. See [[ReorderIB]] and [[ReorderIBAndAdjacency]] for details.
 
-_Note this matches the D3DXMesh::Optimize method and D3DXOptimizeFaces function definitions of the face remap array._
+> Note this matches the D3DXMesh::Optimize method and D3DXOptimizeFaces function definitions of the face remap array.
 
 _vertexCache_ is the size of the vertex cache to assume for the optimization. If ``OPTFACES_STRIPORDER`` is provided, then the vertex cache simulation is not used and the faces are put in "strip order". This number should typically range from 0 to 32.
 
@@ -53,32 +57,34 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
 
 # Example
 
-    auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+```cpp
+auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
 
-    if ( FAILED( mesh->Load( L"test.obj" ) ) )
-       // Error
+if ( FAILED( mesh->Load( L"test.obj" ) ) )
+   // Error
 
-    size_t nFaces = mesh->indices.size() / 3;
-    size_t nVerts = mesh->vertices.size();
+size_t nFaces = mesh->indices.size() / 3;
+size_t nVerts = mesh->vertices.size();
 
-    std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
-    for( size_t j = 0; j < nVerts; ++j )
-       pos[ j ] = mesh->vertices[ j ].position;
+std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+for( size_t j = 0; j < nVerts; ++j )
+   pos[ j ] = mesh->vertices[ j ].position;
 
-    std::unique_ptr<uint32_t[]> adj( new uint32_t[ mesh->indices.size() ] );
-    if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
-       pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )
-       // Error
+std::unique_ptr<uint32_t[]> adj( new uint32_t[ mesh->indices.size() ] );
+if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
+   pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )
+   // Error
 
-    std::unique_ptr<uint32_t[]> faceRemap( new uint32_t[ nFaces ] );
-    if ( FAILED( OptimizeFaces( mesh->indices.data(), nFaces, adj.get(),
-       faceRemap.get() ) ) )
-       // Error
+std::unique_ptr<uint32_t[]> faceRemap( new uint32_t[ nFaces ] );
+if ( FAILED( OptimizeFaces( mesh->indices.data(), nFaces, adj.get(),
+   faceRemap.get() ) ) )
+   // Error
 
-    std::unique_ptr<uint16_t[]> newIndices( new uint16_t[ nFaces * 3 ] );
-    if ( FAILED( ReorderIB( mesh->indices.data(), nFaces, faceRemap.get(),
-       newIndices.get() ) ) )
-       // Error
+std::unique_ptr<uint16_t[]> newIndices( new uint16_t[ nFaces * 3 ] );
+if ( FAILED( ReorderIB( mesh->indices.data(), nFaces, faceRemap.get(),
+   newIndices.get() ) ) )
+   // Error
+```
 
 # Further Reading
 

@@ -1,14 +1,16 @@
 Returns a failure ``HRESULT`` if the mesh description is invalid, and optionally includes diagnostic messages describing the problem(s) encountered. [[Clean]] can fix many of these issues.
 
-    HRESULT Validate(
-       const uint16_t* indices, size_t nFaces, size_t nVerts,
-       const uint32_t* adjacency,
-       DWORD flags, std::wstring* msgs );
+```cpp
+HRESULT Validate(
+   const uint16_t* indices, size_t nFaces, size_t nVerts,
+   const uint32_t* adjacency,
+   DWORD flags, std::wstring* msgs );
 
-    HRESULT Validate(
-       const uint32_t* indices, size_t nFaces, size_t nVerts,
-       const uint32_t* adjacency,
-       DWORD flags, std::wstring* msgs );
+HRESULT Validate(
+   const uint32_t* indices, size_t nFaces, size_t nVerts,
+   const uint32_t* adjacency,
+   DWORD flags, std::wstring* msgs );
+```
 
 # Parameters
 
@@ -34,15 +36,16 @@ Other possible failure codes include ``E_INVALIDARG`` and ``E_OUTOFMEMORY``.
 
 # Example
 
-    auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+```cpp
+auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
 
-    if ( FAILED( mesh->Load( L"test.obj" ) ) )
-       // Error
+if ( FAILED( mesh->Load( L"test.obj" ) ) )
+   // Error
 
-    size_t nFaces = mesh->indices.size() / 3;
-    size_t nVerts = mesh->vertices.size();
+size_t nFaces = mesh->indices.size() / 3;
+size_t nVerts = mesh->vertices.size();
 
-    hr = Validate( mesh->indices.data(), nFaces, nVerts, nullptr, VALIDATE_DEFAULT );
-    if ( FAILED(hr) )
-       // E_FAIL indicates that mesh failed validation
-
+hr = Validate( mesh->indices.data(), nFaces, nVerts, nullptr, VALIDATE_DEFAULT );
+if ( FAILED(hr) )
+   // E_FAIL indicates that mesh failed validation
+```

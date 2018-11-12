@@ -1,26 +1,30 @@
 Reorders faces to improve post-transform vertex cache reuse using the Forsyth algorithm.
 
-    HRESULT OptimizeFacesLRU(
-       const uint16_t* indices, size_t nFaces,
-       uint32_t* faceRemap,
-       uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
+```cpp
+HRESULT OptimizeFacesLRU(
+   const uint16_t* indices, size_t nFaces,
+   uint32_t* faceRemap,
+   uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
 
-    HRESULT OptimizeFacesLRU(
-       const uint32_t* indices, size_t nFaces,
-       uint32_t* faceRemap,
-       uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
+HRESULT OptimizeFacesLRUEx(
+   const uint16_t* indices, size_t nFaces,
+   const uint32_t* attributes,
+   uint32_t* faceRemap,
+   uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
+```
 
-    HRESULT OptimizeFacesLRUEx(
-       const uint16_t* indices, size_t nFaces,
-       const uint32_t* attributes,
-       uint32_t* faceRemap,
-       uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
+```cpp
+HRESULT OptimizeFacesLRU(
+   const uint32_t* indices, size_t nFaces,
+   uint32_t* faceRemap,
+   uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
 
-    HRESULT OptimizeFacesEx(
-       const uint32_t* indices, size_t nFaces,
-       const uint32_t* attributes,
-       uint32_t* faceRemap,
-       uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
+HRESULT OptimizeFacesEx(
+   const uint32_t* indices, size_t nFaces,
+   const uint32_t* attributes,
+   uint32_t* faceRemap,
+   uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
+```
 
 See also [[OptimizeFaces]]
 
@@ -28,7 +32,7 @@ See also [[OptimizeFaces]]
 
 _faceRemap_ is an array describing the reordering, and must have _nFaces_ entries: ``oldLoc = faceRemap[newLoc]``. See [[ReorderIB]] for details.
 
-_Note this matches the D3DXMesh::Optimize method and D3DXOptimizeFaces function definitions of the face remap array._
+> Note this matches the D3DXMesh::Optimize method and D3DXOptimizeFaces function definitions of the face remap array.
 
 _vertexCache_ is the size of the vertex cache to simulate for the optimization. This number should range from 1 to 64, and defaults to 32.
 
@@ -44,26 +48,27 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
 
 # Example
 
-    auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+```cpp
+auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
 
-    if ( FAILED( mesh->Load( L"test.obj" ) ) )
-       // Error
+if ( FAILED( mesh->Load( L"test.obj" ) ) )
+   // Error
 
-    size_t nFaces = mesh->indices.size() / 3;
+size_t nFaces = mesh->indices.size() / 3;
 
-    std::unique_ptr<uint32_t[]> faceRemap( new uint32_t[ nFaces ] );
-    if ( FAILED( OptimizeFacesLRU( mesh->indices.data(), nFaces,
-       faceRemap.get() ) ) )
-       // Error
+std::unique_ptr<uint32_t[]> faceRemap( new uint32_t[ nFaces ] );
+if ( FAILED( OptimizeFacesLRU( mesh->indices.data(), nFaces,
+   faceRemap.get() ) ) )
+   // Error
 
-    std::unique_ptr<uint16_t[]> newIndices( new uint16_t[ nFaces * 3 ] );
-    if ( FAILED( ReorderIB( mesh->indices.data(), nFaces, faceRemap.get(),
-       newIndices.get() ) ) )
-       // Error
+std::unique_ptr<uint16_t[]> newIndices( new uint16_t[ nFaces * 3 ] );
+if ( FAILED( ReorderIB( mesh->indices.data(), nFaces, faceRemap.get(),
+   newIndices.get() ) ) )
+   // Error
+```
 
 # Further Reading
 
 [Post Transform Cache](http://www.opengl.org/wiki/Post_Transform_Cache)
 
 Forsyth, T.; "Linear-Speed Vertex Cache Optimisation" [link](https://tomforsyth1000.github.io/papers/fast_vert_cache_opt.html)
-

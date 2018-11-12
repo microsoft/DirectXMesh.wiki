@@ -1,15 +1,17 @@
 Finishes mesh optimization by reordering vertices and trimming any trailing unused vertices.
 
-    HRESULT CompactVB(
-       const void* vbin, size_t stride, size_t nVerts,
-       size_t trailingUnused,
-       const uint32_t* vertexRemap, void* vbout );
+```cpp
+HRESULT CompactVB(
+   const void* vbin, size_t stride, size_t nVerts,
+   size_t trailingUnused,
+   const uint32_t* vertexRemap, void* vbout );
+```
 
 # Parameters
 
-The _vbin_ buffer must be _nVerts_*_stride_ bytes.
+The _vbin_ buffer must be ``nVerts*stride`` bytes.
 
-The _vbout_ buffer must be (_nVerts_-_trailingUnused_)*_stride_ bytes.
+The _vbout_ buffer must be ``(nVerts-trailingUnused)*stride`` bytes.
 
 A _vertexRemap_ is an array with _nVerts_ elements that describes how to reorder the vertices of the original mesh: ``oldLoc = vertexRemap[newLoc]``. See [[OptimizeVertices]].
 
@@ -21,31 +23,33 @@ This function is typically used in conjunction with [[WeldVertices]].
 
 This is the pseudo-code for applying a vertex remap to a vertex buffer:
 
-    for each j in nVerts
-        srcIndex = vertexRemap[ j ]
-        if ( srcIndex != -1 )
-           memcpy( newVB + j * stride,
-                   oldVB + srcIndex * stride,
-                   stride )
+```cpp
+for each j in nVerts
+    srcIndex = vertexRemap[ j ]
+    if ( srcIndex != -1 )
+       memcpy( newVB + j * stride,
+               oldVB + srcIndex * stride,
+               stride )
+```
 
 After applying the vertex remap, any point reps are invalid as the vertices have been moved.
 
 # Example
 
-    // newIndices is created by some operation that leaves vertices unused.
+```cpp
+// newIndices is created by some operation that leaves vertices unused.
 
-    std::unique_ptr<uint32_t[]> vertRemap( new uint32_t[ nVerts ] );
-    size_t trailingUnused = 0;
-    if ( FAILED( OptimizeVertices( newIndices, nFaces, nVerts,
-        vertRemap.get(), &trailingUnused ) ) )
-       // Error
+std::unique_ptr<uint32_t[]> vertRemap( new uint32_t[ nVerts ] );
+size_t trailingUnused = 0;
+if ( FAILED( OptimizeVertices( newIndices, nFaces, nVerts,
+    vertRemap.get(), &trailingUnused ) ) )
+   // Error
 
-    std::unique_ptr<WaveFrontReader<uint16_t>::Vertex> vb(
-       new WaveFrontReader<uint16_t>::Vertex[ nVerts - trailingUnused ] );
+std::unique_ptr<WaveFrontReader<uint16_t>::Vertex> vb(
+   new WaveFrontReader<uint16_t>::Vertex[ nVerts - trailingUnused ] );
 
-    if ( FAILED( CompactVB( mesh->vertices.data(),
-       sizeof(WaveFrontReader<uint16_t>::Vertex),
-       nVerts, trailingUnused, vertRemap.get(), vb.get() ) ) )
-       // Error
-
-
+if ( FAILED( CompactVB( mesh->vertices.data(),
+   sizeof(WaveFrontReader<uint16_t>::Vertex),
+   nVerts, trailingUnused, vertRemap.get(), vb.get() ) ) )
+   // Error
+```

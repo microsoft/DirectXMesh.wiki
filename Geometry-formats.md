@@ -36,6 +36,8 @@ GL Transmission Format 2.0 is an open source 3D asset format that consist of a J
 
 [Microsoft glTF Tool Kit](https://github.com/Microsoft/glTF-Toolkit)
 
+[Art Pipeline for glTF](https://www.khronos.org/blog/art-pipeline-for-gltf)
+
 # SDKMesh
 The SDKMesh format is a sample runtime format that was created for Direct3D 10 as a replacement for the legacy  X File format for use in the DirectX SDK samples.
 

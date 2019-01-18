@@ -6,7 +6,7 @@ _The original tool imported from legacy X files. This version imports from Wavef
 ``Meshconvert.exe`` uses the following command syntax:
 
     meshconvert [-r] [-n | -na | -ne] [-t | -tb] [-cw] [-ib32] [-op | -oplru] [-c] [-ta | -ga]
-    [-sdkmesh | -cmo | -vbo] [-nodds] [-flip] [-flipu] [-flipv] [-flipz]
+    [-sdkmesh | -sdkmesh2 | -cmo | -vbo] [-nodds] [-flip] [-flipu] [-flipv] [-flipz]
     [-o <filename>] [-y]
     [-nologo] [-flist <filename>]
     <file-name(s)>
@@ -38,6 +38,7 @@ The optional command-line switches are described in the following table.
 **-ga**: when generating adjacency use geometric adjacency (uses epsilon of 1e-5f)
 
 **-sdkmesh**: output an .SDKMESH file (the default)   
+**-sdkmesh2**: output an .SDKMESH file with PBR materials   
 **-cmo**: output a .CMO file (requires normals, tangents and texture coordinates).   
 **-vbo**: output a .VBO file (requires normals and texture coordinates).
 

@@ -13,6 +13,7 @@
 
 #include <windows.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <memory>
 
 #include <dxgiformat.h>
@@ -59,7 +60,7 @@ namespace DXUT
     // D3DDECLUSAGE_POSITION / D3DDECLTYPE_FLOAT3
     // (D3DDECLUSAGE_BLENDWEIGHT / D3DDECLTYPE_UBYTE4N
     // D3DDECLUSAGE_BLENDINDICES / D3DDECLTYPE_UBYTE4)?
-    // (D3DDECLUSAGE_NORMAL / D3DDECLTYPE_FLOAT3, D3DDECLTYPE_FLOAT16_4, D3DDECLTYPE_SHORT4N, D3DDECLTYPE_UBYTE4N, or D3DDECLTYPE_DEC3N [not supported])?
+    // (D3DDECLUSAGE_NORMAL / D3DDECLTYPE_FLOAT3, D3DDECLTYPE_FLOAT16_4, D3DDECLTYPE_SHORT4N, D3DDECLTYPE_UBYTE4N, or D3DDECLTYPE_DEC3N)?
     // (D3DDECLUSAGE_COLOR / D3DDECLTYPE_D3DCOLOR)?
     // (D3DDECLUSAGE_TEXCOORD / D3DDECLTYPE_FLOAT1, D3DDECLTYPE_FLOAT2 or D3DDECLTYPE_FLOAT16_2, D3DDECLTYPE_FLOAT3 or D3DDECLTYPE_FLOAT16_4, D3DDECLTYPE_FLOAT4 or D3DDECLTYPE_FLOAT16_4)*
     // (D3DDECLUSAGE_TANGENT / same as D3DDECLUSAGE_NORMAL)?
@@ -103,12 +104,12 @@ namespace DXUT
 
     struct D3DVERTEXELEMENT9
     {
-        WORD    Stream;     // Stream index
-        WORD    Offset;     // Offset in the stream in bytes
-        BYTE    Type;       // Data type
-        BYTE    Method;     // Processing method
-        BYTE    Usage;      // Semantics
-        BYTE    UsageIndex; // Semantic index
+        uint16_t Stream;     // Stream index
+        uint16_t Offset;     // Offset in the stream in bytes
+        uint8_t  Type;       // Data type
+        uint8_t  Method;     // Processing method
+        uint8_t  Usage;      // Semantics
+        uint8_t  UsageIndex; // Semantic index
     };
 
 #pragma pack(pop)
@@ -117,6 +118,8 @@ namespace DXUT
     // Hard Defines for the various structures
     //--------------------------------------------------------------------------------------
     const uint32_t SDKMESH_FILE_VERSION = 101;
+    const uint32_t SDKMESH_FILE_VERSION_V2 = 200;
+
     const uint32_t MAX_VERTEX_ELEMENTS = 32;
     const uint32_t MAX_VERTEX_STREAMS = 16;
     const uint32_t MAX_FRAME_NAME = 100;
@@ -178,82 +181,90 @@ namespace DXUT
     struct SDKMESH_HEADER
     {
         //Basic Info and sizes
-        UINT Version;
-        BYTE IsBigEndian;
-        UINT64 HeaderSize;
-        UINT64 NonBufferDataSize;
-        UINT64 BufferDataSize;
+        uint32_t Version;
+        uint8_t  IsBigEndian;
+        uint64_t HeaderSize;
+        uint64_t NonBufferDataSize;
+        uint64_t BufferDataSize;
 
         //Stats
-        UINT NumVertexBuffers;
-        UINT NumIndexBuffers;
-        UINT NumMeshes;
-        UINT NumTotalSubsets;
-        UINT NumFrames;
-        UINT NumMaterials;
+        uint32_t NumVertexBuffers;
+        uint32_t NumIndexBuffers;
+        uint32_t NumMeshes;
+        uint32_t NumTotalSubsets;
+        uint32_t NumFrames;
+        uint32_t NumMaterials;
 
         //Offsets to Data
-        UINT64 VertexStreamHeadersOffset;
-        UINT64 IndexStreamHeadersOffset;
-        UINT64 MeshDataOffset;
-        UINT64 SubsetDataOffset;
-        UINT64 FrameDataOffset;
-        UINT64 MaterialDataOffset;
+        uint64_t VertexStreamHeadersOffset;
+        uint64_t IndexStreamHeadersOffset;
+        uint64_t MeshDataOffset;
+        uint64_t SubsetDataOffset;
+        uint64_t FrameDataOffset;
+        uint64_t MaterialDataOffset;
     };
 
     struct SDKMESH_VERTEX_BUFFER_HEADER
     {
-        UINT64 NumVertices;
-        UINT64 SizeBytes;
-        UINT64 StrideBytes;
+        uint64_t NumVertices;
+        uint64_t SizeBytes;
+        uint64_t StrideBytes;
         D3DVERTEXELEMENT9 Decl[MAX_VERTEX_ELEMENTS];
-        UINT64 DataOffset;
+        uint64_t DataOffset;
     };
 
     struct SDKMESH_INDEX_BUFFER_HEADER
     {
-        UINT64 NumIndices;
-        UINT64 SizeBytes;
-        UINT IndexType;
-        UINT64 DataOffset;
+        uint64_t NumIndices;
+        uint64_t SizeBytes;
+        uint32_t IndexType;
+        uint64_t DataOffset;
     };
 
     struct SDKMESH_MESH
     {
         char Name[MAX_MESH_NAME];
-        BYTE NumVertexBuffers;
-        UINT VertexBuffers[MAX_VERTEX_STREAMS];
-        UINT IndexBuffer;
-        UINT NumSubsets;
-        UINT NumFrameInfluences; //aka bones
+        uint8_t NumVertexBuffers;
+        uint32_t VertexBuffers[MAX_VERTEX_STREAMS];
+        uint32_t IndexBuffer;
+        uint32_t NumSubsets;
+        uint32_t NumFrameInfluences; //aka bones
 
         DirectX::XMFLOAT3 BoundingBoxCenter;
         DirectX::XMFLOAT3 BoundingBoxExtents;
 
-        UINT64 SubsetOffset;
-        UINT64 FrameInfluenceOffset;
+        union
+        {
+            uint64_t SubsetOffset;
+            INT* pSubsets;
+        };
+        union
+        {
+            uint64_t FrameInfluenceOffset;
+            uint32_t* pFrameInfluences;
+        };
     };
 
     struct SDKMESH_SUBSET
     {
         char Name[MAX_SUBSET_NAME];
-        UINT MaterialID;
-        UINT PrimitiveType;
-        UINT64 IndexStart;
-        UINT64 IndexCount;
-        UINT64 VertexStart;
-        UINT64 VertexCount;
+        uint32_t MaterialID;
+        uint32_t PrimitiveType;
+        uint64_t IndexStart;
+        uint64_t IndexCount;
+        uint64_t VertexStart;
+        uint64_t VertexCount;
     };
 
     struct SDKMESH_FRAME
     {
         char Name[MAX_FRAME_NAME];
-        UINT Mesh;
-        UINT ParentFrame;
-        UINT ChildFrame;
-        UINT SiblingFrame;
+        uint32_t Mesh;
+        uint32_t ParentFrame;
+        uint32_t ChildFrame;
+        uint32_t SiblingFrame;
         DirectX::XMFLOAT4X4 Matrix;
-        UINT AnimationDataIndex;		//Used to index which set of keyframes transforms this frame
+        uint32_t AnimationDataIndex;		//Used to index which set of keyframes transforms this frame
     };
 
     struct SDKMESH_MATERIAL
@@ -272,26 +283,48 @@ namespace DXUT
         DirectX::XMFLOAT4 Ambient;
         DirectX::XMFLOAT4 Specular;
         DirectX::XMFLOAT4 Emissive;
-        FLOAT Power;
+        float Power;
 
-        UINT64 Force64_1;
-        UINT64 Force64_2;
-        UINT64 Force64_3;
-        UINT64 Force64_4;
-        UINT64 Force64_5;
-        UINT64 Force64_6;
+        uint64_t Force64_1;
+        uint64_t Force64_2;
+        uint64_t Force64_3;
+        uint64_t Force64_4;
+        uint64_t Force64_5;
+        uint64_t Force64_6;
+    };
+
+    struct SDKMESH_MATERIAL_V2
+    {
+        char    Name[MAX_MATERIAL_NAME];
+
+        // PBR materials
+        char    RMATexture[MAX_TEXTURE_NAME];
+        char    AlbetoTexture[MAX_TEXTURE_NAME];
+        char    NormalTexture[MAX_TEXTURE_NAME];
+        char    EmissiveTexture[MAX_TEXTURE_NAME];
+
+        float   Alpha;
+
+        char    Reserved[60];
+
+        uint64_t Force64_1;
+        uint64_t Force64_2;
+        uint64_t Force64_3;
+        uint64_t Force64_4;
+        uint64_t Force64_5;
+        uint64_t Force64_6;
     };
 
     struct SDKANIMATION_FILE_HEADER
     {
-        UINT Version;
-        BYTE IsBigEndian;
-        UINT FrameTransformType;
-        UINT NumFrames;
-        UINT NumAnimationKeys;
-        UINT AnimationFPS;
-        UINT64 AnimationDataSize;
-        UINT64 AnimationDataOffset;
+        uint32_t Version;
+        uint8_t  IsBigEndian;
+        uint32_t FrameTransformType;
+        uint32_t NumFrames;
+        uint32_t NumAnimationKeys;
+        uint32_t AnimationFPS;
+        uint64_t AnimationDataSize;
+        uint64_t AnimationDataOffset;
     };
 
     struct SDKANIMATION_DATA
@@ -304,7 +337,7 @@ namespace DXUT
     struct SDKANIMATION_FRAME_DATA
     {
         char FrameName[MAX_FRAME_NAME];
-        UINT64 DataOffset;
+        uint64_t DataOffset;
     };
 
 #pragma pack(pop)
@@ -319,6 +352,7 @@ static_assert(sizeof(DXUT::SDKMESH_MESH) == 224, "SDK Mesh structure size incorr
 static_assert(sizeof(DXUT::SDKMESH_SUBSET) == 144, "SDK Mesh structure size incorrect");
 static_assert(sizeof(DXUT::SDKMESH_FRAME) == 184, "SDK Mesh structure size incorrect");
 static_assert(sizeof(DXUT::SDKMESH_MATERIAL) == 1256, "SDK Mesh structure size incorrect");
+static_assert( sizeof(DXUT::SDKMESH_MATERIAL_V2) == sizeof(DXUT::SDKMESH_MATERIAL), "SDK Mesh structure size incorrect" );
 static_assert(sizeof(DXUT::SDKANIMATION_FILE_HEADER) == 40, "SDK Mesh structure size incorrect");
 static_assert(sizeof(DXUT::SDKANIMATION_DATA) == 40, "SDK Mesh structure size incorrect");
 static_assert(sizeof(DXUT::SDKANIMATION_FRAME_DATA) == 112, "SDK Mesh structure size incorrect");
@@ -600,9 +634,9 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
         return false;
     }
 
-    if ( header->Version != SDKMESH_FILE_VERSION )
+    if ( header->Version != SDKMESH_FILE_VERSION && header->Version != SDKMESH_FILE_VERSION_V2 )
     {
-        wprintf( L"ERROR: Unsupported SDKMESH file version %u. Requires %u\n", header->Version, SDKMESH_FILE_VERSION );
+        wprintf( L"ERROR: Unsupported SDKMESH file version %u. Requires %u or %u\n", header->Version, SDKMESH_FILE_VERSION, SDKMESH_FILE_VERSION_V2 );
         return false;
     }
 
@@ -687,7 +721,17 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
         wprintf( L"ERROR: Not enough data in file for sub-headers\n" );
         return false;
     }
-    auto materialArray = reinterpret_cast<const SDKMESH_MATERIAL*>( meshData + header->MaterialDataOffset );
+
+    const SDKMESH_MATERIAL* materialArray = nullptr;
+    const SDKMESH_MATERIAL_V2* materialArray_v2 = nullptr;
+    if (header->Version == DXUT::SDKMESH_FILE_VERSION_V2)
+    {
+        materialArray_v2 = reinterpret_cast<const DXUT::SDKMESH_MATERIAL_V2*>(meshData + header->MaterialDataOffset);
+    }
+    else
+    {
+        materialArray = reinterpret_cast<const DXUT::SDKMESH_MATERIAL*>(meshData + header->MaterialDataOffset);
+    }
 
     // Buffer data
     uint64_t bufferDataOffset = header->HeaderSize + header->NonBufferDataSize;
@@ -870,41 +914,77 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
 
     wprintf( L"\tMaterials\n" );
 
-    for( UINT matIndex = 0; matIndex < header->NumMaterials; ++matIndex )
+    if (materialArray_v2)
     {
-        auto& mat = materialArray[ matIndex ];
-
-        wprintf( L"\t Material %u '%hs'\n", matIndex, mat.Name );
-
-        if ( !fulldump )
-            continue;
-
-        if ( *mat.MaterialInstancePath )
+        for (UINT matIndex = 0; matIndex < header->NumMaterials; ++matIndex)
         {
-            wprintf( L"\t\t Path: '%hs'\n", mat.MaterialInstancePath );
-        }
+            auto& mat = materialArray_v2[matIndex];
 
-        if ( *mat.DiffuseTexture )
+            wprintf(L"\t Material %u '%hs' (v2)\n", matIndex, mat.Name);
+
+            if (!fulldump)
+                continue;
+
+            if (*mat.AlbetoTexture)
+            {
+                wprintf(L"\t\t Albeto: '%hs'\n", mat.AlbetoTexture);
+            }
+
+            if (*mat.NormalTexture)
+            {
+                wprintf(L"\t\t Normal: '%hs'\n", mat.NormalTexture);
+            }
+
+            if (*mat.RMATexture)
+            {
+                wprintf(L"\t\t RMA: '%hs'\n", mat.RMATexture);
+            }
+
+            if (*mat.EmissiveTexture)
+            {
+                wprintf(L"\t\t Emissive: '%hs'\n", mat.EmissiveTexture);
+            }
+
+            wprintf(L"\t\t Alpha: '%f'\n", mat.Alpha);
+        }
+    }
+    else
+    {
+        for (UINT matIndex = 0; matIndex < header->NumMaterials; ++matIndex)
         {
-            wprintf( L"\t\t Diffuse: '%hs'\n", mat.DiffuseTexture );
-        }
+            auto& mat = materialArray[matIndex];
 
-        if ( *mat.NormalTexture )
-        {
-            wprintf( L"\t\t Normal: '%hs'\n", mat.NormalTexture );
-        }
+            wprintf(L"\t Material %u '%hs'\n", matIndex, mat.Name);
 
-        if ( *mat.SpecularTexture )
-        {
-            wprintf( L"\t\t Specular: '%hs'\n", mat.SpecularTexture );
-        }
+            if (!fulldump)
+                continue;
 
-        wprintf(L"\t\t A: (%f, %f, %f, %f)\n\t\t D: (%f, %f, %f, %f)\n\t\t S: (%f, %f, %f, %f) ^%f\n\t\t E: (%f, %f, %f, %f)\n",
-                mat.Ambient.x, mat.Ambient.y, mat.Ambient.z, mat.Ambient.w, 
+            if (*mat.MaterialInstancePath)
+            {
+                wprintf(L"\t\t Path: '%hs'\n", mat.MaterialInstancePath);
+            }
+
+            if (*mat.DiffuseTexture)
+            {
+                wprintf(L"\t\t Diffuse: '%hs'\n", mat.DiffuseTexture);
+            }
+
+            if (*mat.NormalTexture)
+            {
+                wprintf(L"\t\t Normal: '%hs'\n", mat.NormalTexture);
+            }
+
+            if (*mat.SpecularTexture)
+            {
+                wprintf(L"\t\t Specular: '%hs'\n", mat.SpecularTexture);
+            }
+
+            wprintf(L"\t\t A: (%f, %f, %f, %f)\n\t\t D: (%f, %f, %f, %f)\n\t\t S: (%f, %f, %f, %f) ^%f\n\t\t E: (%f, %f, %f, %f)\n",
+                mat.Ambient.x, mat.Ambient.y, mat.Ambient.z, mat.Ambient.w,
                 mat.Diffuse.x, mat.Diffuse.y, mat.Diffuse.z, mat.Diffuse.w,
                 mat.Specular.x, mat.Specular.y, mat.Specular.z, mat.Specular.w, mat.Power,
-                mat.Emissive.x, mat.Emissive.y, mat.Emissive.z, mat.Emissive.w );
-
+                mat.Emissive.x, mat.Emissive.y, mat.Emissive.z, mat.Emissive.w);
+        }
     }
 
     if ( header->NumFrames > 0 )

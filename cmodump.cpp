@@ -201,33 +201,26 @@ static HRESULT LoadDataFromFile( _In_z_ const wchar_t* fileName,
         return HRESULT_FROM_WIN32( GetLastError() );
 
     // Get the file size
-    LARGE_INTEGER FileSize = {};
-
-#if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)
     FILE_STANDARD_INFO fileInfo;
     if ( !GetFileInformationByHandleEx( hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo) ) )
     {
         return HRESULT_FROM_WIN32( GetLastError() );
     }
-    FileSize = fileInfo.EndOfFile;
-#else
-    GetFileSizeEx( hFile.get(), &FileSize );
-#endif
 
     // File is too big for 32-bit allocation, so reject read
-    if( FileSize.HighPart > 0 )
+    if( fileInfo.EndOfFile.HighPart > 0 )
     {
         return E_FAIL;
     }
 
     // Need at least enough data to contain the mesh count
-    if( FileSize.LowPart < sizeof(UINT) )
+    if( fileInfo.EndOfFile.LowPart < sizeof(UINT) )
     {
         return E_FAIL;
     }
 
     // create enough space for the file data
-    data.reset( new (std::nothrow) uint8_t[ FileSize.LowPart ] );
+    data.reset( new (std::nothrow) uint8_t[ fileInfo.EndOfFile.LowPart ] );
     if ( !data )
     {
         return E_OUTOFMEMORY;
@@ -235,17 +228,17 @@ static HRESULT LoadDataFromFile( _In_z_ const wchar_t* fileName,
 
     // read the data in
     DWORD BytesRead = 0;
-    if( !ReadFile( hFile.get(), data.get(), FileSize.LowPart, &BytesRead, NULL ) )
+    if( !ReadFile( hFile.get(), data.get(), fileInfo.EndOfFile.LowPart, &BytesRead, nullptr ) )
     {
         return HRESULT_FROM_WIN32( GetLastError() );
     }
 
-    if( BytesRead < FileSize.LowPart )
+    if( BytesRead < fileInfo.EndOfFile.LowPart )
     {
         return E_FAIL;
     }
 
-    dataSize = FileSize.LowPart;
+    dataSize = fileInfo.EndOfFile.LowPart;
 
     return S_OK;
 }

@@ -1,11 +1,11 @@
 # Blogs
 ## DirectX SDK and Games for Windows Blog
 
-[DirectXMesh](http://blogs.msdn.com/b/chuckw/archive/2014/06/27/directxmesh.aspx)
+[DirectXMesh](https://walbourn.github.io/directxmesh/)
 
-[Visual Studio 2013 and Windows 8.1 SDK RTM are now available](http://blogs.msdn.com/b/chuckw/archive/2013/10/18/visual-studio-2013-and-windows-8-1-sdk-rtm-are-now-available.aspx)
+[Visual Studio 2013 and Windows 8.1 SDK RTM are now available](https://walbourn.github.io/visual-studio-2013-and-windows-8-1-sdk-rtm-are-now-available/)
 
-[Visual Studio 2012 and Windows 8.0 SDK RTM are now available](http://blogs.msdn.com/b/chuckw/archive/2012/08/15/visual-studio-2012-and-windows-8-0-sdk-rtm-are-now-available.aspx)
+[Visual Studio 2012 and Windows 8.0 SDK RTM are now available](https://walbourn.github.io/visual-studio-2012-and-windows-8-0-sdk-rtm-are-now-available/)
 
 ## Real-Time Rendering Blog
 [ACMR and ATVR](http://www.realtimerendering.com/blog/acmr-and-atvr/)

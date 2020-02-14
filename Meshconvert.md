@@ -7,8 +7,10 @@ _The original tool imported from legacy X files. This version imports from WaveF
 # Syntax
 ``Meshconvert.exe`` uses the following command syntax:
 
-    meshconvert [-r] [-n | -na | -ne] [-t | -tb] [-cw] [-ib32] [-op | -oplru] [-c] [-ta | -ga]
-    [-sdkmesh | -sdkmesh2 | -cmo | -vbo | -wf] [-nodds] [-flip] [-flipu] [-flipv] [-flipz]
+    meshconvert [-r]
+    [-n | -na | -ne] [-t | -tb] [-cw] [-ib32] [-op | -oplru] [-c] [-ta | -ga]
+    [-sdkmesh | -sdkmesh2 | -cmo | -vbo | -wf] [-nodds]
+    [-flip] [-flipu] [-flipv] [-flipz]
     [-o <filename>] [-y]
     [-nologo] [-flist <filename>]
     <file-name(s)>

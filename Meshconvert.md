@@ -11,7 +11,7 @@ _The original tool imported from legacy X files. This version imports from WaveF
     [-n | -na | -ne] [-t | -tb] [-cw] [-ib32] [-op | -oplru] [-c] [-ta | -ga]
     [-sdkmesh | -sdkmesh2 | -cmo | -vbo | -wf] [-nodds]
     [-flip] [-flipu] [-flipv] [-flipz]
-    [-o <filename>] [-y]
+    [-o <filename>] [-l] [-y]
     [-nologo] [-flist <filename>]
     <file-name(s)>
 
@@ -55,6 +55,8 @@ The optional command-line switches are described in the following table.
 **-flipz**: negates the z component (RH vs. LH view systems)
 
 **-o _filename_**: specifies output filename which is otherwise generated from the input file name. Use of this switch supports only one input file.
+
+**-l**: Forces the output path & filename to all lower-case. *Windows file system is case-insensitive by default, but some programs like git are case-sensitive*.
 
 **-y**: overwrite existing output file if any. By default, the tool will abort if the output file already exists.
 

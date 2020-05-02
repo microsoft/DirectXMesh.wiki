@@ -7,19 +7,21 @@ _The original tool imported from legacy X files. This version imports from WaveF
 # Syntax
 ``Meshconvert.exe`` uses the following command syntax:
 
-    meshconvert [-r]
+```
+meshconvert [-r]
     [-n | -na | -ne] [-t | -tb] [-cw] [-ib32] [-op | -oplru] [-c] [-ta | -ga]
     [-sdkmesh | -sdkmesh2 | -cmo | -vbo | -wf] [-nodds]
     [-flip] [-flipu] [-flipv] [-flipz]
     [-o <filename>] [-l] [-y]
     [-nologo] [-flist <filename>]
     <file-name(s)>
+```
 
 The file-name parameter indicates the file(s) to convert.
 
 The optional command-line switches are described in the following table.
 
-# Optional Switches Description 
+# Optional Switches Description
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
 
 **-n**: generate normals weighted by angle  
@@ -66,6 +68,8 @@ The optional command-line switches are described in the following table.
 
 # Example
 
-    meshconvert cup.obj -n -op
+```
+meshconvert cup.obj -n -op
+```
 
-This loads the geometry in a Wavefront OBJ file 'cup.obj', generates normals (using weight by angle), performs vertex-cache optimization, and then writes the result to cup.sdkmesh.
+This loads the geometry in a Wavefront OBJ file 'cup.obj', generates normals (using weight by angle), performs vertex-cache optimization, and then writes the result to ``cup.sdkmesh``.

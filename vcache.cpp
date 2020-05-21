@@ -7,13 +7,17 @@
 
 #include <d3d9.h>
 
+#include <wrl/client.h>
+
 #pragma comment(lib,"user32.lib")
 #pragma comment(lib,"d3d9.lib")
 
+using Microsoft::WRL::ComPtr;
+
 int main()
 {
-    auto pDirect3D = Direct3DCreate9(D3D_SDK_VERSION);
-    if (!pDirect3D)
+    ComPtr<IDirect3D9Ex> pDirect3D;
+    if (FAILED(Direct3DCreate9Ex(D3D_SDK_VERSION, pDirect3D.GetAddressOf())))
     {
         printf("ERROR\n");
         return 1;
@@ -23,10 +27,10 @@ int main()
     d3dpp.Windowed = TRUE;
     d3dpp.SwapEffect = D3DSWAPEFFECT_COPY;
 
-    LPDIRECT3DDEVICE9 pDevice = nullptr;
-    if (FAILED(pDirect3D->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, GetDesktopWindow(),
+    ComPtr<IDirect3DDevice9Ex> pDevice;
+    if (FAILED(pDirect3D->CreateDeviceEx(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, GetDesktopWindow(),
         D3DCREATE_SOFTWARE_VERTEXPROCESSING,
-        &d3dpp, &pDevice)))
+        &d3dpp, nullptr, pDevice.GetAddressOf())))
     {
         printf("ERROR\n");
         return 1;
@@ -38,8 +42,8 @@ int main()
         return 1;
     }
 
-    IDirect3DQuery9* pQuery = nullptr;
-    if (FAILED(pDevice->CreateQuery(D3DQUERYTYPE_VCACHE, &pQuery)))
+    ComPtr<IDirect3DQuery9> pQuery;
+    if (FAILED(pDevice->CreateQuery(D3DQUERYTYPE_VCACHE, pQuery.GetAddressOf())))
     {
         printf("ERROR\n");
         return 1;
@@ -59,10 +63,6 @@ int main()
     {
         printf("stripOrder\n");
     }
-
-    pQuery->Release();
-    pDevice->Release();
-    pDirect3D->Release();
 
     return 0;
 }

@@ -13,6 +13,8 @@
 
 #include <Windows.h>
 #include <stdio.h>
+
+#include <cstdint>
 #include <memory>
 #include <vector>
 
@@ -174,181 +176,181 @@ static_assert(sizeof(VSD3DStarter::Bone) == 196, "CMO Mesh structure size incorr
 static_assert(sizeof(VSD3DStarter::Clip) == 12, "CMO Mesh structure size incorrect");
 static_assert(sizeof(VSD3DStarter::Keyframe) == 72, "CMO Mesh structure size incorrect");
 
-
-//---------------------------------------------------------------------------------
-static HRESULT LoadDataFromFile(_In_z_ const wchar_t* fileName,
-    std::unique_ptr<uint8_t[]>& data,
-    size_t& dataSize)
+namespace
 {
-    // open the file
+    HRESULT LoadDataFromFile(_In_z_ const wchar_t* fileName,
+        std::unique_ptr<uint8_t[]>& data,
+        size_t& dataSize)
+    {
+        // open the file
 #if (_WIN32_WINNT >= 0x0602 /*_WIN32_WINNT_WIN8*/)
-    ScopedHandle hFile(safe_handle(CreateFile2(fileName,
-        GENERIC_READ,
-        FILE_SHARE_READ,
-        OPEN_EXISTING,
-        nullptr)));
+        ScopedHandle hFile(safe_handle(CreateFile2(fileName,
+            GENERIC_READ,
+            FILE_SHARE_READ,
+            OPEN_EXISTING,
+            nullptr)));
 #else
-    ScopedHandle hFile(safe_handle(CreateFileW(fileName,
-        GENERIC_READ,
-        FILE_SHARE_READ,
-        nullptr,
-        OPEN_EXISTING,
-        FILE_ATTRIBUTE_NORMAL,
-        nullptr)));
+        ScopedHandle hFile(safe_handle(CreateFileW(fileName,
+            GENERIC_READ,
+            FILE_SHARE_READ,
+            nullptr,
+            OPEN_EXISTING,
+            FILE_ATTRIBUTE_NORMAL,
+            nullptr)));
 #endif
-    if (!hFile)
-        return HRESULT_FROM_WIN32(GetLastError());
+        if (!hFile)
+            return HRESULT_FROM_WIN32(GetLastError());
 
-    // Get the file size
-    FILE_STANDARD_INFO fileInfo;
-    if (!GetFileInformationByHandleEx(hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo)))
-    {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-
-    // File is too big for 32-bit allocation, so reject read
-    if (fileInfo.EndOfFile.HighPart > 0)
-    {
-        return E_FAIL;
-    }
-
-    // Need at least enough data to contain the mesh count
-    if (fileInfo.EndOfFile.LowPart < sizeof(UINT))
-    {
-        return E_FAIL;
-    }
-
-    // create enough space for the file data
-    data.reset(new (std::nothrow) uint8_t[fileInfo.EndOfFile.LowPart]);
-    if (!data)
-    {
-        return E_OUTOFMEMORY;
-    }
-
-    // read the data in
-    DWORD BytesRead = 0;
-    if (!ReadFile(hFile.get(), data.get(), fileInfo.EndOfFile.LowPart, &BytesRead, nullptr))
-    {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-
-    if (BytesRead < fileInfo.EndOfFile.LowPart)
-    {
-        return E_FAIL;
-    }
-
-    dataSize = fileInfo.EndOfFile.LowPart;
-
-    return S_OK;
-}
-
-
-//---------------------------------------------------------------------------------
-static void DumpVB(UINT id, const VSD3DStarter::Vertex* vb, size_t count, bool full)
-{
-    bool ellipsis = false;
-
-    size_t lowbound = 5;
-    size_t hibound = (count > 5) ? (count - 5) : 0;
-
-    wprintf(L"\tVB #%u - %zu vertices\n", id, count);
-
-    if (!full)
-        return;
-
-    auto vptr = vb;
-    for (size_t j = 0; j < count; ++j, ++vptr)
-    {
-        if ((j >= lowbound) && (j < hibound))
+        // Get the file size
+        FILE_STANDARD_INFO fileInfo;
+        if (!GetFileInformationByHandleEx(hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo)))
         {
-            if (!ellipsis)
-            {
-                ellipsis = true;
-                wprintf(L"\t ...\n");
-            }
-            continue;
+            return HRESULT_FROM_WIN32(GetLastError());
         }
 
-        XMVECTOR v = PackedVector::XMLoadUByteN4(reinterpret_cast<const PackedVector::XMUBYTEN4*>(&vptr->color));
-
-        XMFLOAT4 clr;
-        XMStoreFloat4(&clr, v);
-
-        wprintf(L"\t %6zu:\tP:(%f, %f, %f)\n\t\t\tN:(%f, %f, %f)\n\t\t\tT:(%f, %f, %f, %f)\n\t\t\tC:(%f, %f, %f, %f)\n\t\t\tTX:(%f, %f)\n", j + 1,
-            double(vptr->Position.x), double(vptr->Position.y), double(vptr->Position.z),
-            double(vptr->Normal.x), double(vptr->Normal.y), double(vptr->Normal.z),
-            double(vptr->Tangent.x), double(vptr->Tangent.y), double(vptr->Tangent.z), double(vptr->Tangent.w),
-            double(clr.x), double(clr.y), double(clr.z), double(clr.w),
-            double(vptr->TextureCoordinates.x), double(vptr->TextureCoordinates.y));
-    }
-}
-
-
-//---------------------------------------------------------------------------------
-static void DumpSkinVB(UINT id, const VSD3DStarter::SkinningVertex* vb, size_t count, bool full)
-{
-    bool ellipsis = false;
-
-    size_t lowbound = 5;
-    size_t hibound = (count > 5) ? (count - 5) : 0;
-
-    wprintf(L"\tSkinningVB #%u - %zu vertices\n", id, count);
-
-    if (!full)
-        return;
-
-    auto vptr = vb;
-    for (size_t j = 0; j < count; ++j, ++vptr)
-    {
-        if ((j >= lowbound) && (j < hibound))
+        // File is too big for 32-bit allocation, so reject read
+        if (fileInfo.EndOfFile.HighPart > 0)
         {
-            if (!ellipsis)
-            {
-                ellipsis = true;
-                wprintf(L"\t ...\n");
-            }
-            continue;
+            return E_FAIL;
         }
 
-        wprintf(L"\t %6zu:\tB:(%u, %u, %u, %u)\n\t\t\tW:(%f, %f, %f, %f)\n", j + 1,
-            vptr->boneIndex[0], vptr->boneIndex[1], vptr->boneIndex[2], vptr->boneIndex[3],
-            double(vptr->boneWeight[0]), double(vptr->boneWeight[1]), double(vptr->boneWeight[2]), double(vptr->boneWeight[3]));
-    }
-}
-
-//---------------------------------------------------------------------------------
-template<typename index_t>
-static void DumpIB(UINT id, const index_t* ib, size_t count, bool full)
-{
-    bool ellipsis = false;
-
-    size_t nFaces = count / 3;
-
-    size_t lowbound = 5;
-    size_t hibound = (nFaces > 5) ? (nFaces - 5) : 0;
-
-    wprintf(L"\tIB #%u - %zu indices (%zu faces)\n", id, count, nFaces);
-
-    if (!full)
-        return;
-
-    const index_t* iptr = ib;
-    for (size_t j = 0; j < nFaces; ++j, iptr += 3)
-    {
-        if ((j >= lowbound) && (j < hibound))
+        // Need at least enough data to contain the mesh count
+        if (fileInfo.EndOfFile.LowPart < sizeof(UINT))
         {
-            if (!ellipsis)
-            {
-                ellipsis = true;
-                wprintf(L"\t ...\n");
-            }
-            continue;
+            return E_FAIL;
         }
 
-        wprintf(L"\t %6zu:\t%u, %u, %u\n", j + 1, *iptr, *(iptr + 1), *(iptr + 2));
+        // create enough space for the file data
+        data.reset(new (std::nothrow) uint8_t[fileInfo.EndOfFile.LowPart]);
+        if (!data)
+        {
+            return E_OUTOFMEMORY;
+        }
+
+        // read the data in
+        DWORD BytesRead = 0;
+        if (!ReadFile(hFile.get(), data.get(), fileInfo.EndOfFile.LowPart, &BytesRead, nullptr))
+        {
+            return HRESULT_FROM_WIN32(GetLastError());
+        }
+
+        if (BytesRead < fileInfo.EndOfFile.LowPart)
+        {
+            return E_FAIL;
+        }
+
+        dataSize = fileInfo.EndOfFile.LowPart;
+
+        return S_OK;
+    }
+
+
+    //---------------------------------------------------------------------------------
+    void DumpVB(UINT id, const VSD3DStarter::Vertex* vb, size_t count, bool full)
+    {
+        bool ellipsis = false;
+
+        size_t lowbound = 5;
+        size_t hibound = (count > 5) ? (count - 5) : 0;
+
+        wprintf(L"\tVB #%u - %zu vertices\n", id, count);
+
+        if (!full)
+            return;
+
+        auto vptr = vb;
+        for (size_t j = 0; j < count; ++j, ++vptr)
+        {
+            if ((j >= lowbound) && (j < hibound))
+            {
+                if (!ellipsis)
+                {
+                    ellipsis = true;
+                    wprintf(L"\t ...\n");
+                }
+                continue;
+            }
+
+            XMVECTOR v = PackedVector::XMLoadUByteN4(reinterpret_cast<const PackedVector::XMUBYTEN4*>(&vptr->color));
+
+            XMFLOAT4 clr;
+            XMStoreFloat4(&clr, v);
+
+            wprintf(L"\t %6zu:\tP:(%f, %f, %f)\n\t\t\tN:(%f, %f, %f)\n\t\t\tT:(%f, %f, %f, %f)\n\t\t\tC:(%f, %f, %f, %f)\n\t\t\tTX:(%f, %f)\n", j + 1,
+                double(vptr->Position.x), double(vptr->Position.y), double(vptr->Position.z),
+                double(vptr->Normal.x), double(vptr->Normal.y), double(vptr->Normal.z),
+                double(vptr->Tangent.x), double(vptr->Tangent.y), double(vptr->Tangent.z), double(vptr->Tangent.w),
+                double(clr.x), double(clr.y), double(clr.z), double(clr.w),
+                double(vptr->TextureCoordinates.x), double(vptr->TextureCoordinates.y));
+        }
+    }
+
+
+    //---------------------------------------------------------------------------------
+    void DumpSkinVB(UINT id, const VSD3DStarter::SkinningVertex* vb, size_t count, bool full)
+    {
+        bool ellipsis = false;
+
+        size_t lowbound = 5;
+        size_t hibound = (count > 5) ? (count - 5) : 0;
+
+        wprintf(L"\tSkinningVB #%u - %zu vertices\n", id, count);
+
+        if (!full)
+            return;
+
+        auto vptr = vb;
+        for (size_t j = 0; j < count; ++j, ++vptr)
+        {
+            if ((j >= lowbound) && (j < hibound))
+            {
+                if (!ellipsis)
+                {
+                    ellipsis = true;
+                    wprintf(L"\t ...\n");
+                }
+                continue;
+            }
+
+            wprintf(L"\t %6zu:\tB:(%u, %u, %u, %u)\n\t\t\tW:(%f, %f, %f, %f)\n", j + 1,
+                vptr->boneIndex[0], vptr->boneIndex[1], vptr->boneIndex[2], vptr->boneIndex[3],
+                double(vptr->boneWeight[0]), double(vptr->boneWeight[1]), double(vptr->boneWeight[2]), double(vptr->boneWeight[3]));
+        }
+    }
+
+    //---------------------------------------------------------------------------------
+    template<typename index_t>
+    void DumpIB(UINT id, const index_t* ib, size_t count, bool full)
+    {
+        bool ellipsis = false;
+
+        size_t nFaces = count / 3;
+
+        size_t lowbound = 5;
+        size_t hibound = (nFaces > 5) ? (nFaces - 5) : 0;
+
+        wprintf(L"\tIB #%u - %zu indices (%zu faces)\n", id, count, nFaces);
+
+        if (!full)
+            return;
+
+        const index_t* iptr = ib;
+        for (size_t j = 0; j < nFaces; ++j, iptr += 3)
+        {
+            if ((j >= lowbound) && (j < hibound))
+            {
+                if (!ellipsis)
+                {
+                    ellipsis = true;
+                    wprintf(L"\t ...\n");
+                }
+                continue;
+            }
+
+            wprintf(L"\t %6zu:\t%u, %u, %u\n", j + 1, *iptr, *(iptr + 1), *(iptr + 2));
+        }
     }
 }
-
 
 //---------------------------------------------------------------------------------
 #define EOFCHECK if ( dataSize < usedSize ) { wprintf( L"ERROR: End of file\n" ); return -1; }
@@ -532,7 +534,7 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
             usedSize += sizeof(VSD3DStarter::SubMesh) * (*nSubmesh);
             EOFCHECK
 
-            wprintf(L"\tSubMeshes (%u)\n", *nSubmesh);
+                wprintf(L"\tSubMeshes (%u)\n", *nSubmesh);
 
             for (UINT j = 0; j < *nSubmesh; ++j)
             {
@@ -563,19 +565,19 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
                 usedSize += sizeof(UINT);
                 EOFCHECK
 
-                if (!*nIndexes)
-                {
-                    wprintf(L"WARNING: Empty IB found in %s (%u)\n", meshName, j);
-                }
-                else
-                {
-                    size_t ibBytes = sizeof(uint16_t) * (*(nIndexes));
-                    auto indexes = reinterpret_cast<const uint16_t*>(meshData + usedSize);
-                    usedSize += ibBytes;
-                    EOFCHECK
+                    if (!*nIndexes)
+                    {
+                        wprintf(L"WARNING: Empty IB found in %s (%u)\n", meshName, j);
+                    }
+                    else
+                    {
+                        size_t ibBytes = sizeof(uint16_t) * (*(nIndexes));
+                        auto indexes = reinterpret_cast<const uint16_t*>(meshData + usedSize);
+                        usedSize += ibBytes;
+                        EOFCHECK
 
-                    DumpIB(j, indexes, *nIndexes, fulldump);
-                }
+                            DumpIB(j, indexes, *nIndexes, fulldump);
+                    }
 
                 ibs.push_back(*nIndexes);
             }
@@ -636,7 +638,7 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
                     usedSize += vbBytes;
                     EOFCHECK
 
-                    DumpVB(j, verts, *nVerts, fulldump);
+                        DumpVB(j, verts, *nVerts, fulldump);
                 }
 
                 vbData.push_back(*nVerts);
@@ -663,28 +665,28 @@ int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
                 usedSize += sizeof(UINT);
                 EOFCHECK
 
-                if (!*nVerts)
-                {
-                    wprintf(L"WARNING: Empty SkinVB found in %s (%u)\n", meshName, j);
-                }
-                else
-                {
-                    if (!mismatch)
+                    if (!*nVerts)
                     {
-                        if (vbData[j] != *nVerts)
-                        {
-                            wprintf(L"WARNING: Mismatch of verts for VB vs. SkinVB\n");
-                        }
+                        wprintf(L"WARNING: Empty SkinVB found in %s (%u)\n", meshName, j);
                     }
+                    else
+                    {
+                        if (!mismatch)
+                        {
+                            if (vbData[j] != *nVerts)
+                            {
+                                wprintf(L"WARNING: Mismatch of verts for VB vs. SkinVB\n");
+                            }
+                        }
 
-                    size_t vbBytes = sizeof(VSD3DStarter::SkinningVertex) * (*(nVerts));
+                        size_t vbBytes = sizeof(VSD3DStarter::SkinningVertex) * (*(nVerts));
 
-                    auto verts = reinterpret_cast<const VSD3DStarter::SkinningVertex*>(meshData + usedSize);
-                    usedSize += vbBytes;
-                    EOFCHECK
+                        auto verts = reinterpret_cast<const VSD3DStarter::SkinningVertex*>(meshData + usedSize);
+                        usedSize += vbBytes;
+                        EOFCHECK
 
-                    DumpSkinVB(j, verts, *nVerts, fulldump);
-                }
+                            DumpSkinVB(j, verts, *nVerts, fulldump);
+                    }
             }
         }
 

@@ -47,141 +47,141 @@ namespace VBO
     static_assert(sizeof(vertex_t) == 32, "VBO header size mismatch");
 }; // namespace
 
-
-//---------------------------------------------------------------------------------
-static HRESULT LoadDataFromFile(_In_z_ const wchar_t* fileName,
-    std::unique_ptr<uint8_t[]>& data,
-    size_t& dataSize)
+namespace
 {
-    // open the file
+    HRESULT LoadDataFromFile(_In_z_ const wchar_t* fileName,
+        std::unique_ptr<uint8_t[]>& data,
+        size_t& dataSize)
+    {
+        // open the file
 #if (_WIN32_WINNT >= 0x0602 /*_WIN32_WINNT_WIN8*/)
-    ScopedHandle hFile(safe_handle(CreateFile2(fileName,
-        GENERIC_READ,
-        FILE_SHARE_READ,
-        OPEN_EXISTING,
-        nullptr)));
+        ScopedHandle hFile(safe_handle(CreateFile2(fileName,
+            GENERIC_READ,
+            FILE_SHARE_READ,
+            OPEN_EXISTING,
+            nullptr)));
 #else
-    ScopedHandle hFile(safe_handle(CreateFileW(fileName,
-        GENERIC_READ,
-        FILE_SHARE_READ,
-        nullptr,
-        OPEN_EXISTING,
-        FILE_ATTRIBUTE_NORMAL,
-        nullptr)));
+        ScopedHandle hFile(safe_handle(CreateFileW(fileName,
+            GENERIC_READ,
+            FILE_SHARE_READ,
+            nullptr,
+            OPEN_EXISTING,
+            FILE_ATTRIBUTE_NORMAL,
+            nullptr)));
 #endif
-    if (!hFile)
-        return HRESULT_FROM_WIN32(GetLastError());
+        if (!hFile)
+            return HRESULT_FROM_WIN32(GetLastError());
 
-    // Get the file size
-    FILE_STANDARD_INFO fileInfo;
-    if (!GetFileInformationByHandleEx(hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo)))
-    {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-
-    // File is too big for 32-bit allocation, so reject read
-    if (fileInfo.EndOfFile.HighPart > 0)
-    {
-        return E_FAIL;
-    }
-
-    // Need at least enough data to fill the header
-    if (fileInfo.EndOfFile.LowPart < sizeof(VBO::header_t))
-    {
-        return E_FAIL;
-    }
-
-    // create enough space for the file data
-    data.reset(new (std::nothrow) uint8_t[fileInfo.EndOfFile.LowPart]);
-    if (!data)
-    {
-        return E_OUTOFMEMORY;
-    }
-
-    // read the data in
-    DWORD BytesRead = 0;
-    if (!ReadFile(hFile.get(), data.get(), fileInfo.EndOfFile.LowPart, &BytesRead, nullptr))
-    {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-
-    if (BytesRead < fileInfo.EndOfFile.LowPart)
-    {
-        return E_FAIL;
-    }
-
-    dataSize = fileInfo.EndOfFile.LowPart;
-
-    return S_OK;
-}
-
-
-//---------------------------------------------------------------------------------
-static void DumpVB(const VBO::vertex_t* vb, size_t count, bool full)
-{
-    bool ellipsis = false;
-
-    size_t lowbound = 5;
-    size_t hibound = (count > 5) ? (count - 5) : 0;
-
-    wprintf(L"%zu vertices\n", count);
-
-    if (!full)
-        return;
-
-    auto vptr = vb;
-    for (size_t j = 0; j < count; ++j, ++vptr)
-    {
-        if ((j >= lowbound) && (j < hibound))
+        // Get the file size
+        FILE_STANDARD_INFO fileInfo;
+        if (!GetFileInformationByHandleEx(hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo)))
         {
-            if (!ellipsis)
-            {
-                ellipsis = true;
-                wprintf(L"...\n");
-            }
-            continue;
+            return HRESULT_FROM_WIN32(GetLastError());
         }
 
-        wprintf(L"%6zu:\tP:(%f, %f, %f)\n\tN:(%f, %f, %f)\n\tT:(%f, %f)\n", j + 1,
-            double(vptr->position.x), double(vptr->position.y), double(vptr->position.z),
-            double(vptr->normal.x), double(vptr->normal.y), double(vptr->normal.z),
-            double(vptr->textureCoordinate.x), double(vptr->textureCoordinate.y));
-    }
-}
-
-//---------------------------------------------------------------------------------
-template<typename index_t>
-static void DumpIB(const index_t* ib, size_t count, bool full)
-{
-    bool ellipsis = false;
-
-    size_t nFaces = count / 3;
-
-    size_t lowbound = 5;
-    size_t hibound = (nFaces > 5) ? (nFaces - 5) : 0;
-
-    wprintf(L"%zu indices (%zu faces)\n", count, nFaces);
-
-    if (!full)
-        return;
-
-    const index_t* iptr = ib;
-    for (size_t j = 0; j < nFaces; ++j, iptr += 3)
-    {
-        if ((j >= lowbound) && (j < hibound))
+        // File is too big for 32-bit allocation, so reject read
+        if (fileInfo.EndOfFile.HighPart > 0)
         {
-            if (!ellipsis)
-            {
-                ellipsis = true;
-                wprintf(L"...\n");
-            }
-            continue;
+            return E_FAIL;
         }
 
-        wprintf(L"%6zu:\t%u, %u, %u\n", j + 1, *iptr, *(iptr + 1), *(iptr + 2));
+        // Need at least enough data to fill the header
+        if (fileInfo.EndOfFile.LowPart < sizeof(VBO::header_t))
+        {
+            return E_FAIL;
+        }
+
+        // create enough space for the file data
+        data.reset(new (std::nothrow) uint8_t[fileInfo.EndOfFile.LowPart]);
+        if (!data)
+        {
+            return E_OUTOFMEMORY;
+        }
+
+        // read the data in
+        DWORD BytesRead = 0;
+        if (!ReadFile(hFile.get(), data.get(), fileInfo.EndOfFile.LowPart, &BytesRead, nullptr))
+        {
+            return HRESULT_FROM_WIN32(GetLastError());
+        }
+
+        if (BytesRead < fileInfo.EndOfFile.LowPart)
+        {
+            return E_FAIL;
+        }
+
+        dataSize = fileInfo.EndOfFile.LowPart;
+
+        return S_OK;
+    }
+
+
+    //---------------------------------------------------------------------------------
+    void DumpVB(const VBO::vertex_t* vb, size_t count, bool full)
+    {
+        bool ellipsis = false;
+
+        size_t lowbound = 5;
+        size_t hibound = (count > 5) ? (count - 5) : 0;
+
+        wprintf(L"%zu vertices\n", count);
+
+        if (!full)
+            return;
+
+        auto vptr = vb;
+        for (size_t j = 0; j < count; ++j, ++vptr)
+        {
+            if ((j >= lowbound) && (j < hibound))
+            {
+                if (!ellipsis)
+                {
+                    ellipsis = true;
+                    wprintf(L"...\n");
+                }
+                continue;
+            }
+
+            wprintf(L"%6zu:\tP:(%f, %f, %f)\n\tN:(%f, %f, %f)\n\tT:(%f, %f)\n", j + 1,
+                double(vptr->position.x), double(vptr->position.y), double(vptr->position.z),
+                double(vptr->normal.x), double(vptr->normal.y), double(vptr->normal.z),
+                double(vptr->textureCoordinate.x), double(vptr->textureCoordinate.y));
+        }
+    }
+
+    //---------------------------------------------------------------------------------
+    template<typename index_t>
+    void DumpIB(const index_t* ib, size_t count, bool full)
+    {
+        bool ellipsis = false;
+
+        size_t nFaces = count / 3;
+
+        size_t lowbound = 5;
+        size_t hibound = (nFaces > 5) ? (nFaces - 5) : 0;
+
+        wprintf(L"%zu indices (%zu faces)\n", count, nFaces);
+
+        if (!full)
+            return;
+
+        const index_t* iptr = ib;
+        for (size_t j = 0; j < nFaces; ++j, iptr += 3)
+        {
+            if ((j >= lowbound) && (j < hibound))
+            {
+                if (!ellipsis)
+                {
+                    ellipsis = true;
+                    wprintf(L"...\n");
+                }
+                continue;
+            }
+
+            wprintf(L"%6zu:\t%u, %u, %u\n", j + 1, *iptr, *(iptr + 1), *(iptr + 2));
+        }
     }
 }
-
 
 //---------------------------------------------------------------------------------
 int wmain(int argc, wchar_t* argv[], wchar_t* envp[])

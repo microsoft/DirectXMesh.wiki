@@ -7,7 +7,7 @@
 // Licensed under the MIT License.
 //--------------------------------------------------------------------------------------
 
-#include <windows.h>
+#include <Windows.h>
 #include <stdio.h>
 #include <memory>
 
@@ -16,11 +16,11 @@
 using namespace DirectX;
 
 //---------------------------------------------------------------------------------
-struct handle_closer { void operator()(HANDLE h) { if (h) CloseHandle(h); } };
+struct handle_closer { void operator()(HANDLE h) noexcept { if (h) CloseHandle(h); } };
 
-typedef std::unique_ptr<void, handle_closer> ScopedHandle;
+using ScopedHandle = std::unique_ptr<void, handle_closer>;
 
-inline HANDLE safe_handle( HANDLE h ) { return (h == INVALID_HANDLE_VALUE) ? nullptr : h; }
+inline HANDLE safe_handle(HANDLE h) noexcept { return (h == INVALID_HANDLE_VALUE) ? nullptr : h; }
 
 //---------------------------------------------------------------------------------
 namespace VBO
@@ -49,63 +49,63 @@ namespace VBO
 
 
 //---------------------------------------------------------------------------------
-static HRESULT LoadDataFromFile( _In_z_ const wchar_t* fileName,
-                                 std::unique_ptr<uint8_t[]>& data,
-                                 size_t& dataSize)
+static HRESULT LoadDataFromFile(_In_z_ const wchar_t* fileName,
+    std::unique_ptr<uint8_t[]>& data,
+    size_t& dataSize)
 {
     // open the file
 #if (_WIN32_WINNT >= 0x0602 /*_WIN32_WINNT_WIN8*/)
-    ScopedHandle hFile( safe_handle( CreateFile2( fileName,
-                                                  GENERIC_READ,
-                                                  FILE_SHARE_READ,
-                                                  OPEN_EXISTING,
-                                                  nullptr ) ) );
+    ScopedHandle hFile(safe_handle(CreateFile2(fileName,
+        GENERIC_READ,
+        FILE_SHARE_READ,
+        OPEN_EXISTING,
+        nullptr)));
 #else
-    ScopedHandle hFile( safe_handle( CreateFileW( fileName,
-                                                  GENERIC_READ,
-                                                  FILE_SHARE_READ,
-                                                  nullptr,
-                                                  OPEN_EXISTING,
-                                                  FILE_ATTRIBUTE_NORMAL,
-                                                  nullptr ) ) );
+    ScopedHandle hFile(safe_handle(CreateFileW(fileName,
+        GENERIC_READ,
+        FILE_SHARE_READ,
+        nullptr,
+        OPEN_EXISTING,
+        FILE_ATTRIBUTE_NORMAL,
+        nullptr)));
 #endif
-    if ( !hFile )
-        return HRESULT_FROM_WIN32( GetLastError() );
+    if (!hFile)
+        return HRESULT_FROM_WIN32(GetLastError());
 
     // Get the file size
     FILE_STANDARD_INFO fileInfo;
-    if ( !GetFileInformationByHandleEx( hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo) ) )
+    if (!GetFileInformationByHandleEx(hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo)))
     {
-        return HRESULT_FROM_WIN32( GetLastError() );
+        return HRESULT_FROM_WIN32(GetLastError());
     }
 
     // File is too big for 32-bit allocation, so reject read
-    if( fileInfo.EndOfFile.HighPart > 0 )
+    if (fileInfo.EndOfFile.HighPart > 0)
     {
         return E_FAIL;
     }
 
     // Need at least enough data to fill the header
-    if( fileInfo.EndOfFile.LowPart < sizeof(VBO::header_t) )
+    if (fileInfo.EndOfFile.LowPart < sizeof(VBO::header_t))
     {
         return E_FAIL;
     }
 
     // create enough space for the file data
-    data.reset( new (std::nothrow) uint8_t[ fileInfo.EndOfFile.LowPart ] );
-    if ( !data )
+    data.reset(new (std::nothrow) uint8_t[fileInfo.EndOfFile.LowPart]);
+    if (!data)
     {
         return E_OUTOFMEMORY;
     }
 
     // read the data in
     DWORD BytesRead = 0;
-    if( !ReadFile( hFile.get(), data.get(), fileInfo.EndOfFile.LowPart, &BytesRead, nullptr ) )
+    if (!ReadFile(hFile.get(), data.get(), fileInfo.EndOfFile.LowPart, &BytesRead, nullptr))
     {
-        return HRESULT_FROM_WIN32( GetLastError() );
+        return HRESULT_FROM_WIN32(GetLastError());
     }
 
-    if( BytesRead < fileInfo.EndOfFile.LowPart )
+    if (BytesRead < fileInfo.EndOfFile.LowPart)
     {
         return E_FAIL;
     }
@@ -117,145 +117,145 @@ static HRESULT LoadDataFromFile( _In_z_ const wchar_t* fileName,
 
 
 //---------------------------------------------------------------------------------
-static void DumpVB( const VBO::vertex_t* vb, size_t count, bool full )
+static void DumpVB(const VBO::vertex_t* vb, size_t count, bool full)
 {
     bool ellipsis = false;
 
     size_t lowbound = 5;
-    size_t hibound = ( count > 5 ) ? ( count - 5 ) : 0;
-    
+    size_t hibound = (count > 5) ? (count - 5) : 0;
+
     wprintf(L"%zu vertices\n", count);
 
-    if ( !full )
+    if (!full)
         return;
 
     auto vptr = vb;
-    for( size_t j = 0; j < count; ++j, ++vptr )
+    for (size_t j = 0; j < count; ++j, ++vptr)
     {
-        if ( ( j >= lowbound ) && (j < hibound ) )
+        if ((j >= lowbound) && (j < hibound))
         {
-            if ( !ellipsis )
+            if (!ellipsis)
             {
                 ellipsis = true;
-                wprintf( L"...\n" );
+                wprintf(L"...\n");
             }
             continue;
         }
 
-        wprintf( L"%6Iu:\tP:(%f, %f, %f)\n\tN:(%f, %f, %f)\n\tT:(%f, %f)\n", j+1,
-                 vptr->position.x, vptr->position.y, vptr->position.z,
-                 vptr->normal.x, vptr->normal.y, vptr->normal.z,
-                 vptr->textureCoordinate.x, vptr->textureCoordinate.y );
+        wprintf(L"%6zu:\tP:(%f, %f, %f)\n\tN:(%f, %f, %f)\n\tT:(%f, %f)\n", j + 1,
+            double(vptr->position.x), double(vptr->position.y), double(vptr->position.z),
+            double(vptr->normal.x), double(vptr->normal.y), double(vptr->normal.z),
+            double(vptr->textureCoordinate.x), double(vptr->textureCoordinate.y));
     }
 }
 
 //---------------------------------------------------------------------------------
 template<typename index_t>
-static void DumpIB( const index_t* ib, size_t count, bool full )
+static void DumpIB(const index_t* ib, size_t count, bool full)
 {
     bool ellipsis = false;
 
     size_t nFaces = count / 3;
 
     size_t lowbound = 5;
-    size_t hibound = ( nFaces > 5 ) ? ( nFaces - 5 ) : 0;
+    size_t hibound = (nFaces > 5) ? (nFaces - 5) : 0;
 
     wprintf(L"%zu indices (%zu faces)\n", count, nFaces);
 
-    if ( !full )
+    if (!full)
         return;
 
     const index_t* iptr = ib;
-    for( size_t j = 0; j < nFaces; ++j, iptr += 3 )
+    for (size_t j = 0; j < nFaces; ++j, iptr += 3)
     {
-        if ( ( j >= lowbound ) && (j < hibound ) )
+        if ((j >= lowbound) && (j < hibound))
         {
-            if ( !ellipsis )
+            if (!ellipsis)
             {
                 ellipsis = true;
-                wprintf( L"...\n" );
+                wprintf(L"...\n");
             }
             continue;
         }
 
-        wprintf( L"%6Iu:\t%u, %u, %u\n", j+1, *iptr, *(iptr+1), *(iptr+2) );
+        wprintf(L"%6zu:\t%u, %u, %u\n", j + 1, *iptr, *(iptr + 1), *(iptr + 2));
     }
 }
 
 
 //---------------------------------------------------------------------------------
-int wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
+int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
 {
     using namespace VBO;
 
-    UNREFERENCED_PARAMETER( envp );
-    if ( argc != 2 && argc != 3 )
+    UNREFERENCED_PARAMETER(envp);
+    if (argc != 2 && argc != 3)
     {
-       wprintf( L"Usage: %s <filename.vbo> [-full]\n", argv[0] );
-       return -1;
+        wprintf(L"Usage: %s <filename.vbo> [-full]\n", argv[0]);
+        return -1;
     }
 
     bool fulldump = false;
 
-    if ( argc == 3 )
+    if (argc == 3)
     {
-        if ( !_wcsicmp( argv[2], L"-full" ) || !_wcsicmp( argv[2], L"/full" ) )
+        if (!_wcsicmp(argv[2], L"-full") || !_wcsicmp(argv[2], L"/full"))
         {
             fulldump = true;
         }
         else
         {
-            wprintf( L"ERROR: Unknown switch '%s'\n", argv[2] );
+            wprintf(L"ERROR: Unknown switch '%s'\n", argv[2]);
             return -1;
         }
     }
- 
+
     size_t dataSize = 0;
     std::unique_ptr<uint8_t[]> data;
-    HRESULT hr = LoadDataFromFile( argv[1], data, dataSize );
-    if(FAILED(hr))
+    HRESULT hr = LoadDataFromFile(argv[1], data, dataSize);
+    if (FAILED(hr))
     {
-        wprintf( L"ERROR: failed to load %s\n", argv[1] );
+        wprintf(L"ERROR: failed to load %s\n", argv[1]);
         return -1;
     }
 
     const uint8_t* meshData = data.get();
 
-    auto header = reinterpret_cast<const header_t *>( meshData );
+    auto header = reinterpret_cast<const header_t*>(meshData);
     size_t usedSize = sizeof(header_t);
-    
-    if ( !header->numVertices || !header->numIndices )
+
+    if (!header->numVertices || !header->numIndices)
     {
-        wprintf( L"ERROR: Needs both verts and indices (verts: %u, indices: %u)\n", header->numVertices, header->numIndices );
+        wprintf(L"ERROR: Needs both verts and indices (verts: %u, indices: %u)\n", header->numVertices, header->numIndices);
         return -1;
     }
 
-    wprintf( L"VBO %s\n", argv[1] );
+    wprintf(L"VBO %s\n", argv[1]);
 
-    if ( header->numVertices >= UINT16_MAX )
-        wprintf( L"WARNING: Contains more vertices than can be addresed by a 16-bit index buffer!\n");
+    if (header->numVertices >= UINT16_MAX)
+        wprintf(L"WARNING: Contains more vertices than can be addresed by a 16-bit index buffer!\n");
 
-    auto vb = reinterpret_cast<const vertex_t *>( meshData + usedSize );
+    auto vb = reinterpret_cast<const vertex_t*>(meshData + usedSize);
     usedSize += sizeof(vertex_t) * header->numVertices;
 
-    if ( usedSize > dataSize )
+    if (usedSize > dataSize)
     {
-        wprintf( L"ERROR: Not enough data in VBO file for vertices\n");
+        wprintf(L"ERROR: Not enough data in VBO file for vertices\n");
         return -1;
     }
 
-    DumpVB( vb, header->numVertices, fulldump );
+    DumpVB(vb, header->numVertices, fulldump);
 
-    auto ib = reinterpret_cast<const uint16_t *>( meshData + usedSize );
+    auto ib = reinterpret_cast<const uint16_t*>(meshData + usedSize);
     usedSize += sizeof(uint16_t) * header->numIndices;
 
-    if ( usedSize > dataSize )
+    if (usedSize > dataSize)
     {
-        wprintf( L"ERROR: Not enough data in VBO file for indices\n");
+        wprintf(L"ERROR: Not enough data in VBO file for indices\n");
         return -1;
     }
 
-    DumpIB( ib, header->numIndices, fulldump );
-    
+    DumpIB(ib, header->numIndices, fulldump);
+
     return 0;
 }

@@ -11,7 +11,7 @@
 // Licensed under the MIT License.
 //--------------------------------------------------------------------------------------
 
-#include <windows.h>
+#include <Windows.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <memory>
@@ -23,11 +23,11 @@
 using namespace DirectX;
 
 //--------------------------------------------------------------------------------------
-struct handle_closer { void operator()(HANDLE h) { if (h) CloseHandle(h); } };
+struct handle_closer { void operator()(HANDLE h) noexcept { if (h) CloseHandle(h); } };
 
-typedef std::unique_ptr<void, handle_closer> ScopedHandle;
+using ScopedHandle = std::unique_ptr<void, handle_closer>;
 
-inline HANDLE safe_handle( HANDLE h ) { return (h == INVALID_HANDLE_VALUE) ? nullptr : h; }
+inline HANDLE safe_handle(HANDLE h) noexcept { return (h == INVALID_HANDLE_VALUE) ? nullptr : h; }
 
 //--------------------------------------------------------------------------------------
 namespace DXUT
@@ -88,7 +88,7 @@ namespace DXUT
         // Input is in D3DCOLOR format (ARGB) expanded to (R, G, B, A)
         D3DDECLTYPE_UBYTE4 = 5,  // 4D unsigned byte
         D3DDECLTYPE_UBYTE4N = 8,  // Each of 4 bytes is normalized by dividing to 255.0
-        D3DDECLTYPE_SHORT4N   = 10,  // 4D signed short normalized (v[0]/32767.0,v[1]/32767.0,v[2]/32767.0,v[3]/32767.0)
+        D3DDECLTYPE_SHORT4N = 10,  // 4D signed short normalized (v[0]/32767.0,v[1]/32767.0,v[2]/32767.0,v[3]/32767.0)
         D3DDECLTYPE_DEC3N = 14,  // 3D signed 10 10 10 format normalized and expanded to (v[0]/511.0, v[1]/511.0, v[2]/511.0, 1)
         D3DDECLTYPE_FLOAT16_2 = 15,  // Two 16-bit floating point values, expanded to (value, value, 0, 1)
         D3DDECLTYPE_FLOAT16_4 = 16,  // Four 16-bit floating point values
@@ -117,31 +117,22 @@ namespace DXUT
     //--------------------------------------------------------------------------------------
     // Hard Defines for the various structures
     //--------------------------------------------------------------------------------------
-    const uint32_t SDKMESH_FILE_VERSION = 101;
-    const uint32_t SDKMESH_FILE_VERSION_V2 = 200;
+    constexpr uint32_t SDKMESH_FILE_VERSION = 101;
+    constexpr uint32_t SDKMESH_FILE_VERSION_V2 = 200;
 
-    const uint32_t MAX_VERTEX_ELEMENTS = 32;
-    const uint32_t MAX_VERTEX_STREAMS = 16;
-    const uint32_t MAX_FRAME_NAME = 100;
-    const uint32_t MAX_MESH_NAME = 100;
-    const uint32_t MAX_SUBSET_NAME = 100;
-    const uint32_t MAX_MATERIAL_NAME = 100;
-    const uint32_t MAX_TEXTURE_NAME = MAX_PATH;
-    const uint32_t MAX_MATERIAL_PATH = MAX_PATH;
-    const uint32_t INVALID_FRAME = uint32_t(-1);
-    const uint32_t INVALID_MESH = uint32_t(-1);
-    const uint32_t INVALID_MATERIAL = uint32_t(-1);
-    const uint32_t INVALID_SUBSET = uint32_t(-1);
-    const uint32_t INVALID_ANIMATION_DATA = uint32_t(-1);
-    const uint32_t INVALID_SAMPLER_SLOT = uint32_t(-1);
-    const uint32_t ERROR_RESOURCE_VALUE = 1;
-
-    template<typename TYPE> bool IsErrorResource(TYPE data)
-    {
-        if ((TYPE) ERROR_RESOURCE_VALUE == data)
-            return true;
-        return false;
-    }
+    constexpr uint32_t MAX_VERTEX_ELEMENTS = 32;
+    constexpr uint32_t MAX_VERTEX_STREAMS = 16;
+    constexpr uint32_t MAX_FRAME_NAME = 100;
+    constexpr uint32_t MAX_MESH_NAME = 100;
+    constexpr uint32_t MAX_SUBSET_NAME = 100;
+    constexpr uint32_t MAX_MATERIAL_NAME = 100;
+    constexpr uint32_t MAX_TEXTURE_NAME = MAX_PATH;
+    constexpr uint32_t MAX_MATERIAL_PATH = MAX_PATH;
+    constexpr uint32_t INVALID_FRAME = uint32_t(-1);
+    constexpr uint32_t INVALID_MESH = uint32_t(-1);
+    constexpr uint32_t INVALID_MATERIAL = uint32_t(-1);
+    constexpr uint32_t INVALID_SUBSET = uint32_t(-1);
+    constexpr uint32_t INVALID_ANIMATION_DATA = uint32_t(-1);
 
     //--------------------------------------------------------------------------------------
     // Enumerated Types.  These will have mirrors in both D3D9 and D3D11
@@ -352,82 +343,80 @@ static_assert(sizeof(DXUT::SDKMESH_MESH) == 224, "SDK Mesh structure size incorr
 static_assert(sizeof(DXUT::SDKMESH_SUBSET) == 144, "SDK Mesh structure size incorrect");
 static_assert(sizeof(DXUT::SDKMESH_FRAME) == 184, "SDK Mesh structure size incorrect");
 static_assert(sizeof(DXUT::SDKMESH_MATERIAL) == 1256, "SDK Mesh structure size incorrect");
-static_assert( sizeof(DXUT::SDKMESH_MATERIAL_V2) == sizeof(DXUT::SDKMESH_MATERIAL), "SDK Mesh structure size incorrect" );
+static_assert(sizeof(DXUT::SDKMESH_MATERIAL_V2) == sizeof(DXUT::SDKMESH_MATERIAL), "SDK Mesh structure size incorrect");
 static_assert(sizeof(DXUT::SDKANIMATION_FILE_HEADER) == 40, "SDK Mesh structure size incorrect");
 static_assert(sizeof(DXUT::SDKANIMATION_DATA) == 40, "SDK Mesh structure size incorrect");
 static_assert(sizeof(DXUT::SDKANIMATION_FRAME_DATA) == 112, "SDK Mesh structure size incorrect");
 
 
 //---------------------------------------------------------------------------------
-static HRESULT LoadDataFromFile( _In_z_ const wchar_t* fileName,
-                                 std::unique_ptr<uint8_t[]>& data,
-                                 size_t& dataSize, bool anim )
+static HRESULT LoadDataFromFile(_In_z_ const wchar_t* fileName,
+    std::unique_ptr<uint8_t[]>& data,
+    size_t& dataSize, bool anim)
 {
     // open the file
 #if (_WIN32_WINNT >= 0x0602 /*_WIN32_WINNT_WIN8*/)
-    ScopedHandle hFile( safe_handle( CreateFile2( fileName,
-                                                  GENERIC_READ,
-                                                  FILE_SHARE_READ,
-                                                  OPEN_EXISTING,
-                                                  nullptr ) ) );
+    ScopedHandle hFile(safe_handle(CreateFile2(fileName,
+        GENERIC_READ,
+        FILE_SHARE_READ,
+        OPEN_EXISTING,
+        nullptr)));
 #else
-    ScopedHandle hFile( safe_handle( CreateFileW( fileName,
-                                                  GENERIC_READ,
-                                                  FILE_SHARE_READ,
-                                                  nullptr,
-                                                  OPEN_EXISTING,
-                                                  FILE_ATTRIBUTE_NORMAL,
-                                                  nullptr ) ) );
+    ScopedHandle hFile(safe_handle(CreateFileW(fileName,
+        GENERIC_READ,
+        FILE_SHARE_READ,
+        nullptr,
+        OPEN_EXISTING,
+        FILE_ATTRIBUTE_NORMAL,
+        nullptr)));
 #endif
-    if ( !hFile )
-        return HRESULT_FROM_WIN32( GetLastError() );
+    if (!hFile)
+        return HRESULT_FROM_WIN32(GetLastError());
 
     // Get the file size
-    LARGE_INTEGER FileSize = {};
-
     FILE_STANDARD_INFO fileInfo;
-    if ( !GetFileInformationByHandleEx( hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo) ) )
+    if (!GetFileInformationByHandleEx(hFile.get(), FileStandardInfo, &fileInfo, sizeof(fileInfo)))
     {
-        return HRESULT_FROM_WIN32( GetLastError() );
+        return HRESULT_FROM_WIN32(GetLastError());
     }
 
     // File is too big for 32-bit allocation, so reject read
-    if( fileInfo.EndOfFile.HighPart > 0 )
+    if (fileInfo.EndOfFile.HighPart > 0)
     {
         return E_FAIL;
     }
 
     // Need at least enough data to fill the header
-    if ( anim )
+    if (anim)
     {
-        if( fileInfo.EndOfFile.LowPart < sizeof(DXUT::SDKANIMATION_FILE_HEADER) )
+        if (fileInfo.EndOfFile.LowPart < sizeof(DXUT::SDKANIMATION_FILE_HEADER))
         {
             return E_FAIL;
         }
     }
     else
     {
-        if( fileInfo.EndOfFile.LowPart < sizeof(DXUT::SDKMESH_HEADER) )
+        if (fileInfo.EndOfFile.LowPart < sizeof(DXUT::SDKMESH_HEADER))
         {
             return E_FAIL;
         }
     }
 
     // create enough space for the file data
-    data.reset( new (std::nothrow) uint8_t[ fileInfo.EndOfFile.LowPart ] );
-    if ( !data )
+    data.reset(new (std::nothrow) uint8_t[fileInfo.EndOfFile.LowPart]);
+    if (!data)
     {
         return E_OUTOFMEMORY;
     }
 
     // read the data in
     DWORD BytesRead = 0;
-    if( !ReadFile( hFile.get(), data.get(), fileInfo.EndOfFile.LowPart, &BytesRead, nullptr ) )
+    if (!ReadFile(hFile.get(), data.get(), fileInfo.EndOfFile.LowPart, &BytesRead, nullptr))
     {
-        return HRESULT_FROM_WIN32( GetLastError() );
+        return HRESULT_FROM_WIN32(GetLastError());
     }
 
-    if( BytesRead < fileInfo.EndOfFile.LowPart )
+    if (BytesRead < fileInfo.EndOfFile.LowPart)
     {
         return E_FAIL;
     }
@@ -439,70 +428,70 @@ static HRESULT LoadDataFromFile( _In_z_ const wchar_t* fileName,
 
 
 //---------------------------------------------------------------------------------
-bool DumpAnimation( const wchar_t* fname, const uint8_t* meshData, size_t dataSize )
+bool DumpAnimation(const wchar_t* fname, const uint8_t* meshData, size_t dataSize)
 {
     using namespace DXUT;
 
-    auto header = reinterpret_cast<const SDKANIMATION_FILE_HEADER *>( meshData );
+    auto header = reinterpret_cast<const SDKANIMATION_FILE_HEADER*>(meshData);
 
-    if ( header->IsBigEndian )
+    if (header->IsBigEndian)
     {
-        wprintf( L"ERROR: This tool does not support BigEndian SDKMESH_ANIM files\n" );
+        wprintf(L"ERROR: This tool does not support BigEndian SDKMESH_ANIM files\n");
         return false;
     }
 
-    if ( header->Version != SDKMESH_FILE_VERSION )
+    if (header->Version != SDKMESH_FILE_VERSION)
     {
-        wprintf( L"ERROR: Unsupported SDKMESH_ANIN file version %u. Requires %u\n", header->Version, SDKMESH_FILE_VERSION );
+        wprintf(L"ERROR: Unsupported SDKMESH_ANIN file version %u. Requires %u\n", header->Version, SDKMESH_FILE_VERSION);
         return false;
     }
 
-    if ( !header->NumFrames )
+    if (!header->NumFrames)
     {
-        wprintf( L"ERROR: No frames found\n" );
+        wprintf(L"ERROR: No frames found\n");
         return false;
     }
 
-    if ( !header->NumAnimationKeys )
+    if (!header->NumAnimationKeys)
     {
-        wprintf( L"ERROR: No keys found\n" );
+        wprintf(L"ERROR: No keys found\n");
         return false;
     }
 
     const wchar_t* type = nullptr;
-    switch( header->FrameTransformType )
+    switch (header->FrameTransformType)
     {
     case FTT_RELATIVE: type = L"Relative"; break;
     case FTT_ABSOLUTE: type = L"Absolute"; break;
 
     default:
-        wprintf( L"ERROR: Unknown frame transform type %u\n", header->FrameTransformType );
+        wprintf(L"ERROR: Unknown frame transform type %u\n", header->FrameTransformType);
         return false;
     }
 
-    wprintf( L"ANIM %ls\n\tVersion %u, %ls\n\t%u frames, %u keys, %ls, %u FPS\n", fname,
-             header->Version, (header->IsBigEndian) ? L"BigEndian" : L"LittleEndian",
-             header->NumFrames, header->NumAnimationKeys, type, header->AnimationFPS );
+    wprintf(L"ANIM %ls\n\tVersion %u, %ls\n\t%u frames, %u keys, %ls, %u FPS\n", fname,
+        header->Version, (header->IsBigEndian) ? L"BigEndian" : L"LittleEndian",
+        header->NumFrames, header->NumAnimationKeys, type, header->AnimationFPS);
 
-    if ( dataSize < header->AnimationDataOffset
-         || ( dataSize < (header->AnimationDataOffset + header->NumFrames * sizeof(SDKANIMATION_FRAME_DATA) ) ) )
+    if (dataSize < header->AnimationDataOffset
+        || (dataSize < (header->AnimationDataOffset + header->NumFrames * sizeof(SDKANIMATION_FRAME_DATA))))
     {
-        wprintf( L"ERROR: Not enough data in file for animation frames\n" );
+        wprintf(L"ERROR: Not enough data in file for animation frames\n");
         return false;
     }
 
-    auto frameArray = reinterpret_cast<const SDKANIMATION_FRAME_DATA*>( meshData + header->AnimationDataOffset );
-    
-    for( UINT j = 0; j < header->NumFrames; ++j )
+    auto frameArray = reinterpret_cast<const SDKANIMATION_FRAME_DATA*>(meshData + header->AnimationDataOffset);
+
+    for (UINT j = 0; j < header->NumFrames; ++j)
     {
-        wprintf(L"\t Frame %u '%hs'\n", j, frameArray[j].FrameName );
+        wprintf(L"\t Frame %u '%hs'\n", j, frameArray[j].FrameName);
 
-        size_t base = size_t(frameArray[j].DataOffset) + sizeof( SDKANIMATION_FILE_HEADER );
+        size_t base = size_t(frameArray[j].DataOffset) + sizeof(SDKANIMATION_FILE_HEADER);
 
-        if ( dataSize < base
-             || ( dataSize < ( base + header->NumAnimationKeys * sizeof(SDKANIMATION_DATA) ) ) )
+        if (dataSize < base
+            || (dataSize < (base + header->NumAnimationKeys * sizeof(SDKANIMATION_DATA))))
         {
-            wprintf( L"ERROR: Not enough data in file for animation key\n" );
+            wprintf(L"ERROR: Not enough data in file for animation key\n");
             return false;
         }
     }
@@ -512,25 +501,25 @@ bool DumpAnimation( const wchar_t* fname, const uint8_t* meshData, size_t dataSi
 
 
 //---------------------------------------------------------------------------------
-void DumpDecl( const DXUT::D3DVERTEXELEMENT9* decl, size_t max )
+void DumpDecl(const DXUT::D3DVERTEXELEMENT9* decl, size_t max)
 {
     using namespace DXUT;
 
-    for( size_t j = 0; j < max; ++j )
+    for (size_t j = 0; j < max; ++j)
     {
-        if ( decl[j].Usage == 0xFF )
+        if (decl[j].Usage == 0xFF)
             break;
 
-        if ( decl[j].Type == D3DDECLTYPE_UNUSED )
+        if (decl[j].Type == D3DDECLTYPE_UNUSED)
             break;
 
-        if ( decl[j].Method != 0 )
+        if (decl[j].Method != 0)
         {
             wprintf(L"WARNING: Direct3D9 era tessellation not supported, method %u\n", decl[j].Method);
         }
 
         const wchar_t* usage = nullptr;
-        switch( decl[j].Usage )
+        switch (decl[j].Usage)
         {
         case D3DDECLUSAGE_POSITION: usage = L"POSITION"; break;
         case D3DDECLUSAGE_BLENDWEIGHT: usage = L"BLENDWEIGHT"; break;
@@ -544,7 +533,7 @@ void DumpDecl( const DXUT::D3DVERTEXELEMENT9* decl, size_t max )
         }
 
         const wchar_t* format = nullptr;
-        switch( decl[j].Type )
+        switch (decl[j].Type)
         {
         case D3DDECLTYPE_FLOAT1: format = L"DXGI_FORMAT_R32_FLOAT"; break;
         case D3DDECLTYPE_FLOAT2: format = L"DXGI_FORMAT_R32G32_FLOAT"; break;
@@ -562,158 +551,158 @@ void DumpDecl( const DXUT::D3DVERTEXELEMENT9* decl, size_t max )
         default: format = L"*Unknown*"; break;
         }
 
-        wprintf( L"\t\t\"%ls\", %u, %ls, %u, %u\n", usage, decl[j].UsageIndex, format, decl[j].Stream, decl[j].Offset );
+        wprintf(L"\t\t\"%ls\", %u, %ls, %u, %u\n", usage, decl[j].UsageIndex, format, decl[j].Stream, decl[j].Offset);
     }
 }
 
 
 //---------------------------------------------------------------------------------
 template<typename index_t>
-static void DumpIB( UINT id, const index_t* ib, size_t count, bool full )
+static void DumpIB(UINT id, const index_t* ib, size_t count, bool full)
 {
     bool ellipsis = false;
 
     size_t nFaces = count / 3;
 
     size_t lowbound = 5;
-    size_t hibound = ( nFaces > 5 ) ? ( nFaces - 5 ) : 0;
+    size_t hibound = (nFaces > 5) ? (nFaces - 5) : 0;
 
     wprintf(L"\tIB #%u - %zu indices (%zu faces) %ls\n", id, count, nFaces, (sizeof(index_t) == 2) ? L"IT_16BIT" : L"IT_32BIT");
 
-    if ( !full )
+    if (!full)
         return;
 
     const index_t* iptr = ib;
-    for( size_t j = 0; j < nFaces; ++j, iptr += 3 )
+    for (size_t j = 0; j < nFaces; ++j, iptr += 3)
     {
-        if ( ( j >= lowbound ) && (j < hibound ) )
+        if ((j >= lowbound) && (j < hibound))
         {
-            if ( !ellipsis )
+            if (!ellipsis)
             {
                 ellipsis = true;
-                wprintf( L"\t ...\n" );
+                wprintf(L"\t ...\n");
             }
             continue;
         }
 
-        wprintf( L"\t %6Iu:\t%u, %u, %u\n", j+1, *iptr, *(iptr+1), *(iptr+2) );
+        wprintf(L"\t %6zu:\t%u, %u, %u\n", j + 1, *iptr, *(iptr + 1), *(iptr + 2));
     }
 }
 
 
 //---------------------------------------------------------------------------------
-bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, bool fulldump )
+bool DumpMesh(const wchar_t* fname, const uint8_t* meshData, size_t dataSize, bool fulldump)
 {
     using namespace DXUT;
 
-    auto header = reinterpret_cast<const SDKMESH_HEADER *>( meshData );
-    
-    size_t headerSize = sizeof( SDKMESH_HEADER )
-                        + header->NumVertexBuffers * sizeof(SDKMESH_VERTEX_BUFFER_HEADER)
-                        + header->NumIndexBuffers * sizeof(SDKMESH_INDEX_BUFFER_HEADER);
-    if ( header->HeaderSize != headerSize )
+    auto header = reinterpret_cast<const SDKMESH_HEADER*>(meshData);
+
+    size_t headerSize = sizeof(SDKMESH_HEADER)
+        + header->NumVertexBuffers * sizeof(SDKMESH_VERTEX_BUFFER_HEADER)
+        + header->NumIndexBuffers * sizeof(SDKMESH_INDEX_BUFFER_HEADER);
+    if (header->HeaderSize != headerSize)
     {
-        wprintf( L"ERROR: Not a valid SDKMESH file\n" );
+        wprintf(L"ERROR: Not a valid SDKMESH file\n");
         return false;
     }
 
-    if ( dataSize < headerSize )
+    if (dataSize < headerSize)
     {
-        wprintf( L"ERROR: Not enough data in file for header\n" );
+        wprintf(L"ERROR: Not enough data in file for header\n");
         return false;
     }
 
-    if ( header->IsBigEndian )
+    if (header->IsBigEndian)
     {
-        wprintf( L"ERROR: This tool does not support BigEndian SDKMESH files\n" );
+        wprintf(L"ERROR: This tool does not support BigEndian SDKMESH files\n");
         return false;
     }
 
-    if ( header->Version != SDKMESH_FILE_VERSION && header->Version != SDKMESH_FILE_VERSION_V2 )
+    if (header->Version != SDKMESH_FILE_VERSION && header->Version != SDKMESH_FILE_VERSION_V2)
     {
-        wprintf( L"ERROR: Unsupported SDKMESH file version %u. Requires %u or %u\n", header->Version, SDKMESH_FILE_VERSION, SDKMESH_FILE_VERSION_V2 );
+        wprintf(L"ERROR: Unsupported SDKMESH file version %u. Requires %u or %u\n", header->Version, SDKMESH_FILE_VERSION, SDKMESH_FILE_VERSION_V2);
         return false;
     }
 
-    if ( !header->NumMeshes )
+    if (!header->NumMeshes)
     {
-        wprintf( L"ERROR: No meshes found\n" );
+        wprintf(L"ERROR: No meshes found\n");
         return false;
     }
 
-    if ( !header->NumVertexBuffers )
+    if (!header->NumVertexBuffers)
     {
-        wprintf( L"ERROR: No VBs found\n" );
+        wprintf(L"ERROR: No VBs found\n");
         return false;
     }
 
-    if ( !header->NumIndexBuffers )
+    if (!header->NumIndexBuffers)
     {
-        wprintf( L"ERROR: No IBs found\n" );
+        wprintf(L"ERROR: No IBs found\n");
         return false;
     }
 
-    if ( !header->NumTotalSubsets )
+    if (!header->NumTotalSubsets)
     {
-        wprintf( L"ERROR: No subsets found\n" );
+        wprintf(L"ERROR: No subsets found\n");
         return false;
     }
 
-    if ( !header->NumMaterials )
+    if (!header->NumMaterials)
     {
-        wprintf( L"ERROR: No materials found\n" );
+        wprintf(L"ERROR: No materials found\n");
         return false;
     }
 
-    wprintf( L"SDKMESH %ls\n\tVersion %u, %ls\n\t%u meshes, %u VBs, %u IBs, %u subsets, %u frames, %u materials\n", fname,
-             header->Version, (header->IsBigEndian) ? L"BigEndian" : L"LittleEndian",
-             header->NumMeshes, header->NumVertexBuffers, header->NumIndexBuffers, header->NumTotalSubsets, header->NumFrames, header->NumMaterials );
+    wprintf(L"SDKMESH %ls\n\tVersion %u, %ls\n\t%u meshes, %u VBs, %u IBs, %u subsets, %u frames, %u materials\n", fname,
+        header->Version, (header->IsBigEndian) ? L"BigEndian" : L"LittleEndian",
+        header->NumMeshes, header->NumVertexBuffers, header->NumIndexBuffers, header->NumTotalSubsets, header->NumFrames, header->NumMaterials);
 
     // Sub-headers
-    if ( dataSize < header->VertexStreamHeadersOffset
-         || ( dataSize < (header->VertexStreamHeadersOffset + header->NumVertexBuffers * sizeof(SDKMESH_VERTEX_BUFFER_HEADER) ) ) )
+    if (dataSize < header->VertexStreamHeadersOffset
+        || (dataSize < (header->VertexStreamHeadersOffset + header->NumVertexBuffers * sizeof(SDKMESH_VERTEX_BUFFER_HEADER))))
     {
-        wprintf( L"ERROR: Not enough data in file for sub-headers\n" );
+        wprintf(L"ERROR: Not enough data in file for sub-headers\n");
         return false;
     }
-    auto vbArray = reinterpret_cast<const SDKMESH_VERTEX_BUFFER_HEADER*>( meshData + header->VertexStreamHeadersOffset );
-    
-    if ( dataSize < header->IndexStreamHeadersOffset
-         || ( dataSize < (header->IndexStreamHeadersOffset + header->NumIndexBuffers * sizeof(SDKMESH_INDEX_BUFFER_HEADER) ) ) )
-    {
-        wprintf( L"ERROR: Not enough data in file for sub-headers\n" );
-        return false;
-    }
-    auto ibArray = reinterpret_cast<const SDKMESH_INDEX_BUFFER_HEADER*>( meshData + header->IndexStreamHeadersOffset );
+    auto vbArray = reinterpret_cast<const SDKMESH_VERTEX_BUFFER_HEADER*>(meshData + header->VertexStreamHeadersOffset);
 
-    if ( dataSize < header->MeshDataOffset
-         || ( dataSize < (header->MeshDataOffset + header->NumMeshes * sizeof(SDKMESH_MESH) ) ) )
+    if (dataSize < header->IndexStreamHeadersOffset
+        || (dataSize < (header->IndexStreamHeadersOffset + header->NumIndexBuffers * sizeof(SDKMESH_INDEX_BUFFER_HEADER))))
     {
-        wprintf( L"ERROR: Not enough data in file for sub-headers\n" );
+        wprintf(L"ERROR: Not enough data in file for sub-headers\n");
         return false;
     }
-    auto meshArray = reinterpret_cast<const SDKMESH_MESH*>( meshData + header->MeshDataOffset );
+    auto ibArray = reinterpret_cast<const SDKMESH_INDEX_BUFFER_HEADER*>(meshData + header->IndexStreamHeadersOffset);
 
-    if ( dataSize < header->SubsetDataOffset
-         || ( dataSize < (header->SubsetDataOffset + header->NumTotalSubsets * sizeof(SDKMESH_SUBSET) ) ) )
+    if (dataSize < header->MeshDataOffset
+        || (dataSize < (header->MeshDataOffset + header->NumMeshes * sizeof(SDKMESH_MESH))))
     {
-        wprintf( L"ERROR: Not enough data in file for sub-headers\n" );
+        wprintf(L"ERROR: Not enough data in file for sub-headers\n");
         return false;
     }
-    auto subsetArray = reinterpret_cast<const SDKMESH_SUBSET*>( meshData + header->SubsetDataOffset );
+    auto meshArray = reinterpret_cast<const SDKMESH_MESH*>(meshData + header->MeshDataOffset);
 
-    if ( dataSize < header->FrameDataOffset
-         || (dataSize < (header->FrameDataOffset + header->NumFrames * sizeof(SDKMESH_FRAME) ) ) )
+    if (dataSize < header->SubsetDataOffset
+        || (dataSize < (header->SubsetDataOffset + header->NumTotalSubsets * sizeof(SDKMESH_SUBSET))))
     {
-        wprintf( L"ERROR: Not enough data in file for sub-headers\n" );
+        wprintf(L"ERROR: Not enough data in file for sub-headers\n");
         return false;
     }
-    auto frameArray = reinterpret_cast<const SDKMESH_FRAME*>( meshData + header->FrameDataOffset );
+    auto subsetArray = reinterpret_cast<const SDKMESH_SUBSET*>(meshData + header->SubsetDataOffset);
 
-    if ( dataSize < header->MaterialDataOffset
-         || (dataSize < (header->MaterialDataOffset + header->NumMaterials * sizeof(SDKMESH_MATERIAL) ) ) )
+    if (dataSize < header->FrameDataOffset
+        || (dataSize < (header->FrameDataOffset + header->NumFrames * sizeof(SDKMESH_FRAME))))
     {
-        wprintf( L"ERROR: Not enough data in file for sub-headers\n" );
+        wprintf(L"ERROR: Not enough data in file for sub-headers\n");
+        return false;
+    }
+    auto frameArray = reinterpret_cast<const SDKMESH_FRAME*>(meshData + header->FrameDataOffset);
+
+    if (dataSize < header->MaterialDataOffset
+        || (dataSize < (header->MaterialDataOffset + header->NumMaterials * sizeof(SDKMESH_MATERIAL))))
+    {
+        wprintf(L"ERROR: Not enough data in file for sub-headers\n");
         return false;
     }
 
@@ -730,119 +719,123 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
 
     // Buffer data
     uint64_t bufferDataOffset = header->HeaderSize + header->NonBufferDataSize;
-    if ( ( dataSize < bufferDataOffset )
-         || ( dataSize < bufferDataOffset + header->BufferDataSize ) )
+    if ((dataSize < bufferDataOffset)
+        || (dataSize < bufferDataOffset + header->BufferDataSize))
     {
-        wprintf( L"ERROR: Not enough data in file for buffer data\n" );
+        wprintf(L"ERROR: Not enough data in file for buffer data\n");
         return false;
     }
-    const uint8_t* bufferData = meshData + bufferDataOffset; 
+    const uint8_t* bufferData = meshData + bufferDataOffset;
 
     // Vertex Buffers
-    for( UINT j=0; j < header->NumVertexBuffers; ++j )
+    for (UINT j = 0; j < header->NumVertexBuffers; ++j)
     {
         auto& vh = vbArray[j];
 
-        if ( dataSize < vh.DataOffset
-             || ( dataSize < vh.DataOffset + vh.SizeBytes ) )
+        if (dataSize < vh.DataOffset
+            || (dataSize < vh.DataOffset + vh.SizeBytes))
         {
-            wprintf( L"ERROR: Not enough data in file for VB\n" );
+            wprintf(L"ERROR: Not enough data in file for VB\n");
             return false;
         }
-   
-        wprintf( L"\tVB #%u - %llu vertices, %llu stride\n", j, vh.NumVertices, vh.StrideBytes );
 
-        DumpDecl( vh.Decl, MAX_VERTEX_ELEMENTS );
+        wprintf(L"\tVB #%u - %llu vertices, %llu stride\n", j, vh.NumVertices, vh.StrideBytes);
+
+        DumpDecl(vh.Decl, MAX_VERTEX_ELEMENTS);
     }
 
     // Index Buffers
-    for( UINT j=0; j < header->NumIndexBuffers; ++j )
+    for (UINT j = 0; j < header->NumIndexBuffers; ++j)
     {
         auto& ih = ibArray[j];
 
-        if ( dataSize < ih.DataOffset
-             || ( dataSize < ih.DataOffset + ih.SizeBytes ) )
+        if (dataSize < ih.DataOffset
+            || (dataSize < ih.DataOffset + ih.SizeBytes))
         {
-            wprintf( L"ERROR: Not enough data in file for IB\n" );
+            wprintf(L"ERROR: Not enough data in file for IB\n");
             return false;
         }
 
-        auto indices = reinterpret_cast<const uint8_t*>( bufferData + (ih.DataOffset - bufferDataOffset) );
+        auto indices = reinterpret_cast<const uint8_t*>(bufferData + (ih.DataOffset - bufferDataOffset));
 
-        switch( ih.IndexType )
+        switch (ih.IndexType)
         {
         case DXUT::IT_16BIT:
-            DumpIB( j, reinterpret_cast<const uint16_t*>( indices ), static_cast<size_t>( ih.NumIndices ), fulldump );
+            DumpIB(j, reinterpret_cast<const uint16_t*>(indices), static_cast<size_t>(ih.NumIndices), fulldump);
             break;
 
         case DXUT::IT_32BIT:
-            DumpIB( j, reinterpret_cast<const uint32_t*>( indices ), static_cast<size_t>( ih.NumIndices ), fulldump );
+            DumpIB(j, reinterpret_cast<const uint32_t*>(indices), static_cast<size_t>(ih.NumIndices), fulldump);
             break;
 
         default:
-            wprintf( L"WARNING: Unknown index type for IB #%u", j );
+            wprintf(L"WARNING: Unknown index type for IB #%u", j);
             break;
         }
     }
 
     // Meshes
-    wprintf( L"\tMeshes\n" );
+    wprintf(L"\tMeshes\n");
 
-    for( UINT meshIndex = 0; meshIndex < header->NumMeshes; ++meshIndex )
+    for (UINT meshIndex = 0; meshIndex < header->NumMeshes; ++meshIndex)
     {
-        auto& mh = meshArray[ meshIndex ];
+        auto& mh = meshArray[meshIndex];
 
-        if ( !mh.NumSubsets
-             || !mh.NumVertexBuffers
-             || mh.IndexBuffer >= header->NumIndexBuffers
-             || mh.VertexBuffers[0] >= header->NumVertexBuffers )
+        if (!mh.NumSubsets
+            || !mh.NumVertexBuffers
+            || mh.IndexBuffer >= header->NumIndexBuffers
+            || mh.VertexBuffers[0] >= header->NumVertexBuffers)
         {
-            wprintf( L"WARNING: Invalid mesh '%hs' found - #%u\n", mh.Name, meshIndex );
+            wprintf(L"WARNING: Invalid mesh '%hs' found - #%u\n", mh.Name, meshIndex);
         }
         else
         {
             wchar_t str[128] = {};
 
-            for( size_t j = 0; j < mh.NumVertexBuffers; ++j )
+            for (size_t j = 0; j < mh.NumVertexBuffers; ++j)
             {
                 wchar_t tmp[32];
-                swprintf_s( tmp, L" %u", mh.VertexBuffers[ j ] );
-                wcscat_s( str, tmp );
+                swprintf_s(tmp, L" %u", mh.VertexBuffers[j]);
+                wcscat_s(str, tmp);
             }
 
-            wprintf( L"\t Mesh #%u '%hs'\n\t\t%u VBs [%ls ], %u IB, %u subsets, %u bones\n", meshIndex, mh.Name,
-                     mh.NumVertexBuffers, str, mh.IndexBuffer, mh.NumSubsets, mh.NumFrameInfluences );
+            wprintf(L"\t Mesh #%u '%hs'\n\t\t%u VBs [%ls ], %u IB, %u subsets, %u bones\n", meshIndex, mh.Name,
+                mh.NumVertexBuffers, str, mh.IndexBuffer, mh.NumSubsets, mh.NumFrameInfluences);
 
-            wprintf( L"\t\tBoundsMin: (%f,%f,%f)\n",
-                      mh.BoundingBoxCenter.x - mh.BoundingBoxExtents.x, mh.BoundingBoxCenter.y - mh.BoundingBoxExtents.y, mh.BoundingBoxCenter.z - mh.BoundingBoxExtents.z );
-            wprintf( L"\t\tBoundsMax: (%f,%f,%f)\n",
-                      mh.BoundingBoxCenter.x + mh.BoundingBoxExtents.x, mh.BoundingBoxCenter.y + mh.BoundingBoxExtents.y, mh.BoundingBoxCenter.z + mh.BoundingBoxExtents.z );
+            wprintf(L"\t\tBoundsMin: (%f,%f,%f)\n",
+                double(mh.BoundingBoxCenter.x - mh.BoundingBoxExtents.x),
+                double(mh.BoundingBoxCenter.y - mh.BoundingBoxExtents.y),
+                double(mh.BoundingBoxCenter.z - mh.BoundingBoxExtents.z));
+            wprintf(L"\t\tBoundsMax: (%f,%f,%f)\n",
+                double(mh.BoundingBoxCenter.x + mh.BoundingBoxExtents.x),
+                double(mh.BoundingBoxCenter.y + mh.BoundingBoxExtents.y),
+                double(mh.BoundingBoxCenter.z + mh.BoundingBoxExtents.z));
 
-            if ( dataSize < mh.SubsetOffset
-                 || (dataSize < mh.SubsetOffset + mh.NumSubsets*sizeof(UINT) ) )
+            if (dataSize < mh.SubsetOffset
+                || (dataSize < mh.SubsetOffset + mh.NumSubsets * sizeof(UINT)))
             {
-                wprintf( L"ERROR: Not enough data in file for subset\n" );
+                wprintf(L"ERROR: Not enough data in file for subset\n");
                 return false;
             }
 
-            auto subsets = reinterpret_cast<const UINT*>( meshData + mh.SubsetOffset );
+            auto subsets = reinterpret_cast<const UINT*>(meshData + mh.SubsetOffset);
 
-            wprintf( L"\t\tSubsets (%u):\n", mh.NumSubsets );
+            wprintf(L"\t\tSubsets (%u):\n", mh.NumSubsets);
 
-            for( UINT j = 0; j < mh.NumSubsets; ++j )
+            for (UINT j = 0; j < mh.NumSubsets; ++j)
             {
-                auto sIndex = subsets[ j ];
-                if ( sIndex >= header->NumTotalSubsets )
+                auto sIndex = subsets[j];
+                if (sIndex == INVALID_SUBSET || sIndex >= header->NumTotalSubsets)
                 {
-                    wprintf( L"ERROR: Invalid subset reference found (%u, %u)\n", sIndex, header->NumTotalSubsets );
+                    wprintf(L"ERROR: Invalid subset reference found (%u, %u)\n", sIndex, header->NumTotalSubsets);
                     return false;
                 }
                 else
                 {
-                    auto& subset = subsetArray[ sIndex ];
+                    auto& subset = subsetArray[sIndex];
 
                     const wchar_t* primType = nullptr;
-                    switch( subset.PrimitiveType )
+                    switch (subset.PrimitiveType)
                     {
                     case DXUT::PT_TRIANGLE_LIST:        primType = L"TriangleList"; break;
                     case DXUT::PT_TRIANGLE_STRIP:       primType = L"TriangleStrip"; break;
@@ -856,7 +849,7 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
 
                     case DXUT::PT_QUAD_PATCH_LIST:
                     case DXUT::PT_TRIANGLE_PATCH_LIST:
-                        wprintf( L"ERROR: Direct3D9 era tessellation not supported, found in subset %u '%hs'\n", sIndex, subset.Name);
+                        wprintf(L"ERROR: Direct3D9 era tessellation not supported, found in subset %u '%hs'\n", sIndex, subset.Name);
                         break;
 
                     default:
@@ -864,41 +857,41 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
                         break;
                     }
 
-                    if ( primType )
+                    if (primType)
                     {
-                        if ( subset.MaterialID >= header->NumMaterials )
+                        if (subset.MaterialID == INVALID_MATERIAL || subset.MaterialID >= header->NumMaterials)
                         {
-                            wprintf( L"WARNING: Subset %u '%hs' has invalid material index (%u, %u)\n", sIndex, subset.Name, subset.MaterialID, header->NumMaterials );
+                            wprintf(L"WARNING: Subset %u '%hs' has invalid material index (%u, %u)\n", sIndex, subset.Name, subset.MaterialID, header->NumMaterials);
                         }
                         else
                         {
-                            wprintf( L"\t\t Subset %u '%hs'\n\t\t\t material %u, %ls\n\t\t\tindex start %llu, index count %llu\n\t\t\tvertex start %llu, vertex count %llu\n", sIndex, subset.Name,
-                                    subset.MaterialID, primType, subset.IndexStart, subset.IndexCount, subset.VertexStart, subset.VertexCount );
+                            wprintf(L"\t\t Subset %u '%hs'\n\t\t\t material %u, %ls\n\t\t\tindex start %llu, index count %llu\n\t\t\tvertex start %llu, vertex count %llu\n", sIndex, subset.Name,
+                                subset.MaterialID, primType, subset.IndexStart, subset.IndexCount, subset.VertexStart, subset.VertexCount);
                         }
                     }
                 }
             }
 
-            if ( mh.NumFrameInfluences > 0 )
+            if (mh.NumFrameInfluences > 0)
             {
-                if ( dataSize < mh.FrameInfluenceOffset
-                     || (dataSize < mh.FrameInfluenceOffset + mh.NumFrameInfluences*sizeof(UINT) ) )
+                if (dataSize < mh.FrameInfluenceOffset
+                    || (dataSize < mh.FrameInfluenceOffset + mh.NumFrameInfluences * sizeof(UINT)))
                 {
-                    wprintf( L"ERROR: Not enough data in file for frame influences\n" );
+                    wprintf(L"ERROR: Not enough data in file for frame influences\n");
                     return false;
                 }
 
-                auto influences = reinterpret_cast<const UINT*>( meshData + mh.FrameInfluenceOffset );
+                auto influences = reinterpret_cast<const UINT*>(meshData + mh.FrameInfluenceOffset);
 
-                for( UINT j = 0; j < mh.NumFrameInfluences; ++j )
+                for (UINT j = 0; j < mh.NumFrameInfluences; ++j)
                 {
-                    if ( influences[j] >= header->NumFrames )
+                    if (influences[j] >= header->NumFrames)
                     {
-                        wprintf( L"ERROR: Invalid frame influence reference (%u)\n", influences[j] );
+                        wprintf(L"ERROR: Invalid frame influence reference (%u)\n", influences[j]);
                         return false;
                     }
 
-                    if ( fulldump )
+                    if (fulldump)
                     {
                         // TODO - 
                     }
@@ -907,7 +900,7 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
         }
     }
 
-    wprintf( L"\tMaterials\n" );
+    wprintf(L"\tMaterials\n");
 
     if (materialArray_v2)
     {
@@ -940,7 +933,7 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
                 wprintf(L"\t\t Emissive: '%hs'\n", mat.EmissiveTexture);
             }
 
-            wprintf(L"\t\t Alpha: '%f'\n", mat.Alpha);
+            wprintf(L"\t\t Alpha: '%f'\n", double(mat.Alpha));
         }
     }
     else
@@ -975,66 +968,67 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
             }
 
             wprintf(L"\t\t A: (%f, %f, %f, %f)\n\t\t D: (%f, %f, %f, %f)\n\t\t S: (%f, %f, %f, %f) ^%f\n\t\t E: (%f, %f, %f, %f)\n",
-                mat.Ambient.x, mat.Ambient.y, mat.Ambient.z, mat.Ambient.w,
-                mat.Diffuse.x, mat.Diffuse.y, mat.Diffuse.z, mat.Diffuse.w,
-                mat.Specular.x, mat.Specular.y, mat.Specular.z, mat.Specular.w, mat.Power,
-                mat.Emissive.x, mat.Emissive.y, mat.Emissive.z, mat.Emissive.w);
+                double(mat.Ambient.x), double(mat.Ambient.y), double(mat.Ambient.z), double(mat.Ambient.w),
+                double(mat.Diffuse.x), double(mat.Diffuse.y), double(mat.Diffuse.z), double(mat.Diffuse.w),
+                double(mat.Specular.x), double(mat.Specular.y), double(mat.Specular.z), double(mat.Specular.w),
+                double(mat.Power),
+                double(mat.Emissive.x), double(mat.Emissive.y), double(mat.Emissive.z), double(mat.Emissive.w));
         }
     }
 
-    if ( header->NumFrames > 0 )
+    if (header->NumFrames > 0)
     {
-        wprintf( L"\tFrames\n" );
+        wprintf(L"\tFrames\n");
 
-        for( UINT j = 0; j < header->NumFrames; ++j )
+        for (UINT j = 0; j < header->NumFrames; ++j)
         {
-            auto& frame = frameArray[ j ];
+            auto& frame = frameArray[j];
 
-            wprintf( L"\t Frame %u '%hs'\n", j, frame.Name );
+            wprintf(L"\t Frame %u '%hs'\n", j, frame.Name);
 
-            if ( frame.Mesh != INVALID_MESH && frame.Mesh >= header->NumMeshes )
+            if (frame.Mesh != INVALID_MESH && frame.Mesh >= header->NumMeshes)
             {
-                wprintf( L"ERROR: Invalid frame mesh reference (%u)\n", frame.Mesh );
+                wprintf(L"ERROR: Invalid frame mesh reference (%u)\n", frame.Mesh);
                 return false;
             }
 
-            if ( frame.ParentFrame != INVALID_FRAME && frame.ParentFrame >= header->NumFrames )
+            if (frame.ParentFrame != INVALID_FRAME && frame.ParentFrame >= header->NumFrames)
             {
-                wprintf( L"ERROR: Invalid frame parent reference (%u)\n", frame.ParentFrame );
+                wprintf(L"ERROR: Invalid frame parent reference (%u)\n", frame.ParentFrame);
                 return false;
             }
 
-            if ( frame.ChildFrame != INVALID_FRAME && frame.ChildFrame >= header->NumFrames )
+            if (frame.ChildFrame != INVALID_FRAME && frame.ChildFrame >= header->NumFrames)
             {
-                wprintf( L"ERROR: Invalid frame child reference (%u)\n", frame.ChildFrame );
+                wprintf(L"ERROR: Invalid frame child reference (%u)\n", frame.ChildFrame);
                 return false;
             }
 
-            if ( frame.SiblingFrame != INVALID_FRAME && frame.SiblingFrame >= header->NumFrames )
+            if (frame.SiblingFrame != INVALID_FRAME && frame.SiblingFrame >= header->NumFrames)
             {
-                wprintf( L"ERROR: Invalid frame sibling reference (%u)\n", frame.SiblingFrame );
+                wprintf(L"ERROR: Invalid frame sibling reference (%u)\n", frame.SiblingFrame);
                 return false;
             }
 
-            if ( fulldump )
+            if (fulldump)
             {
-                if ( frame.ParentFrame != INVALID_FRAME )
-                    wprintf( L"\t\t Parent: %u ('%hs')\n", frame.ParentFrame, frameArray[ frame.ParentFrame ].Name );
+                if (frame.ParentFrame != INVALID_FRAME)
+                    wprintf(L"\t\t Parent: %u ('%hs')\n", frame.ParentFrame, frameArray[frame.ParentFrame].Name);
 
-                if ( frame.ChildFrame != INVALID_FRAME )
-                    wprintf( L"\t\t Child: %u ('%hs')\n", frame.ChildFrame, frameArray[ frame.ChildFrame ].Name );
+                if (frame.ChildFrame != INVALID_FRAME)
+                    wprintf(L"\t\t Child: %u ('%hs')\n", frame.ChildFrame, frameArray[frame.ChildFrame].Name);
 
-                if ( frame.SiblingFrame != INVALID_FRAME )
-                    wprintf( L"\t\t Sibling: %u ('%hs')\n", frame.SiblingFrame, frameArray[ frame.SiblingFrame ].Name );
+                if (frame.SiblingFrame != INVALID_FRAME)
+                    wprintf(L"\t\t Sibling: %u ('%hs')\n", frame.SiblingFrame, frameArray[frame.SiblingFrame].Name);
 
-                if ( frame.Mesh != INVALID_MESH )
+                if (frame.Mesh != INVALID_MESH)
                 {
-                    wprintf( L"\t\t Mesh %u ('%hs')\n", frame.Mesh, meshArray[ frame.Mesh ].Name );
+                    wprintf(L"\t\t Mesh %u ('%hs')\n", frame.Mesh, meshArray[frame.Mesh].Name);
                 }
 
-                if ( frame.AnimationDataIndex != INVALID_ANIMATION_DATA )
+                if (frame.AnimationDataIndex != INVALID_ANIMATION_DATA)
                 {
-                    wprintf( L"\t\t Animation %u\n", frame.AnimationDataIndex );
+                    wprintf(L"\t\t Animation %u\n", frame.AnimationDataIndex);
                 }
 
                 // TODO - 
@@ -1047,26 +1041,26 @@ bool DumpMesh( const wchar_t* fname, const uint8_t* meshData, size_t dataSize, b
 
 
 //---------------------------------------------------------------------------------
-int wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
+int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
 {
-    UNREFERENCED_PARAMETER( envp );
-    if ( argc != 2 && argc != 3 )
+    UNREFERENCED_PARAMETER(envp);
+    if (argc != 2 && argc != 3)
     {
-       wprintf( L"Usage: %ls <filename.sdkmesh> | <filename.sdkmesh_anim> [-full]\n", argv[0] );
-       return -1;
+        wprintf(L"Usage: %ls <filename.sdkmesh> | <filename.sdkmesh_anim> [-full]\n", argv[0]);
+        return -1;
     }
 
     bool fulldump = false;
 
-    if ( argc == 3 )
+    if (argc == 3)
     {
-        if ( !_wcsicmp( argv[2], L"-full" ) || !_wcsicmp( argv[2], L"/full" ) )
+        if (!_wcsicmp(argv[2], L"-full") || !_wcsicmp(argv[2], L"/full"))
         {
             fulldump = true;
         }
         else
         {
-            wprintf( L"ERROR: Unknown switch '%ls'\n", argv[2] );
+            wprintf(L"ERROR: Unknown switch '%ls'\n", argv[2]);
             return -1;
         }
     }
@@ -1074,31 +1068,31 @@ int wmain( int argc, wchar_t *argv[ ], wchar_t *envp[ ]  )
     bool isanim = false;
     {
         wchar_t ext[_MAX_EXT];
-        _wsplitpath_s( argv[1], nullptr, 0, nullptr, 0, nullptr, 0, ext, _MAX_EXT );
+        _wsplitpath_s(argv[1], nullptr, 0, nullptr, 0, nullptr, 0, ext, _MAX_EXT);
 
-        if ( !_wcsicmp( ext, L".sdkmesh_anim" ) )
+        if (!_wcsicmp(ext, L".sdkmesh_anim"))
             isanim = true;
     }
 
     size_t dataSize = 0;
     std::unique_ptr<uint8_t[]> data;
-    HRESULT hr = LoadDataFromFile( argv[1], data, dataSize, isanim );
-    if(FAILED(hr))
+    HRESULT hr = LoadDataFromFile(argv[1], data, dataSize, isanim);
+    if (FAILED(hr))
     {
-        wprintf( L"ERROR: failed to load %ls\n", argv[1] );
+        wprintf(L"ERROR: failed to load %ls\n", argv[1]);
         return -1;
     }
 
-    if ( isanim )
+    if (isanim)
     {
-        if ( !DumpAnimation( argv[1], data.get(), dataSize ) )
+        if (!DumpAnimation(argv[1], data.get(), dataSize))
             return -1;
     }
     else
     {
-        if ( !DumpMesh( argv[1], data.get(), dataSize, fulldump ) )
+        if (!DumpMesh(argv[1], data.get(), dataSize, fulldump))
             return -1;
     }
-    
+
     return 0;
 }

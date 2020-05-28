@@ -4,13 +4,13 @@ Generates vertex normals for a mesh.
 HRESULT ComputeNormals(
    const uint16_t* indices, size_t nFaces,
    const XMFLOAT3* positions, size_t nVerts,
-   DWORD flags,
+   uint32_t flags,
    XMFLOAT3* normals );
 
 HRESULT ComputeNormals(
    const uint32_t* indices, size_t nFaces,
    const XMFLOAT3* positions, size_t nVerts,
-   DWORD flags,
+   uint32_t flags,
    XMFLOAT3* normals );
 ```
 

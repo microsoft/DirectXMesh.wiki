@@ -9,7 +9,7 @@ HRESULT ComputeCullData(
     const uint16_t* uniqueVertexIndices, size_t nVertIndices,
     const MeshletTriangle* primitiveIndices, size_t nPrimIndices,
     CullData* cullData,
-    MESHLET_FLAGS flags = MESHLET_DEFAULT);
+    uint32_t flags = MESHLET_DEFAULT);
 ```
 
 ```cpp
@@ -19,7 +19,7 @@ HRESULT ComputeCullData(
     const uint32_t* uniqueVertexIndices, size_t nVertIndices,
     const MeshletTriangle* primitiveIndices, size_t nPrimIndices,
     CullData* cullData,
-    MESHLET_FLAGS flags = MESHLET_DEFAULT);
+    uint32_t flags = MESHLET_DEFAULT);
 ```
 
 # Parameters

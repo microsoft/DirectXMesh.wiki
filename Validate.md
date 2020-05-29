@@ -4,12 +4,12 @@ Returns a failure ``HRESULT`` if the mesh description is invalid, and optionally
 HRESULT Validate(
    const uint16_t* indices, size_t nFaces, size_t nVerts,
    const uint32_t* adjacency,
-   uint32_t flags, std::wstring* msgs );
+   VALIDATE_FLAGS flags, std::wstring* msgs );
 
 HRESULT Validate(
    const uint32_t* indices, size_t nFaces, size_t nVerts,
    const uint32_t* adjacency,
-   uint32_t flags, std::wstring* msgs );
+   VALIDATE_FLAGS flags, std::wstring* msgs );
 ```
 
 # Parameters

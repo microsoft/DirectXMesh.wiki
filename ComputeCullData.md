@@ -42,21 +42,21 @@ for( size_t j = 0; j < nVerts; ++j )
    pos[ j ] = mesh->vertices[ j ].position;
 
 std::vector<Meshlet> meshlets;
-std::vector<uint8_t> uniqueVertexIndices;
+std::vector<uint8_t> uniqueVertexIB;
 std::vector<MeshletTriangle> primitiveIndices;
 if ( FAILED( ComputeMeshlets( mesh->indices.data(), nFaces,
     pos.get(), nVerts,
     nullptr,
-    meshlets, uniqueVertexIndices, primitiveIndices) )
+    meshlets, uniqueVertexIB, primitiveIndices) )
     // Error
 
-auto ib = reinterpret_cast<const uint16_t*>(uniqueVertexIndices.data());
-size_t count = uniqueVertexIndices.size() / sizeof(uint16_t);
+auto uniqueVertexIndices = reinterpret_cast<const uint16_t*>(uniqueVertexIB.data());
+size_t vertIndices = uniqueVertexIB.size() / sizeof(uint16_t);
 
 CullData cull = {};
 if ( FAILED( ComputeCullData(g_fmCubeVerts, 24,
     meshlets.data(), meshlets.size(),
-    ib, count,
+    uniqueVertexIndices, vertIndices,
     primitiveIndices.data(), primitiveIndices.size(), &cull) )
     // Error
 ```

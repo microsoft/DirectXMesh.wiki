@@ -6,7 +6,7 @@ HRESULT ComputeMeshlets(
     const XMFLOAT3* positions, size_t nVerts,
     const uint32_t* adjacency,
     std::vector<Meshlet>& meshlets,
-    std::vector<uint8_t>& uniqueVertexIndices,
+    std::vector<uint8_t>& uniqueVertexIB,
     std::vector<MeshletTriangle>& primitiveIndices,
     size_t maxVerts = MESHLET_DEFAULT_MAX_VERTS,
     size_t maxPrims = MESHLET_DEFAULT_MAX_PRIMS);
@@ -15,7 +15,7 @@ HRESULT ComputeMeshlets(
     const XMFLOAT3* positions, size_t nVerts,
     const uint32_t* adjacency,
     std::vector<Meshlet>& meshlets,
-    std::vector<uint8_t>& uniqueVertexIndices,
+    std::vector<uint8_t>& uniqueVertexIB,
     std::vector<MeshletTriangle>& primitiveIndices,
     size_t maxVerts = MESHLET_DEFAULT_MAX_VERTS,
     size_t maxPrims = MESHLET_DEFAULT_MAX_PRIMS);
@@ -30,7 +30,7 @@ HRESULT ComputeMeshlets(
     const std::pair<size_t, size_t>* subsets, size_t nSubsets,
     _In_reads_opt_(nFaces * 3) const uint32_t* adjacency,
     std::vector<Meshlet>& meshlets,
-    std::vector<uint8_t>& uniqueVertexIndices,
+    std::vector<uint8_t>& uniqueVertexIB,
     std::vector<MeshletTriangle>& primitiveIndices,
     std::pair<size_t, size_t>* meshletSubsets,
     size_t maxVerts = MESHLET_DEFAULT_MAX_VERTS,
@@ -41,7 +41,7 @@ HRESULT __cdecl ComputeMeshlets(
     const std::pair<size_t, size_t>* subsets, size_t nSubsets,
     const uint32_t* adjacency,
     std::vector<Meshlet>& meshlets,
-    std::vector<uint8_t>& uniqueVertexIndices,
+    std::vector<uint8_t>& uniqueVertexIB,
     std::vector<MeshletTriangle>& primitiveIndices,
     std::pair<size_t, size_t>* meshletSubsets,
     size_t maxVerts = MESHLET_DEFAULT_MAX_VERTS,
@@ -54,7 +54,7 @@ _adjacency_ can be nullptr, in which case it will call [[GenerateAdjacencyAndPoi
 
 The computed meshlets are returned in _meshlets_, _uniqueVertexIndices_, and _primitiveIndices_.
 
-The _uniqueVertexIndices_ parameter is a byte buffer. The contents are ``uint16_t`` for the 16-bit indices input or ``uint32_t`` for 32-bit indices input.
+The _uniqueVertexIB_ parameter is a byte buffer. The contents are ``uint16_t`` for the 16-bit indices input or ``uint32_t`` for 32-bit indices input.
 
 The _maxVerts_ value controls the maximum number of vertices per meshlet, and must be in the range ``MESHLET_MINIMUM_SIZE`` (32) to ``MESHLET_MAXIMUM_SIZE`` (256). The default value is ``MESHLET_DEFAULT_MAX_VERTS`` (128).
 
@@ -78,16 +78,16 @@ for( size_t j = 0; j < nVerts; ++j )
    pos[ j ] = mesh->vertices[ j ].position;
 
 std::vector<Meshlet> meshlets;
-std::vector<uint8_t> uniqueVertexIndices;
+std::vector<uint8_t> uniqueVertexIB;
 std::vector<MeshletTriangle> primitiveIndices;
 if ( FAILED( ComputeMeshlets( mesh->indices.data(), nFaces,
     pos.get(), nVerts,
     nullptr,
-    meshlets, uniqueVertexIndices, primitiveIndices) )
+    meshlets, uniqueVertexIB, primitiveIndices) )
     // Error
 
-auto ib = reinterpret_cast<const uint16_t*>(uniqueVertexIndices.data());
-size_t count = uniqueVertexIndices.size() / sizeof(uint16_t);
+auto uniqueVertexIndices = reinterpret_cast<const uint16_t*>(uniqueVertexIB.data());
+size_t vertIndices = uniqueVertexIB.size() / sizeof(uint16_t);
 ```
 
 # Further reading

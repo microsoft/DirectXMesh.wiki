@@ -60,7 +60,7 @@ The _maxVerts_ value controls the maximum number of vertices per meshlet, and mu
 
 The _maxPrims_ value controls the maximum number of primitives per meshlet, and must be in the range ``MESHLET_MINIMUM_SIZE`` (32) to ``MESHLET_MAXIMUM_SIZE`` (256). The default value is ``MESHLET_DEFAULT_MAX_PRIMS`` (128).
 
-For the multisubset versions, _meshletSubsets_ returns data in the same form as [[ComputeSubsets]], only as offsets and counts into the _meshlets_ output array.
+For the multisubset versions, the input _subsets_ is data in the same form as [[ComputeSubsets]]. _meshletSubsets_ returns subsets as offsets and counts into the _meshlets_ output array.
 
 # Example
 

@@ -28,6 +28,14 @@ The result is written into the ``_cullData__`` array which must be of length _nM
 
 The _flags_ can be ``MESHLET_DEFAULT`` or ``MESHLET_WIND_CW``. By default, it assumes the vertices are counter-clockwise for back facing.
 
+# Remarks
+
+The ``CullData`` structure is defined with the following members:
+
+* _BoundingSphere_ which is a bounding sphere for the meshlet geometry in the local space
+* _NormalCone_ contains a 4-vector of 0..255 quantized data encoding the normal cone in xyz and w is the ``-cos(a + 90)``.
+* _ApexOffset_ contains a float value for the ``center - axis * offset``
+
 # Example
 
 ```cpp

@@ -91,3 +91,9 @@ if ( FAILED( ComputeMeshlets( mesh->indices.data(), nFaces,
 auto ib = reinterpret_cast<const uint16_t*>(uniqueVertexIndices.data());
 size_t count = uniqueVertexIndices.size() / sizeof(uint16_t);
 ```
+
+# Further reading
+
+[DirectX Blog: Coming to DirectX 12— Mesh Shaders and Amplification Shaders](https://devblogs.microsoft.com/directx/coming-to-directx-12-mesh-shaders-and-amplification-shaders-reinventing-the-geometry-pipeline/)
+
+[DirectX Dev Day: Reinventing the Geometry Pipeline: Mesh Shaders in DirectX 12](https://www.youtube.com/watch?v=CFXKTXtil34) (YouTube)

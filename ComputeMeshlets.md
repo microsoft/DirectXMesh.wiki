@@ -2,6 +2,8 @@
 
 **UNDER DEVELOPMENT**
 
+Computing meshlets for a single submesh:
+
 ```cpp
 HRESULT ComputeMeshlets(
     const uint16_t* indices, size_t nFaces,
@@ -22,6 +24,8 @@ HRESULT ComputeMeshlets(
     size_t maxVerts = MESHLET_DEFAULT_MAX_VERTS,
     size_t maxPrims = MESHLET_DEFAULT_MAX_PRIMS);
 ```
+
+Computing meshlets for multiple subsets of a mesh:
 
 ```cpp
 HRESULT ComputeMeshlets(

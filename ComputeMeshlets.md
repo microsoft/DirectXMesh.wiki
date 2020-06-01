@@ -52,6 +52,18 @@ HRESULT __cdecl ComputeMeshlets(
 
 # Parameters
 
+_adjacency_ can be nullptr, in which case it will call [[GenerateAdjacencyAndPointReps]] internally.
+
+The computed meshlets are returned in _meshlets_, _uniqueVertexIndices_, and _primitiveIndices_.
+
+The _uniqueVertexIndices_ parameter is a byte buffer. The contents are ``uint16_t`` for the 16-bit indices input or ``uint32_t`` for 32-bit indices input.
+
+The _maxVerts_ value controls the maximum number of vertices per meshlet, and must be in the range ``MESHLET_MINIMUM_SIZE`` (32) to ``MESHLET_MAXIMUM_SIZE`` (256). The default value is MESHLET_DEFAULT_MAX_VERTS is 128.
+
+The _maxPrims_ value controls the maximum number of primitives per meshlet, and must be in the range ``MESHLET_MINIMUM_SIZE`` (32) to ``MESHLET_MAXIMUM_SIZE`` (256). The default value is MESHLET_DEFAULT_MAX_PRIMS is 128.
+
+For the multisubset versions, _meshletSubsets_ provides data in the same form as [[ComputeSubsets]].
+
 # Remarks
 
 # Example

@@ -52,9 +52,9 @@ HRESULT __cdecl ComputeMeshlets(
 
 _adjacency_ can be nullptr, in which case it will call [[GenerateAdjacencyAndPointReps]] internally.
 
-The computed meshlets are returned in _meshlets_, _uniqueVertexIB_, and _primitiveIndices_. These ``std::vectors`` can be empty or not, and the function will append to any existing data. Be sure that that _uniqueVertexIB_ is always evenly divisible by 2 for 16-bit indices or 4 for 32-bit indices.
+The computed meshlets are returned in _meshlets_, _uniqueVertexIB_, and _primitiveIndices_. These ``std::vectors`` can be empty or not, and the function will append to any existing data.
 
-The _uniqueVertexIB_ parameter is a byte buffer. The contents are ``uint16_t`` for the 16-bit indices input or ``uint32_t`` for 32-bit indices input.
+The _uniqueVertexIB_ parameter is a byte buffer. The contents are ``uint16_t`` for the 16-bit indices input or ``uint32_t`` for 32-bit indices input.  Be sure that that _uniqueVertexIB_ size is always evenly divisible by 2 for 16-bit indices or 4 for 32-bit indices.
 
 The _maxVerts_ value controls the maximum number of vertices per meshlet, and must be in the range ``MESHLET_MINIMUM_SIZE`` (32) to ``MESHLET_MAXIMUM_SIZE`` (256). The default value is ``MESHLET_DEFAULT_MAX_VERTS`` (128).
 

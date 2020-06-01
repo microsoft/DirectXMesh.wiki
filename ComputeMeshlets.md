@@ -1,7 +1,5 @@
  Computes meshlets from mesh subsets for use with DirectX 12 Mesh Shaders.
 
-Computing meshlets for a single submesh:
-
 ```cpp
 HRESULT ComputeMeshlets(
     const uint16_t* indices, size_t nFaces,

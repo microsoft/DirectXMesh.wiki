@@ -22,7 +22,9 @@ HRESULT ComputeCullData(
 
 # Parameters
 
-The meshlets to compute culling data for are provided in _meshlets_, _nMeshlets_, _uniqueVertexIndices_, _nVertIndices_, _primitiveIndices_, and _nPrimIndices_.
+The meshlets to compute culling data for are provided in _meshlets_, _uniqueVertexIndices_, and _primitiveIndices_.  The array sizes are _nMeshlets_, _nVertIndices_, and _nPrimIndices_.
+
+The result is written into the ``_cullData__`` array which must be of length _nMeshlets_.
 
 The _flags_ can be ``MESHLET_DEFAULT`` or ``MESHLET_WIND_CW``. By default, it assumes the vertices are counter-clockwise for back facing.
 

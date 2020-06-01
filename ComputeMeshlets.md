@@ -1,7 +1,5 @@
  Computes meshlets from mesh subsets for use with DirectX 12 Mesh Shaders.
 
-**UNDER DEVELOPMENT**
-
 Computing meshlets for a single submesh:
 
 ```cpp
@@ -57,3 +55,29 @@ HRESULT __cdecl ComputeMeshlets(
 # Remarks
 
 # Example
+
+```cpp
+auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+
+if ( FAILED( mesh->Load( L"test.obj" ) ) )
+   // Error
+
+size_t nFaces = mesh->indices.size() / 3;
+size_t nVerts = mesh->vertices.size();
+
+std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+for( size_t j = 0; j < nVerts; ++j )
+   pos[ j ] = mesh->vertices[ j ].position;
+
+std::vector<Meshlet> meshlets;
+std::vector<uint8_t> uniqueVertexIndices;
+std::vector<MeshletTriangle> primitiveIndices;
+if ( FAILED( ComputeMeshlets( mesh->indices.data(), nFaces,
+    pos.get(), nVerts,
+    nullptr,
+    meshlets, uniqueVertexIndices, primitiveIndices) )
+    // Error
+
+auto ib = reinterpret_cast<const uint16_t*>(uniqueVertexIndices.data());
+size_t count = uniqueVertexIndices.size() / sizeof(uint16_t);
+```

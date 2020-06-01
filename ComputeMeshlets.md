@@ -21,13 +21,13 @@ HRESULT ComputeMeshlets(
     size_t maxPrims = MESHLET_DEFAULT_MAX_PRIMS);
 ```
 
-Computing meshlets for multiple subsets of a mesh:
+Computes meshlets for multiple subsets of a mesh:
 
 ```cpp
 HRESULT ComputeMeshlets(
     const uint16_t* indices, size_t nFaces,
     const XMFLOAT3* positions, size_t nVerts,
-    const std::pair<size_t, size_t>* indexSubsets, size_t nSubsets,
+    const std::pair<size_t, size_t>* subsets, size_t nSubsets,
     _In_reads_opt_(nFaces * 3) const uint32_t* adjacency,
     std::vector<Meshlet>& meshlets,
     std::vector<uint8_t>& uniqueVertexIndices,
@@ -60,7 +60,7 @@ The _maxVerts_ value controls the maximum number of vertices per meshlet, and mu
 
 The _maxPrims_ value controls the maximum number of primitives per meshlet, and must be in the range ``MESHLET_MINIMUM_SIZE`` (32) to ``MESHLET_MAXIMUM_SIZE`` (256). The default value is ``MESHLET_DEFAULT_MAX_PRIMS`` (128).
 
-For the multisubset versions, _meshletSubsets_ provides data in the same form as [[ComputeSubsets]].
+For the multisubset versions, _meshletSubsets_ returns data in the same form as [[ComputeSubsets]], only as offsets and counts into the _meshlets_ output array.
 
 # Example
 

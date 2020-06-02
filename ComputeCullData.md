@@ -22,9 +22,9 @@ HRESULT ComputeCullData(
 
 # Parameters
 
-The meshlets to compute culling data for are provided in _meshlets_, _uniqueVertexIndices_, and _primitiveIndices_.  The array sizes are _nMeshlets_, _nVertIndices_, and _nPrimIndices_.
+The meshlets to compute culling data for are provided in _meshlets_, _uniqueVertexIndices_, and _primitiveIndices_. The array sizes are _nMeshlets_, _nVertIndices_, and _nPrimIndices_. These are generally the direct result of a successful call to [[ComputeMeshlets]].
 
-The result is written into the ``_cullData__`` array which must be of length _nMeshlets_.
+The result is written into the _cullData_ array which must be of length _nMeshlets_.
 
 The _flags_ can be ``MESHLET_DEFAULT`` or ``MESHLET_WIND_CW``. By default, it assumes the vertices are counter-clockwise for back facing.
 
@@ -33,8 +33,8 @@ The _flags_ can be ``MESHLET_DEFAULT`` or ``MESHLET_WIND_CW``. By default, it as
 The ``CullData`` structure is defined with the following members:
 
 * _BoundingSphere_ which is a bounding sphere for the meshlet geometry in the local space
-* _NormalCone_ contains a 4-vector of 0..255 quantized data encoding the normal cone in xyz and w is the ``-cos(a + 90)``.
-* _ApexOffset_ contains a float value for the ``center - axis * offset``
+* _NormalCone_ is a 4-vector containing the normal cone of the meshlet geometry, which envelops all triangle normals within the meshlet. This is represented by a 3D axis in _xyz_, and angular spread stored in _w_. The value of _w_ is actually ``-cos(angle + 90 deg)``, which facilitates backface testing. These values are encoded as uint8, cone axes are converted from (-1.0, 1.0) to [0, 255], spread from (0.0, 1.0) to [0, 255].
+* _ApexOffset_ is a scalar value representing a conservative offset for the apex of the normal cone from the bounding sphere center in the direction of the negative normal axis, ``apex = center - axis * offset``
 
 # Example
 
@@ -63,10 +63,12 @@ if ( FAILED( ComputeMeshlets( mesh->indices.data(), nFaces,
 auto uniqueVertexIndices = reinterpret_cast<const uint16_t*>(uniqueVertexIB.data());
 size_t vertIndices = uniqueVertexIB.size() / sizeof(uint16_t);
 
-CullData cull = {};
+std::vector<CullData> cull;
+cull.resize(meshlets.size());
+
 if ( FAILED( ComputeCullData(g_fmCubeVerts, 24,
     meshlets.data(), meshlets.size(),
     uniqueVertexIndices, vertIndices,
-    primitiveIndices.data(), primitiveIndices.size(), &cull) )
+    primitiveIndices.data(), primitiveIndices.size(), cull.data()) )
     // Error
 ```

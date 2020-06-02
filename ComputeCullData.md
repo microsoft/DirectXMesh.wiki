@@ -33,7 +33,7 @@ The _flags_ can be ``MESHLET_DEFAULT`` or ``MESHLET_WIND_CW``. By default, it as
 The ``CullData`` structure is defined with the following members:
 
 * _BoundingSphere_ which is a bounding sphere for the meshlet geometry in the local space
-* _NormalCone_ is a 4-vector containing the normal cone of the meshlet geometry, which envelops all triangle normals within the meshlet. This is represented by a 3D axis in _xyz_, and angular spread stored in _w_. The value of _w_ is actually ``-cos(angle + 90 deg)``, which facilitates backface testing. These values are encoded as uint8, cone axes are converted from (-1.0, 1.0) to [0, 255], spread from (0.0, 1.0) to [0, 255].
+* _NormalCone_ is a 4-vector containing the normal cone of the meshlet geometry, which envelops all triangle normals within the meshlet. This is represented by a 3D axis in _xyz_, and angular spread stored in _w_. The value of _w_ is actually ``-cos(angle + 90 deg)``, which facilitates backface testing. These values are encoded as uint8 - cone axes are converted from (-1.0, 1.0) to [0, 255], spread from (0.0, 1.0) to [0, 255].
 * _ApexOffset_ is a scalar value representing a conservative offset for the apex of the normal cone from the bounding sphere center in the direction of the negative normal axis, ``apex = center - axis * offset``
 
 # Example

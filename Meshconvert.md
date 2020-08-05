@@ -63,7 +63,7 @@ The optional command-line switches are described in the following table.
 
 **-ib32**: Forces the use of 32-bit indices for ``SDKMESH`` output. By default it will attempt to write 16-bit indices if possible. This switch is not supported by ``CMO`` or ``VBO``.
 
-**-fn _format_**: Sets the format for writing vertex normals/tangents/bi-normals for ``SDKMESH`` output: ``float3`` (the default), ``float16_4``, or ``r11g11b10``. This switch is not supported by ``CMO`` or ``VBO``.
+**-fn _format_**: Sets the format for writing vertex normals/tangents/bi-normals for ``SDKMESH`` output: ``float3`` (the default), ``float16_4``, or ``r11g11b10`` (x2 biased). This switch is not supported by ``CMO`` or ``VBO``.
 
 **-fuv _format_**: Sets the format for writing vertex texture coordinates for ``SDKMESH`` output: ``float2`` (the default) or ``float16_2``. This switch is not supported by ``CMO`` or ``VBO``.
 

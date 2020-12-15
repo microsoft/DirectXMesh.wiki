@@ -214,3 +214,10 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/en-us/nuget/what-is
 </table>
 
 You should use the NuGet interface to check for updates if you have an older version installed.
+
+## vcpkg
+_DirectXMesh_ is also available through the [vcpkg](https://github.com/microsoft/vcpkg) C++ Library Manager.
+
+```
+.\vcpkg\vcpkg install directxmesh
+```

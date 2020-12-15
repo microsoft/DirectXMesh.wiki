@@ -221,3 +221,9 @@ _DirectXMesh_ is also available through the [vcpkg](https://github.com/microsoft
 ```
 .\vcpkg\vcpkg install directxmesh
 ```
+
+For the 64-bit version of the library, use:
+
+```
+.\vcpkg\vcpkg install directxmesh:x64-windows
+```

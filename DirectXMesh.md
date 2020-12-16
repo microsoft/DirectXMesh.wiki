@@ -227,3 +227,11 @@ For the 64-bit version of the library, use:
 ```
 .\vcpkg\vcpkg install directxmesh:x64-windows
 ```
+
+For the Universal Windows Platform (UWP) versions, use:
+
+```
+.\vcpkg\vcpkg install directxmesh:x86-uwp
+.\vcpkg\vcpkg install directxmesh:x64-uwp
+```
+

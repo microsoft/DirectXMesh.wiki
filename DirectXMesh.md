@@ -215,6 +215,11 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/en-us/nuget/what-is
 
 You should use the NuGet interface to check for updates if you have an older version installed.
 
+### Archived
+This package is no longer supported:
+
+* [Windows desktop app using VS 2015](https://www.nuget.org/packages/directxmesh_desktop_2015/)
+
 ## Using the vcpkg C++ library manager
 _DirectXMesh_ is also available through the [vcpkg](https://github.com/microsoft/vcpkg) C++ Library Manager.
 
@@ -231,7 +236,7 @@ For the 64-bit version of the library, use:
 For the Universal Windows Platform (UWP) versions, use:
 
 ```
-.\vcpkg\vcpkg install directxmesh:x86-uwp
 .\vcpkg\vcpkg install directxmesh:x64-uwp
 ```
 
+> ``arm``, ``arm64``, ``x86``, ``x64``, ``windows``, and ``uwp`` triplets are supported.

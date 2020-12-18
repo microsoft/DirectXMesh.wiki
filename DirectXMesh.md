@@ -240,3 +240,23 @@ For the Universal Windows Platform (UWP) versions, use:
 ```
 
 > ``arm``, ``arm64``, ``x86``, ``x64``, ``windows``, and ``uwp`` triplets are supported.
+
+## CMake
+
+You can reference the *DirectXMesh* CMake package using:
+
+```
+find_package(directxmesh CONFIG)
+
+target_link_libraries(foo Microsoft::DirectXMesh)
+```
+
+The **Utilities** folder with ``WaveFrontReader.h`` is also available in the CMake package as an opt-in component:
+
+```
+find_package(directxmesh CONFIG REQUIRED COMPONENTS library utils)
+
+target_link_libraries(foo Microsoft::DirectXMesh Microsoft::DirectXMesh::Utilities)
+```
+
+> If using vcpkg, then you add the ``CMAKE_TOOLCHAIN_FILE`` path to ``vcpkg.cmake`` -or- you need to provide a path to the installed package per-configuration in the ``directxmesh_DIR`` variable. Otherwise the ``find_package`` will fail.

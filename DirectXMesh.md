@@ -246,7 +246,7 @@ For the Universal Windows Platform (UWP) versions, use:
 You can reference the *DirectXMesh* CMake package using:
 
 ```
-find_package(directxmesh CONFIG)
+find_package(directxmesh CONFIG REQUIRED)
 
 target_link_libraries(foo Microsoft::DirectXMesh)
 ```

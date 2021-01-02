@@ -40,7 +40,7 @@ const D3D11_INPUT_ELEMENT_DESC inputLayout[] =
 { "BLENDWEIGHT", 0, DXGI_FORMAT_R8G8B8A8_UNORM,     0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
 };
 
-if (!IsValid(inputLayout, _countof(inputLayout)))
+if (!IsValid(inputLayout, std::size(inputLayout)))
     // error
 ```
 
@@ -58,7 +58,7 @@ const D3D12_INPUT_ELEMENT_DESC inputLayout[] =
 { "BLENDWEIGHT", 0, DXGI_FORMAT_R8G8B8A8_UNORM,     0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 },
 };
 
-D3D12_INPUT_LAYOUT_DESC desc = { inputLayout, _countof(inputLayout) };
+D3D12_INPUT_LAYOUT_DESC desc = { inputLayout, static_cast<UINT>(std::size(inputLayout)) };
 if (!IsValid(desc))
     // error
 ```

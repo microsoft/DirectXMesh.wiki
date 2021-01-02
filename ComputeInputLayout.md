@@ -46,7 +46,7 @@ const D3D11_INPUT_ELEMENT_DESC inputLayout[] =
 
 uint32_t offsets[ D3D11_IA_VERTEX_INPUT_STRUCTURE_ELEMENT_COUNT ];
 uint32_t strides[ D3D11_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT ];
-ComputeInputLayout( &inputLayout, _countof(inputLayout), offsets, strides );
+ComputeInputLayout( &inputLayout, std::size(inputLayout), offsets, strides );
 
 // strides[0] contains 60
 // offsets contains = { 0, 12, 24, 40, 44, 52, 56 }
@@ -69,7 +69,7 @@ const D3D12_INPUT_ELEMENT_DESC inputLayout[] =
 uint32_t offsets[ D3D12_IA_VERTEX_INPUT_STRUCTURE_ELEMENT_COUNT ];
 uint32_t strides[ D3D12_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT ];
 
-D3D12_INPUT_LAYOUT_DESC desc = { inputLayout, _countof(inputLayout) };
+D3D12_INPUT_LAYOUT_DESC desc = { inputLayout, static_cast<UINT>(std::size(inputLayout)) };
 ComputeInputLayout( desc, offsets, strides );
 
 // strides[0] contains 60

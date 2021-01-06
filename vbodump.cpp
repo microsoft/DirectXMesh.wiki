@@ -8,7 +8,9 @@
 //--------------------------------------------------------------------------------------
 
 #include <Windows.h>
-#include <stdio.h>
+
+#include <cstdio>
+#include <cwchar>
 #include <memory>
 
 #include <DirectXMath.h>

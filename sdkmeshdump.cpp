@@ -12,9 +12,10 @@
 //--------------------------------------------------------------------------------------
 
 #include <Windows.h>
-#include <stdio.h>
 
 #include <cstdint>
+#include <cstdio>
+#include <cwchar>
 #include <memory>
 
 #include <dxgiformat.h>

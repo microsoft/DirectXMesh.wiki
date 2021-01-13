@@ -224,22 +224,34 @@ This package is no longer supported:
 _DirectXMesh_ is also available through the [vcpkg](https://github.com/microsoft/vcpkg) C++ Library Manager.
 
 ```
-.\vcpkg\vcpkg install directxmesh
+vcpkg install directxmesh
 ```
 
 For the 64-bit version of the library, use:
 
 ```
-.\vcpkg\vcpkg install directxmesh:x64-windows
+vcpkg install directxmesh:x64-windows
 ```
 
 For the Universal Windows Platform (UWP) versions, use:
 
 ```
-.\vcpkg\vcpkg install directxmesh:x64-uwp
+vcpkg install directxmesh:x64-uwp
 ```
 
-> ``arm``, ``arm64``, ``x86``, ``x64``, ``windows``, and ``uwp`` triplets are supported.
+> ``arm``, ``arm64``, ``x86``, ``x64``, ``windows``, ``windows-static`` and ``uwp`` triplets are supported.
+
+For [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), use:
+
+```
+./vcpkg install directxmesh:x64-linux
+```
+
+```
+./vcpkg install directxmesh:arm64-linux
+```
+
+> Non-Win32 support requires a C++17 conformant compiler & library. GNUC 9 or later is supported.
 
 ## CMake
 

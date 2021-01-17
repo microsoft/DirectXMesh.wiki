@@ -17,6 +17,7 @@
 #include <cstdio>
 #include <cwchar>
 #include <memory>
+#include <new>
 #include <vector>
 
 #include <DirectXMath.h>

@@ -7,7 +7,7 @@
 // originally rendered by the DXUT helper class SDKMesh
 // http://go.microsoft.com/fwlink/?LinkId=226208
 //
-// Copyright (c) Microsoft Corporation. All rights reserved.
+// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 //--------------------------------------------------------------------------------------
 

@@ -7,7 +7,7 @@
 // in the VS Direct3D Starter Kit
 // http://code.msdn.microsoft.com/Visual-Studio-3D-Starter-455a15f1
 //
-// Copyright (c) Microsoft Corporation. All rights reserved.
+// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 //--------------------------------------------------------------------------------------
 

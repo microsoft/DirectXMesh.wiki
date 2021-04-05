@@ -21,3 +21,76 @@ HRESULT __cdecl ConcatenateMesh(
 Note that **faceDestMap** and **vertexDestMap** are the inverses of the ``faceRemap`` and ``vertexRemap`` parameters used elsewhere in the library. This style of mapping is more natural when merging 'as you go' and the final face and vertex count isn't available until the process is complete. Therefore, to apply this map you cannot use the remap functions (``FinalizeIB``, ``FinalizeVB``, ``ReorderIB``, etc.)
 
 > ``vertexDestMap`` is same kind of map as the ``VertexRemapArray` used in [UVAtlas](https://github.com/microsoft/UVAtlas/wiki/UVAtlas), and is therefore compatible with ``UVAtlasApplyRemap``.
+
+# Example
+
+```cpp
+// Read first mesh
+auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+if ( FAILED( mesh->Load( L"test.obj" ) ) )
+   // Error
+
+size_t nFaces = mesh->indices.size() / 3;
+size_t nVerts = mesh->vertices.size();
+
+auto faceDestMap = std::make_unique<uint32_t[]>(nFaces);
+auto verteDestMap = std::make_unique<uint32_t[]>(nVerts);
+
+size_t nNewFaces = 0;
+size_t nNewVerts = 0; 
+hr = ConcatenateMesh(nFaces, nVerts, faceDestMap.get(), vertDestMap.get(), nNewFaces, nNewVerts);
+if (FAILED (hr) )
+    // Error
+
+std::vector<uint32_t> mergedIndices;
+mergedIndices.resize(nNewFaces * 3);
+
+std::vector<WaveFrontReader::Vertex> mergedVerts;
+mergedVerts.resize(nNewVerts);
+
+for (size_t j = 0; j < nFaces; ++j)
+{
+    size_t face = faceDestMap[j];
+
+    mergedIndices[face * 3] = vertDestMap[g_cubeIndices16[j * 3]];
+    mergedIndices[face * 3 + 1] = vertDestMap[g_cubeIndices16[j * 3 + 1]];
+    mergedIndices[face * 3 + 2] = vertDestMap[g_cubeIndices16[j * 3 + 2]];
+}
+
+for (size_t j = 0; j < nVerts; ++j)
+{
+    mergedVerts[vertDestMap[j]] = mesh->vertices[j];
+}
+
+// Read second mesh
+mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+if ( FAILED( mesh->Load( L"test2.obj" ) ) )
+   // Error
+
+nFaces = mesh->indices.size() / 3;
+nVerts = mesh->vertices.size();
+
+faceDestMap = std::make_unique<uint32_t[]>(nFaces);
+verteDestMap = std::make_unique<uint32_t[]>(nVerts);
+
+hr = ConcatenateMesh(nFaces, nVerts, faceDestMap.get(), vertDestMap.get(), nNewFaces, nNewVerts);
+if (FAILED (hr) )
+    // Error
+
+mergedIndices.resize(nNewFaces * 3);
+mergedVerts.resize(nNewVerts);
+
+for (size_t j = 0; j < nFaces; ++j)
+{
+    size_t face = faceDestMap[j];
+
+    mergedIndices[face * 3] = vertDestMap[g_cubeIndices16[j * 3]];
+    mergedIndices[face * 3 + 1] = vertDestMap[g_cubeIndices16[j * 3 + 1]];
+    mergedIndices[face * 3 + 2] = vertDestMap[g_cubeIndices16[j * 3 + 2]];
+}
+
+for (size_t j = 0; j < nVerts; ++j)
+{
+    mergedVerts[vertDestMap[j]] = mesh->vertices[j];
+}
+```

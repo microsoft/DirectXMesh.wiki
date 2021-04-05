@@ -94,3 +94,5 @@ for (size_t j = 0; j < nVerts; ++j)
     mergedVerts[vertDestMap[j]] = mesh->vertices[j];
 }
 ```
+
+> I've omitted attributes and materials merging here for simplicity. You can use the ``faceDestMap`` to map attributes.

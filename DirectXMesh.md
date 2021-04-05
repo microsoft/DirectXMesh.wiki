@@ -47,6 +47,7 @@ Triangular mesh descriptions can contain a number of errors which result in inva
 
 ## Mesh utilities
 
+* [[ConcatenateMesh]] - Merges two or more meshes through simple concatenation.
 * [[WeldVertices]] - Welds together replicated vertices that have equal attributes using a supplied test function.
 
 ## Mesh optimization

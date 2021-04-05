@@ -14,7 +14,7 @@ HRESULT __cdecl ConcatenateMesh(
 
 *faceDestMap* is an array describing the merged faces and must be *nFaces* in size: ``newLoc = faceDestMap[oldLoc]``.
 
-*vertDestMap* is an array describing the merged vertices and must be *nVerts* in size: ``newLoc = vertDestMap[oldLoc]``.
+*vertexDestMap* is an array describing the merged vertices and must be *nVerts* in size: ``newLoc = vertexDestMap[oldLoc]``.
 
 # Remarks
 

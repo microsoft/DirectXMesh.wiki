@@ -56,12 +56,12 @@ if ( FAILED( mesh->Load( L"test.obj" ) ) )
 
 size_t nFaces = mesh->indices.size() / 3;
 
-std::unique_ptr<uint32_t[]> faceRemap( new uint32_t[ nFaces ] );
+auto faceRemap = std::make_unique<uint32_t[]>(nFaces);
 if ( FAILED( OptimizeFacesLRU( mesh->indices.data(), nFaces,
    faceRemap.get() ) ) )
    // Error
 
-std::unique_ptr<uint16_t[]> newIndices( new uint16_t[ nFaces * 3 ] );
+auto newIndices = std::make_unique<uint16_t[]>(nFaces * 3);
 if ( FAILED( ReorderIB( mesh->indices.data(), nFaces, faceRemap.get(),
    newIndices.get() ) ) )
    // Error

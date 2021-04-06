@@ -73,7 +73,7 @@ if ( FAILED( mesh->Load( L"test.obj" ) ) )
 size_t nFaces = mesh->indices.size() / 3;
 size_t nVerts = mesh->vertices.size();
 
-std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+auto pos = std::make_unique<XMFLOAT3[]>(nVerts);
 for( size_t j = 0; j < nVerts; ++j )
    pos[ j ] = mesh->vertices[ j ].position;
 

@@ -39,11 +39,11 @@ if ( mesh->hasNormals )
 size_t nFaces = mesh->indices.size() / 3;
 size_t nVerts = mesh->vertices.size();
 
-std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+auto pos = std::make_unique<XMFLOAT3[]>(nVerts);
 for( size_t j = 0; j < nVerts; ++j )
    pos[ j ] = mesh->vertices[ j ].position;
 
-std::unique_ptr<XMFLOAT3[]> normals( new XMFLOAT3[ nVerts ] );
+auto normals = std::make_unique<XMFLOAT3[]>(nVerts);
 if ( FAILED( ComputeNormals( mesh->indices.data(), nFaces,
    pos.get(), nVerts, CNORM_DEFAULT, normals.get() ) ) )
    // Error

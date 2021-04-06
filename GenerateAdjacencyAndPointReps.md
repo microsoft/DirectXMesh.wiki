@@ -39,11 +39,11 @@ if ( FAILED( mesh->Load( L"test.obj" ) ) )
 size_t nFaces = mesh->indices.size() / 3;
 size_t nVerts = mesh->vertices.size();
 
-std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+auto pos = std::make_unique<XMFLOAT3[]>(nVerts);
 for( size_t j = 0; j < nVerts; ++j )
    pos[ j ] = mesh->vertices[ j ].position;
 
-std::unique_ptr<uint32_t[]> adj( new uint32_t[ mesh->indices.size() ] );
+auto adj = std::make_unique<uint32_t[]>(mesh->indices.size());
 if ( FAILED ( GenerateAdjacencyAndPointReps(
    mesh->indices.data(), nFaces,
    pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )

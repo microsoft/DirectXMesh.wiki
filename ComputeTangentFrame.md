@@ -62,10 +62,10 @@ In the overloads that take both _tangents_ and _bitangents_, either but not both
 
 Note that _bi-normal_ is another common term used for _bi-tangent_, although technically a bi-normal only applies in 2D and not 3D. The Direct3D HLSL semantic name for the _bi-tangent_ is ``BINORMAL``.
 
-Due to the C++ overload resolution rules, if you want to call ComputeTangentFrame for only the binormal output and not the tangent output, you need to use an explicit cast on the nullptr parameter:
+Due to the C++ overload resolution rules, if you want to call ``ComputeTangentFrame`` for only the binormal output and not the tangent output, you need to use an explicit cast on the nullptr parameter:
 
 ```cpp
-std::unique_ptr<XMFLOAT3[]> bitangents( new XMFLOAT3[ nVerts ] );
+auto bitangents = std::make_unique<XMFLOAT3[]>(nVerts);
 
 if ( FAILED( ComputeTangentFrame( mesh->indices.data(), nFaces,
    pos.get(), normals.get(), texcoords.get(), nVerts,
@@ -87,12 +87,11 @@ if ( mesh->hasNormals )
 size_t nFaces = mesh->indices.size() / 3;
 size_t nVerts = mesh->vertices.size();
 
-std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+auto pos = std::make_unique<XMFLOAT3[]>(nVerts);
 for( size_t j = 0; j < nVerts; ++j )
    pos[ j ] = mesh->vertices[ j ].position;
 
-std::unique_ptr<XMFLOAT3[]> normals( new XMFLOAT3[ nVerts ] );
-
+auto normals = std::make_unique<XMFLOAT3[]>(nVerts);
 if ( FAILED( ComputeNormals( mesh->indices.data(), nFaces,
    pos.get(), nVerts, CNORM_DEFAULT, normals.get() ) ) )
    // Error
@@ -100,12 +99,12 @@ if ( FAILED( ComputeNormals( mesh->indices.data(), nFaces,
 if ( !mesh->hasTexcoords )
    // Skip next computation
 
-std::unique_ptr<XMFLOAT2[]> texcoords( new XMFLOAT2[ nVerts ] );
+auto texcoords = std::make_unique<XMFLOAT2[]>(nVerts);
 for( size_t j = 0; j < nVerts; ++j )
    texcoords[ j ] = mesh->vertices[ j ].textureCoordinate;
 
-std::unique_ptr<XMFLOAT3[]> tangents( new XMFLOAT3[ nVerts ] );
-std::unique_ptr<XMFLOAT3[]> bitangents( new XMFLOAT3[ nVerts ] );
+auto tangents = std::make_unique<XMFLOAT3[]>(nVerts);
+auto bitangents = std::make_unique<XMFLOAT3[]>(nVerts);
 
 if ( FAILED( ComputeTangentFrame( mesh->indices.data(), nFaces,
    pos.get(), normals.get(), texcoords.get(), nVerts,

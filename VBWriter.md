@@ -38,7 +38,7 @@ if ( FAILED( writer->Initialize( layout, 2 ) ) )
 //    D3D12_INPUT_LAYOUT_DESC desc = { layout, 2 };
 //    if ( FAILED( reader->Initialize( desc ) ) )
 
-std::unique_ptr<uint8_t[]> vb( new uint8_t[ sizeof(Vertex) * nVerts ] );
+auto vb = std::make_unique<uint8_t[]>(sizeof(Vertex) * nVerts);
 
 // We are creating a new VB, so a good practice would be to zero-fill it.
 memset( vb.get(), 0, sizeof(Vertex) * nVerts );

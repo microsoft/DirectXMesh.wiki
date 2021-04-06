@@ -39,15 +39,13 @@ After applying the vertex remap, any point reps are invalid as the vertices have
 ```cpp
 // newIndices is created by some operation that leaves vertices unused.
 
-std::unique_ptr<uint32_t[]> vertRemap( new uint32_t[ nVerts ] );
+auto vertRemap = std::make_unique<uint32_t[]>(nVerts);
 size_t trailingUnused = 0;
 if ( FAILED( OptimizeVertices( newIndices, nFaces, nVerts,
     vertRemap.get(), &trailingUnused ) ) )
    // Error
 
-std::unique_ptr<WaveFrontReader<uint16_t>::Vertex> vb(
-   new WaveFrontReader<uint16_t>::Vertex[ nVerts - trailingUnused ] );
-
+auto vb = std::make_unique<WaveFrontReader<uint16_t>::Vertex>(nVerts - trailingUnused);
 if ( FAILED( CompactVB( mesh->vertices.data(),
    sizeof(WaveFrontReader<uint16_t>::Vertex),
    nVerts, trailingUnused, vertRemap.get(), vb.get() ) ) )

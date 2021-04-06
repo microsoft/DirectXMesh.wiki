@@ -66,21 +66,21 @@ if ( FAILED( mesh->Load( L"test.obj" ) ) )
 size_t nFaces = mesh->indices.size() / 3;
 size_t nVerts = mesh->vertices.size();
 
-std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+auto pos = std::make_unique<XMFLOAT3[]>(nVerts);
 for( size_t j = 0; j < nVerts; ++j )
    pos[ j ] = mesh->vertices[ j ].position;
 
-std::unique_ptr<uint32_t[]> adj( new uint32_t[ mesh->indices.size() ] );
+auto adj = std::make_unique<uint32_t[]>(mesh->indices.size());
 if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
    pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )
    // Error
 
-std::unique_ptr<uint32_t[]> faceRemap( new uint32_t[ nFaces ] );
+auto faceRemap = std::make_unique<uint32_t[]>(nFaces);
 if ( FAILED( OptimizeFaces( mesh->indices.data(), nFaces, adj.get(),
    faceRemap.get() ) ) )
    // Error
 
-std::unique_ptr<uint16_t[]> newIndices( new uint16_t[ nFaces * 3 ] );
+auto newIndices = std::make_unique<uint16_t[]>(nFaces * 3);
 if ( FAILED( ReorderIB( mesh->indices.data(), nFaces, faceRemap.get(),
    newIndices.get() ) ) )
    // Error

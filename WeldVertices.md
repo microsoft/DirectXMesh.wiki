@@ -42,16 +42,16 @@ if ( FAILED( mesh->Load( L"test.obj" ) ) )
 size_t nFaces = mesh->indices.size() / 3;
 size_t nVerts = mesh->vertices.size();
 
-std::unique_ptr<XMFLOAT3[]> pos( new XMFLOAT3[ nVerts ] );
+auto pos = std::make_unique<XMFLOAT3[]>(nVerts);
 for( size_t j = 0; j < nVerts; ++j )
    pos[ j ] = mesh->vertices[ j ].position;
 
-std::unique_ptr<uint32_t[]> preps( new uint32_t[ nVerts ] );
+auto preps = std::make_unique<uint32_t[]>(nVerts);
 if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
    pos.get(), nVerts, 0.f, preps.get(), nullptr ) ) )
    // Error
 
-std::unique_ptr<uint16_t[]> newIndices( new uint16_t[ nFaces * 3 ] );
+auto newIndices = std::make_unique<uint16_t[]>(nFaces * 3);
 memcpy(newIndices.get(), mesh->indices.data(), sizeof(uint16_t) * nFaces * 3);
 
 if ( FAILED( WeldVertices(newIndices.get(), nFaces, nVerts, preps.get(), nullptr,
@@ -81,15 +81,13 @@ if ( FAILED( WeldVertices(newIndices.get(), nFaces, nVerts, preps.get(), nullptr
     }) ) )
     // Error
 
-std::unique_ptr<uint32_t[]> vertRemap( new uint32_t[ nVerts ] );
+auto vertRemap = std::make_unique<uint32_t[]>(nVerts);
 size_t trailingUnused = 0;
 if ( FAILED( OptimizeVertices( newIndices.get(), nFaces, nVerts,
     vertRemap.get(), &trailingUnused ) ) )
    // Error
 
-std::unique_ptr<WaveFrontReader<uint16_t>::Vertex> vb(
-   new WaveFrontReader<uint16_t>::Vertex[ nVerts - trailingUnused ] );
-
+auto vb = std::make_unique<WaveFrontReader<uint16_t>::Vertex>(nVerts - trailingUnused);
 if ( FAILED( CompactVB( mesh->vertices.data(),
    sizeof(WaveFrontReader<uint16_t>::Vertex),
    nVerts, trailingUnused, vertRemap.get(), vb.get() ) ) )

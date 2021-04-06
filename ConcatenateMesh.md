@@ -16,6 +16,10 @@ HRESULT __cdecl ConcatenateMesh(
 
 *vertexDestMap* is an array describing the merged vertices and must be *nVerts* in size: ``newLoc = vertexDestMap[oldLoc]``.
 
+*totalFaces* is the number of faces already in the merged mesh before the call, and is updated to the total number of faces in the merged mesh after the call. Number of indices is equal to ``3 * totalfaces``.
+
+*totalVerts* is the number of vertices already in the merged mesh before the call, and is updated to the total number of vertices in the merged mesh after the call.
+
 # Remarks
 
 Note that **faceDestMap** and **vertexDestMap** are the inverses of the ``faceRemap`` and ``vertexRemap`` parameters used elsewhere in the library. This style of mapping is more natural when merging 'as you go' and the final face and vertex count isn't available until the process is complete. Therefore, to apply this map you cannot use the remap functions (``FinalizeIB``, ``FinalizeVB``, ``ReorderIB``, etc.)

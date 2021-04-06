@@ -1,4 +1,4 @@
-Merges two or more meshes together through simple concatenation.
+Merges two or more meshes together through simple concatenation. Each call to the function adds another mesh.
 
 ```
 HRESULT __cdecl ConcatenateMesh(

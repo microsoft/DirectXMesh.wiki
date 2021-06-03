@@ -4,9 +4,6 @@ In addition to the [[DirectXMesh]] library and [[meshconvert]] tool, this repro 
 
 This is a simple reader for [WaveFront OBJ](https://en.wikipedia.org/wiki/Wavefront_.obj_file) mesh data files used by [[meshconvert]] and [uvatlas](https://github.com/microsoft/UVAtlas/wiki/UVAtlasTool), as well as a few samples.
 
-* This reader returns all vertex/index data as a single object, as it ignores the ``g`` group name elements.
-* The materials file parsing supports a few 'unofficial extensions' for: ``Ke``, ``map_Ks``, ``map_Ke``, ``map_RMA``, ``map_ORM``.
-
 Vertex data is limited to the following structure (``hasNormals`` and ``hasTexcoords`` member variables indicate if the relevant vertex data is valid):
 
 ```
@@ -17,6 +14,8 @@ struct Vertex
     DirectX::XMFLOAT2 textureCoordinate;
 };
 ```
+
+This reader returns all vertex/index data as a single object as it ignores the ``g`` group name elements. All polygons are triangulated.
 
 The ``WaveFrontReader`` supports both 16-bit and 32-bit indices via a C++ template:
 
@@ -34,5 +33,29 @@ HRESULT hr = wfReader.Load(L"cup.obj");
 if (FAILED(hr))
 ```
 
+The ``attributes`` member provides the material index for each triangular face in the. Materials data is returned in this structure. The materials file parsing supports a few 'unofficial extensions': ``Ke``, ``map_Ks``, ``map_Ke``, ``map_RMA``, ``map_ORM``.
+
+
+```
+struct Material
+{
+    DirectX::XMFLOAT3 vAmbient;    // Ka
+    DirectX::XMFLOAT3 vDiffuse;    // Kd
+    DirectX::XMFLOAT3 vSpecular;   // Ks
+    DirectX::XMFLOAT3 vEmissive;   // Ke
+    uint32_t nShininess;           // Ns
+    float fAlpha;                  // d or Tr
+
+    bool bSpecular;                // illum=2
+    bool bEmissive;
+
+    wchar_t strName[MAX_PATH];
+    wchar_t strTexture[MAX_PATH];          // map_Kd
+    wchar_t strNormalTexture[MAX_PATH];    // map_Kn
+    wchar_t strSpecularTexture[MAX_PATH];  // map_Ks
+    wchar_t strEmissiveTexture[MAX_PATH];  // map_Ke
+    wchar_t strRMATexture[MAX_PATH];       // map_RMA or map_ORM
+};
+```
 
 > The original code for the reader was created for the **MeshFromOBJ** legacy DirectX SDK sample [DX9](https://github.com/walbourn/directx-sdk-legacy-samples/tree/main/Direct3D/MeshFromOBJ) / [DX10](https://github.com/walbourn/directx-sdk-legacy-samples/tree/main/Direct3D10/MeshFromOBJ10).

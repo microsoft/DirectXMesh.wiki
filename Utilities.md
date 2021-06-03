@@ -46,8 +46,8 @@ struct Material
     uint32_t nShininess;           // Ns
     float fAlpha;                  // d or Tr
 
-    bool bSpecular;                // illum=2
-    bool bEmissive;
+    bool bSpecular;                // True if illum=2
+    bool bEmissive;                // True if Ke or map_Ke was found
 
     wchar_t strName[MAX_PATH];
     wchar_t strTexture[MAX_PATH];          // map_Kd

@@ -17,7 +17,9 @@ See this [blog post](https://walbourn.github.io/directxmesh/) for an overview
 
 [[DirectXMesh]] library
 
-[[Meshconvert]] utility
+[[Utilities]]
+
+[[Meshconvert]] tool
 
 [[Geometry formats]]
 

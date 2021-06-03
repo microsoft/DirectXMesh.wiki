@@ -33,7 +33,7 @@ HRESULT hr = wfReader.Load(L"cup.obj");
 if (FAILED(hr))
 ```
 
-The ``attributes`` member provides the material index for each triangular face in the. Materials data is returned in this structure. The materials file parsing supports a few 'unofficial extensions': ``Ke``, ``map_Ks``, ``map_Ke``, ``map_RMA``, ``map_ORM``.
+The ``attributes`` member provides the material index for each triangular face in the loaded mesh. Materials data is returned in the following structure. The materials file parsing supports a few 'unofficial extensions': ``Ke``, ``map_Ks``, ``map_Ke``, ``map_RMA``, ``map_ORM``.
 
 
 ```

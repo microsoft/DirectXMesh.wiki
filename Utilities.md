@@ -7,7 +7,7 @@ This is a simple reader for [WaveFront OBJ](https://en.wikipedia.org/wiki/Wavefr
 * This reader returns all vertex/index data as a single object, as it ignores the ``g`` group name elements.
 * The materials file parsing supports a few 'unofficial extensions' for: ``Ke``, ``map_Ks``, ``map_Ke``, ``map_RMA``, ``map_ORM``.
 
-Vertex data is limited to the following structure:
+Vertex data is limited to the following structure (``hasNormals`` and ``hasTexcoords`` member variables indicate if the relevant vertex data is valid):
 
 ```
 struct Vertex

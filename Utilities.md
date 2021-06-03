@@ -2,6 +2,6 @@ In addition to the [[DirectXMesh]] library and [[meshconvert]] tool, this repro 
 
 ## WaveFrontReader.h
 
-This is a simple reader for [WaveFront OBJ](https://en.wikipedia.org/wiki/Wavefront_.obj_file) mesh data files used by [[meshconvert]] and [uvatlas](https://github.com/microsoft/UVAtlas/wiki/UVAtlasTool), as well as a few samples. This reader returns all vertex/index data as a single object, as it ignores the ``g`` group name elements. The materials file parsing supports a few 'well-known extensions' for PBR materials.
+This is a simple reader for [WaveFront OBJ](https://en.wikipedia.org/wiki/Wavefront_.obj_file) mesh data files used by [[meshconvert]] and [uvatlas](https://github.com/microsoft/UVAtlas/wiki/UVAtlasTool), as well as a few samples. This reader returns all vertex/index data as a single object, as it ignores the ``g`` group name elements. The materials file parsing supports a few 'unofficial extensions' for: ``Ke``, ``map_Ks``, ``map_Ke``, ``map_RMA``, ``map_ORM``
 
 > The original code for the reader was created for the **MeshFromOBJ** legacy DirectX SDK sample [DX9](https://github.com/walbourn/directx-sdk-legacy-samples/tree/main/Direct3D/MeshFromOBJ) / [DX10](https://github.com/walbourn/directx-sdk-legacy-samples/tree/main/Direct3D10/MeshFromOBJ10).

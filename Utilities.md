@@ -49,7 +49,7 @@ struct Material
     bool bSpecular;                // True if illum=2
     bool bEmissive;                // True if Ke or map_Ke was found
 
-    wchar_t strName[MAX_PATH];
+    wchar_t strName[MAX_PATH];             // newmtl
     wchar_t strTexture[MAX_PATH];          // map_Kd
     wchar_t strNormalTexture[MAX_PATH];    // map_Kn
     wchar_t strSpecularTexture[MAX_PATH];  // map_Ks

@@ -264,7 +264,7 @@ find_package(directxmesh CONFIG REQUIRED)
 target_link_libraries(foo Microsoft::DirectXMesh)
 ```
 
-The **Utilities** folder with ``WaveFrontReader.h`` is also available in the CMake package as an opt-in component:
+The [[Utilities]] folder with ``WaveFrontReader.h`` et al is also available in the CMake package as an opt-in component:
 
 ```
 find_package(directxmesh CONFIG REQUIRED COMPONENTS library utils)

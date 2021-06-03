@@ -1,4 +1,4 @@
-In addition to the [[DirectXMesh]] library and [[meshconvert]] tool, this repro includes a few miscellaneous utilities for working with meshes.
+In addition to the [[DirectXMesh]] library and [[meshconvert]] tool, this repro includes a few miscellaneous standalone utilities for working with meshes.
 
 ## WaveFrontReader.h
 

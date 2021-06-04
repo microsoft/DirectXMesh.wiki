@@ -1,61 +1,14 @@
-In addition to the [[DirectXMesh]] library and [[meshconvert]] tool, this repro includes a few miscellaneous standalone utilities for working with meshes.
+In addition to the [[DirectXMesh]] library and [[meshconvert]] tool, this repository includes a few miscellaneous standalone utilities for working with meshes. They are located in the **Utilities** folder.
 
-## WaveFrontReader.h
+# FlexibleVertexFormat.h
+
+This header provides helpers for working with Direct3D 9 era [FVF codes](https://docs.microsoft.com/en-us/windows/win32/direct3d9/fixed-function-fvf-codes) and vertex decls. These are often written into older file formats like [[SDKMESH and X Files|Geometry formats]].
+
+See [[FlexibleVertexFormat]] for full documentation on this header.
+
+
+# WaveFrontReader.h
 
 This is a simple reader for [WaveFront OBJ](https://en.wikipedia.org/wiki/Wavefront_.obj_file) mesh data files used by [[meshconvert]] and [uvatlas](https://github.com/microsoft/UVAtlas/wiki/UVAtlasTool), as well as a few samples.
 
-Vertex data is limited to the following structure (``hasNormals`` and ``hasTexcoords`` member variables indicate if the relevant vertex data is valid):
-
-```
-struct Vertex
-{
-    DirectX::XMFLOAT3 position;
-    DirectX::XMFLOAT3 normal;
-    DirectX::XMFLOAT2 textureCoordinate;
-};
-```
-
-This reader returns all vertex/index data as a single object as it ignores the ``g`` group name elements. All polygons are triangulated.
-
-The ``WaveFrontReader`` supports both 16-bit and 32-bit indices via a C++ template:
-
-```
-WaveFrontReader<uint16_t> wfReader;
-
-HRESULT hr = wfReader.Load(L"cup.obj");
-if (FAILED(hr))
-```
-
-```
-WaveFrontReader<uint32_t> wfReader;
-
-HRESULT hr = wfReader.Load(L"cup.obj");
-if (FAILED(hr))
-```
-
-The ``attributes`` member provides the material index for each triangular face in the loaded mesh. Materials data is returned in the following structure. The materials file parsing supports a few 'unofficial extensions': ``Ke``, ``map_Ks``, ``map_Ke``, ``map_RMA``, ``map_ORM``.
-
-
-```
-struct Material
-{
-    DirectX::XMFLOAT3 vAmbient;    // Ka
-    DirectX::XMFLOAT3 vDiffuse;    // Kd
-    DirectX::XMFLOAT3 vSpecular;   // Ks
-    DirectX::XMFLOAT3 vEmissive;   // Ke
-    uint32_t nShininess;           // Ns
-    float fAlpha;                  // d or Tr
-
-    bool bSpecular;                // True if illum=2
-    bool bEmissive;                // True if Ke or map_Ke was found
-
-    wchar_t strName[MAX_PATH];             // newmtl
-    wchar_t strTexture[MAX_PATH];          // map_Kd
-    wchar_t strNormalTexture[MAX_PATH];    // map_Kn
-    wchar_t strSpecularTexture[MAX_PATH];  // map_Ks
-    wchar_t strEmissiveTexture[MAX_PATH];  // map_Ke
-    wchar_t strRMATexture[MAX_PATH];       // map_RMA or map_ORM
-};
-```
-
-> The original code for the reader was created for the **MeshFromOBJ** legacy DirectX SDK sample [DX9](https://github.com/walbourn/directx-sdk-legacy-samples/tree/main/Direct3D/MeshFromOBJ) / [DX10](https://github.com/walbourn/directx-sdk-legacy-samples/tree/main/Direct3D10/MeshFromOBJ10).
+See [[WaveFrontReader]] for more details.

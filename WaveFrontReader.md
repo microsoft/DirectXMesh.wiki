@@ -18,13 +18,13 @@ template<class index_t> class WaveFrontReader;
 
 # Methods
 
-* **Load** Loads the given WaveFront OBJ file into the reader instance. If the parameter *ccw* is true (the default), then the face-winding is flipped. This is useful for dealing with models designed for left/right-handed view, but the rendering is using the opposite.
+* **Load**: Loads the given WaveFront OBJ file into the reader instance. If the parameter *ccw* is true (the default), then the face-winding is flipped. This is useful for dealing with models designed for left/right-handed view, but the rendering is using the opposite.
 
-* **LoadMTL** This loads the ``mtl`` material file associated with the WaveFront OBJ file. This method is invoked if the ``mtllib`` element is found in the OBJ file.
+* **LoadMTL**: This loads the ``mtl`` material file associated with the WaveFront OBJ file. This method is invoked if the ``mtllib`` element is found in the OBJ file.
 
-* **Clear** This clears all data from the instance.
+* **Clear**: This clears all data from the instance.
 
-* **LoadVBO** This loads a ``vbo`` binary file (a [[simple format created for samples|Geometry formats]]) into the instance. This creates a since default material since ``vbo`` contains only an IB (16-bit) and a VB.
+* **LoadVBO**: This loads a ``vbo`` binary file (a [[simple format created for samples|Geometry formats]]) into the instance. This creates a since default material since ``vbo`` contains only an IB (16-bit) and a VB.
 
 # Member variables
 

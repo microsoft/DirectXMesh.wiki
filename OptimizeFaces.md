@@ -55,7 +55,7 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
 
 > There are models where the optimization fails to produce a faster ordering. For this reason, you should evaluate the original and optimized models with [[ComputeVertexCacheMissRate]]. If the new model is worse, use the original.
 
-Note that ``D3DXOptimizeFaces`` generated adjacency internally, but was very low quality as it lacks access to the vertex position. Explicitly generating  with ``GenerateAdjacencyAndPointReps`` and then optimization faces is more accurate and provides more programmer control.
+Note that ``D3DXOptimizeFaces`` generated adjacency internally, but was very low quality as it lacks access to the vertex position. Explicitly generating  with ``GenerateAdjacencyAndPointReps`` and then optimizing faces is more accurate and provides more programmer control.
 
 # Example
 

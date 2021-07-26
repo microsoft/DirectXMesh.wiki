@@ -47,7 +47,7 @@ SDKMESH v2 was introduced for use with the _DirectX Tool Kit_ for [DX11](http://
 
 [DXUT for Direct3D 11](http://go.microsoft.com/fwlink/?LinkId=320437)
 
-[Samples Content Exporter](http://go.microsoft.com/fwlink/?LinkId=226208)
+[Samples Content Exporter](https://aka.ms/dxsdkcontentexporter)
 
 [[Meshconvert]]
 

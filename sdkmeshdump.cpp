@@ -293,7 +293,7 @@ namespace DXUT
 
         // PBR materials
         char    RMATexture[MAX_TEXTURE_NAME];
-        char    AlbetoTexture[MAX_TEXTURE_NAME];
+        char    AlbedoTexture[MAX_TEXTURE_NAME];
         char    NormalTexture[MAX_TEXTURE_NAME];
         char    EmissiveTexture[MAX_TEXTURE_NAME];
 
@@ -916,9 +916,9 @@ namespace
                 if (!fulldump)
                     continue;
 
-                if (*mat.AlbetoTexture)
+                if (*mat.AlbedoTexture)
                 {
-                    wprintf(L"\t\t Albeto: '%hs'\n", mat.AlbetoTexture);
+                    wprintf(L"\t\t Albedo: '%hs'\n", mat.AlbedoTexture);
                 }
 
                 if (*mat.NormalTexture)

@@ -31,6 +31,12 @@ DirectXMesh was formerly hosted on [CodePlex](https://directxmesh.codeplex.com/)
 # Porting from D3DX
 See [this post](https://aka.ms/Kfsdiu) for a complete listing of D3DX equivalents.
 
+# Support
+
+For questions, consider using [Stack Overflow](https://stackoverflow.com/questions/tagged/directxtk)  with the *directxtk* tag, or the [DirectX Discord Server](https://discord.gg/directx) in the *dx12-developers* or *dx9-dx11-developers* channel.
+
+For bug reports and feature requests, please use GitHub [issues](https://github.com/microsoft/DirectXTK12/issues) in this project.
+
 # Credits
 
 The DirectXMesh library is the work of Chuck Walbourn, with contributions from Dr. Hugues Hoppe, Alex Nankervis, James Stanard, Craig Peeper, and the numerous other Microsoft engineers who developed the D3DX utility library over the years.

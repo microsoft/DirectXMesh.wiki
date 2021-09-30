@@ -168,15 +168,15 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 <table>
  <tr>
   <td>DirectXMesh_Desktop_2017</td>
-  <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2017 Community, Professional or higher with the Windows 10 SDK (17763).</td>
+  <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2017 Community, Professional or higher with the Windows 10 SDK (19041).</td>
  </tr>
  <tr>
   <td>DirectXMesh_Desktop_2017_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (17763). <I>This includes DirectX 12 support.</I></td>
+  <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (19041). <I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
   <td>DirectXMesh_Windows10_2017</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (17763). <I>This includes DirectX 12 support.</I></td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (19041). <I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
   <td>DirectXMesh_GDK_2017</td>

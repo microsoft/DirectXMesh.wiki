@@ -146,6 +146,21 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 
 <table>
  <tr>
+  <td>DirectXMesh_Desktop_2022</td>
+  <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2022 Community, Professional or higher with latest installed Windows 10 SDK.</td>
+ </tr>
+ <tr>
+  <td>DirectXMesh_Desktop_2022_Win10</td>
+  <td>Windows desktop applications for Windows 10 building with VS 2022 Community, Professional or higher with the latest installed Windows 10 SDK. <I>This includes DirectX 12 support.</I></td>
+ </tr>
+ <tr>
+  <td>DirectXMesh_Windows10_2022</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2022 with the latest installed Windows 10 SDK. <I>This includes DirectX 12 support.</I</td>
+ </tr>
+</table>
+
+<table>
+ <tr>
   <td>DirectXMesh_Desktop_2019</td>
   <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2019 Community, Professional or higher with latest installed Windows 10 SDK.</td>
  </tr>
@@ -202,7 +217,7 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/en-us/nuget/what-is
 <table>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxmesh_desktop_2017/">directxmesh_desktop_2017</a></td>
-  <td>This NuGet package is configured for Windows desktop C++ applications building with VS 2017 or VS 2019 Community/Professional or higher for Windows 7 Service Pack 1 or later.</td>
+  <td>This NuGet package is configured for Windows desktop C++ applications building with VS 2017, VS 2019, or VS 2022 Community/Professional or higher for Windows 7 Service Pack 1 or later.</td>
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxmesh_desktop_win10/">directxmesh_desktop_win10</a></td>
@@ -210,7 +225,7 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/en-us/nuget/what-is
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxmesh_uwp/">directxmesh_uwp</a></td>
-  <td>This NuGet package is configured for Universal Windows Platform apps for Windows 10 building with VS 2017 or VS 2019 Community/Professional or higher. <I>This includes DirectX 12 support.</I></td>
+  <td>This NuGet package is configured for Universal Windows Platform apps for Windows 10 building with VS 2017, VS 2019, or VS 2022 Community/Professional or higher. <I>This includes DirectX 12 support.</I></td>
  </tr>
 </table>
 

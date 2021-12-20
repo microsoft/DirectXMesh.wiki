@@ -32,7 +32,7 @@ GL Transmission Format 2.0 is an open source 3D asset format that consist of a J
 
 [Khronos](https://www.khronos.org/gltf/)
 
-[GitHub](https://github.com/KhronosGroup/glTF/blob/master/README.md)
+[GitHub](https://github.com/KhronosGroup/glTF/blob/main/README.md)
 
 [Microsoft glTF Tool Kit](https://github.com/Microsoft/glTF-Toolkit)
 

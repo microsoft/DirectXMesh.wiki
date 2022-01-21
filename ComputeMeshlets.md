@@ -39,7 +39,8 @@ HRESULT ComputeMeshlets(
     std::pair<size_t, size_t>* meshletSubsets,
     size_t maxVerts = MESHLET_DEFAULT_MAX_VERTS,
     size_t maxPrims = MESHLET_DEFAULT_MAX_PRIMS);
-HRESULT __cdecl ComputeMeshlets(
+
+HRESULT ComputeMeshlets(
     const uint32_t* indices, size_t nFaces,
     const XMFLOAT3* positions, size_t nVerts,
     const std::pair<size_t, size_t>* subsets, size_t nSubsets,

@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Returns a list of face offsets and counts based on the input attributes id array.
 
 ```cpp

@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Reorders vertices in order of use by the index buffer which optimizes for the vertex shader pre-transform cache.
 
 ```cpp

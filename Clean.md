@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 These functions "clean" a mesh by eliminating common problems (see [[Validate]]) by modifying indices, adjacency, and/or duplicating vertices.
 
 ```cpp

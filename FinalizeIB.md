@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Finishes mesh optimization by updating an index buffer based on a vertex remap.
 
 ```cpp

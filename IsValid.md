@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Returns true if the given Direct3D input layout is valid, or false otherwise.
 
 ```cpp

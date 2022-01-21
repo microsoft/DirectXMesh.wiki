@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Converts a supplied point representatives array to mesh adjacency.
 
 > This operation is included as part of [[GenerateAdjacencyAndPointReps]] where the _pointrep_ data is also generated. These conversion functions are provided for cases where you already have a _pointrep_ and need to convert to adjacency.

@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 These functions provide information about DXGI formats as applied to vertex buffers & index buffers.
 
 ```cpp

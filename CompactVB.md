@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Finishes mesh optimization by reordering vertices and trimming any trailing unused vertices.
 
 ```cpp

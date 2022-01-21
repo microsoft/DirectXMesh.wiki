@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Generates an index buffer suited for use with the Geometry Shader including adjacency information.
 
 ```cpp

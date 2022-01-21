@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Generates the adjacency and/or point representatives for a mesh.
 
 ```cpp

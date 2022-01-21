@@ -1,4 +1,7 @@
- Computes meshlets from mesh subsets for use with DirectX 12 Mesh Shaders.
+|[[DirectXMesh]]|
+|---|
+
+Computes meshlets from mesh subsets for use with DirectX 12 Mesh Shaders.
 
 ```cpp
 HRESULT ComputeMeshlets(

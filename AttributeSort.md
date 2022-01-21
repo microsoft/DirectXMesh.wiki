@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Reorders the faces grouping together all those that use the same attribute id.
 
 > This optimizes draw submission by minimizing state changes and maximizing draw batches.

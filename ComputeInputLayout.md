@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Returns the byte offsets for each element of an input layout and the implied vertex stride from a given Direct3D input layout description.
 
 ```cpp

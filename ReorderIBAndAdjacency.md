@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Reorders a 16-bit or 32-bit index buffer and adjacency based on a face remap array.
 
 ```cpp

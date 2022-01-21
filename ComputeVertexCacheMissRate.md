@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Returns the average cache miss ratio (ACMR) and average triangle vertex resuse (ATVR) for the post-transform vertex cache.
 
 ```cpp

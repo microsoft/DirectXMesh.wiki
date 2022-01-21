@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Generates vertex normals for a mesh.
 
 ```cpp

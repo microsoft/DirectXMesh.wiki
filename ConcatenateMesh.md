@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Merges two or more meshes together through simple concatenation. Each call to the function adds another mesh, returning a set of remap arrays.
 
 ```
@@ -41,7 +44,7 @@ auto faceDestMap = std::make_unique<uint32_t[]>(nFaces);
 auto verteDestMap = std::make_unique<uint32_t[]>(nVerts);
 
 size_t nNewFaces = 0;
-size_t nNewVerts = 0; 
+size_t nNewVerts = 0;
 hr = ConcatenateMesh(nFaces, nVerts, faceDestMap.get(), vertDestMap.get(), nNewFaces, nNewVerts);
 if (FAILED (hr) )
     // Error

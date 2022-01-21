@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Welds together replicated vertices that have equal attributes using a supplied test function.
 
 ```cpp

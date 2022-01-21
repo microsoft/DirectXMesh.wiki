@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Reorders faces to improve post-transform vertex cache reuse using the Hoppe algorithm.
 
 ```cpp

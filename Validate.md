@@ -1,3 +1,6 @@
+|[[DirectXMesh]]|
+|---|
+
 Returns a failure ``HRESULT`` if the mesh description is invalid, and optionally includes diagnostic messages describing the problem(s) encountered. [[Clean]] can fix many of these issues.
 
 ```cpp

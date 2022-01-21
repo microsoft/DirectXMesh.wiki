@@ -13,6 +13,7 @@ HRESULT ComputeMeshlets(
     std::vector<MeshletTriangle>& primitiveIndices,
     size_t maxVerts = MESHLET_DEFAULT_MAX_VERTS,
     size_t maxPrims = MESHLET_DEFAULT_MAX_PRIMS);
+
 HRESULT ComputeMeshlets(
     const uint32_t* indices, size_t nFaces,
     const XMFLOAT3* positions, size_t nVerts,

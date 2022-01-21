@@ -3,8 +3,8 @@
 
 Merges two or more meshes together through simple concatenation. Each call to the function adds another mesh, returning a set of remap arrays.
 
-```
-HRESULT __cdecl ConcatenateMesh(
+```cpp
+HRESULT ConcatenateMesh(
     size_t nFaces,
     size_t nVerts,
     uint32_t* faceDestMap,

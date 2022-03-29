@@ -178,7 +178,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
 </table>
 
-> For VS 2019, use of the latest update is recommended.
+> For VS 2019, use of the 16.4 update or later is required.
 
 <table>
  <tr>
@@ -203,7 +203,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
 </table>
 
-> For VS 2017, use of the [15.9 update](https://walbourn.github.io/vs-2017-15-9-update/) is recommended.
+> For VS 2017, use of the [15.9 update](https://walbourn.github.io/vs-2017-15-9-update/) is required.
 
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the _DirectXMesh_ project name and click OK. For a Universal Windows Platform (UWP) app or Xbox One solution, you need to set _Reference Assembly Output_ to false since DirectXMesh is a static C++ library and not a WinRT component.
 
@@ -287,6 +287,15 @@ find_package(directxmesh CONFIG REQUIRED COMPONENTS library utils)
 target_link_libraries(foo Microsoft::DirectXMesh Microsoft::DirectXMesh::Utilities)
 ```
 
-If using *vcpkg C++ Package Manager*, then you add the ``CMAKE_TOOLCHAIN_FILE`` path to ``vcpkg\scripts\buildsystems\vcpkg.cmake``. If not using *vcpkg*, you need to provide a per-configuration path to the installed location in the ``directxmesh_DIR`` variable. Otherwise the ``find_package`` will fail.
+If using ``CMakePresets.json`` set the environment variable ``VCPKG_ROOT`` and add:
 
-![vcpkg toolchain setting](https://github.com/Microsoft/DirectXTK/wiki/images/cmakevcpkg.png)
+```
+"cacheVariables": {
+  CMAKE_TOOLCHAIN_FILE": {
+    value": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+    "type": "FILEPATH"
+  }
+},
+```
+
+If not using **vcpkg**, you have to provide a per-configuration path to the individual installed package in the ``directxmesh_DIR`` variable. Otherwise the ``find_package`` will fail.

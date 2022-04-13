@@ -257,6 +257,10 @@ vcpkg install directxmesh:x64-uwp
 
 > ``arm``, ``arm64``, ``x86``, ``x64``, ``windows``, ``windows-static``, ``windows-static-md``, and ``uwp`` triplets are supported.
 
+The **vcpkg** port supports one optional feature. The default is to build without *DirectX 12* support.
+
+* ``dx12``: Adds DirectX 12 API support functions for Windows 10/Windows 11.
+
 For [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), use:
 
 ```

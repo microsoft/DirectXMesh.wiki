@@ -178,28 +178,12 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
 </table>
 
-> For VS 2019, use of the 16.4 update or later is required.
+> For VS 2019, use of the 16.7 update or later is required.
 
 <table>
  <tr>
-  <td>DirectXMesh_Desktop_2017</td>
-  <td>Windows desktop applications for Windows 7 Service Pack 1 or later building with VS 2017 Community, Professional or higher with the Windows 10 SDK (19041).</td>
- </tr>
- <tr>
-  <td>DirectXMesh_Desktop_2017_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (19041). <I>This includes DirectX 12 support.</I></td>
- </tr>
- <tr>
-  <td>DirectXMesh_Windows10_2017</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (19041). <I>This includes DirectX 12 support.</I></td>
- </tr>
- <tr>
-  <td>DirectXMesh_GDK_2017</td>
-  <td>Windows 10 and Xbox games building with VS 2017 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
- </tr>
- <tr>
   <td>DirectXMesh_XboxOneXDK_2017</td>
-  <td>Xbox One games building with VS 2017 using the Xbox One XDK (<I>June 2017 QFE 4 or later recommended</I>).</td>
+  <td>Xbox One games building with VS 2017 using the Xbox One XDK (<I>April 2018 XDK or later</I>).</td>
  </tr>
 </table>
 

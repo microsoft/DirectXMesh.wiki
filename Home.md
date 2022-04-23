@@ -8,6 +8,7 @@ http://go.microsoft.com/fwlink/?LinkID=324981
 
 ![Azure DevOps Win32](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1142?label=BUILD%20%28WIN32%29&style=for-the-badge)
 ![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1851?label=BUILD%20%28VS%202022%29&style=for-the-badge)
+![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1996?label=BUILD%20%28GDK%29&style=for-the-badge)
 
 ![Azure DevOps WSL](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1661?label=BUILD%20%28WSL%29&style=for-the-badge)
 ![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1660?label=BUILD%20%28CMake%29&style=for-the-badge)

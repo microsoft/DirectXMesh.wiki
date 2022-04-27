@@ -1,7 +1,7 @@
 |[[Utilities]]|
 |---|
 
-This contains helper functions for working with Direct3D 9 legacy [FVF codes](https://docs.microsoft.com/en-us/windows/win32/direct3d9/fixed-function-fvf-codes) and Direct3D 9 vertex decls. This is useful for tools parsing through older resources, X files, etc.
+This contains helper functions for working with Direct3D 9 legacy [FVF codes](https://docs.microsoft.com/windows/win32/direct3d9/fixed-function-fvf-codes) and Direct3D 9 vertex decls. This is useful for tools parsing through older resources, X files, etc.
 
 # Header
 

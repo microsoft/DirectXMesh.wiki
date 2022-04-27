@@ -86,4 +86,4 @@ The ``GetElement12`` method can be used to obtain the original Direct3D 12 input
 
 # Further reading
 
-[Semantics](https://docs.microsoft.com/en-us/windows/desktop/direct3dhlsl/dx-graphics-hlsl-semantics)
+[Semantics](https://docs.microsoft.com/windows/win32/direct3dhlsl/dx-graphics-hlsl-semantics)

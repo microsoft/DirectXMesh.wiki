@@ -16,7 +16,7 @@ CMO is supported as a runtime format for DirectXTK's Model class.
 
 [Visual Studio Starter Kit](http://aka.ms/vs3dkitwin)
 
-[Visual Studio content pipeline](https://docs.microsoft.com/en-us/visualstudio/designers/working-with-3-d-assets-for-games-and-apps)
+[Visual Studio content pipeline](https://docs.microsoft.com/visualstudio/designers/working-with-3-d-assets-for-games-and-apps)
 
 [DirectX Tool Kit](http://go.microsoft.com/fwlink/?LinkId=248929)
 
@@ -75,7 +75,7 @@ Alias Wavefront OBJ is a text-based geometry format. It's simple format makes it
 
 The Visual Studio content pipeline supports this as a source format for creating CMO files.
 
-[Wikipedia article](http://en.wikipedia.org/wiki/Wavefront_.obj_file)
+[Wikipedia article](http://wikipedia.org/wiki/Wavefront_.obj_file)
 
 ## Example Code
 See the _Utilities_ folder in the distribution.
@@ -87,4 +87,4 @@ The XFile APIs are only supported by the legacy DirectX SDK in the D3DX9 DLL.
 
 The binary version of X files were intended as a runtime format, but the text version of X files have become a source file used by various community model libraries, and is supported by various freeware tools.
 
-See [Microsoft docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d9/dx9-graphics-reference-x-file-format)
+See [Microsoft docs](https://docs.microsoft.com/windows/win32/direct3d9/dx9-graphics-reference-x-file-format)

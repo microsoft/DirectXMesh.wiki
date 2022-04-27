@@ -11,7 +11,7 @@
 [ACMR and ATVR](http://www.realtimerendering.com/blog/acmr-and-atvr/)
 
 # Mesh stripification
-[Triangle strip](http://en.wikipedia.org/wiki/Triangle_strip)
+[Triangle strip](http://wikipedia.org/wiki/Triangle_strip)
 
 [NvTriStrip library](http://www.nvidia.com/object/nvtristrip_library.html)
 

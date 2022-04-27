@@ -196,7 +196,7 @@ In your application's project settings, on the "C++ / General" page set Configur
 See the [Visual C++ Team Blog](https://devblogs.microsoft.com/cppblog/flexible-project-to-project-references/)
 
 ## Using NuGet package manager
-Alternatively you can use [NuGet](https://docs.microsoft.com/en-us/nuget/what-is-nuget) to install one of the DirectXMesh packages. Use *Project / Manage NuGet Packages...* then select "Online" and search for "DirectXMesh".
+Alternatively you can use [NuGet](https://docs.microsoft.com/nuget/what-is-nuget) to install one of the DirectXMesh packages. Use *Project / Manage NuGet Packages...* then select "Online" and search for "DirectXMesh".
 
 <table>
  <tr>
@@ -245,7 +245,7 @@ The **vcpkg** port supports one optional feature. The default is to build withou
 
 * ``dx12``: Adds DirectX 12 API support functions for Windows 10/Windows 11.
 
-For [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10), use:
+For [Windows Subsystem for Linux](https://docs.microsoft.com/windows/wsl/install-win10), use:
 
 ```
 ./vcpkg install directxmesh:x64-linux

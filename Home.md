@@ -12,6 +12,8 @@ http://go.microsoft.com/fwlink/?LinkID=324981
 
 ![Azure DevOps WSL](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1661?label=BUILD%20%28WSL%29&style=for-the-badge)
 ![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1660?label=BUILD%20%28CMake%29&style=for-the-badge)
+![Azure DevOps MinGW](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2007?label=BUILD%20%28MinGW%29&style=for-the-badge)
+
 ![Azure DevOps test suite build](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1153?label=BUILD%20%28TEST%20SUITE%29&style=for-the-badge)
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXMesh/wiki/X_jpg.jpg) **DirectXMesh**, a shared source library for performing various geometry content processing operations including generating normals and tangent frames, triangle adjacency computations, vertex cache optimization, and meshlet generation.

@@ -6,19 +6,20 @@ http://go.microsoft.com/fwlink/?LinkID=324981
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXMesh?style=for-the-badge) ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXMesh?style=for-the-badge)
 
-![Azure DevOps VS 2019](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1142?label=BUILD%20%28VS%202019%29&style=for-the-badge)
-![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1851?label=BUILD%20%28VS%202022%29&style=for-the-badge)
-![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1996?label=BUILD%20%28GDK%29&style=for-the-badge)
+![Azure DevOps VS 2019](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2188?label=BUILD%20%28VS%202019%29&style=for-the-badge)
+![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2189?label=BUILD%20%28VS%202022%29&style=for-the-badge)
+![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2190?label=BUILD%20%28GDK%29&style=for-the-badge)
+![Azure DevOps WSL](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2195?label=BUILD%20%28WSL%20GCC%2011%29&style=for-the-badge)
 
-![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1660?label=BUILD%20%28CMake%29&style=for-the-badge)
-![Azure DevOps CMake Latest](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2055?label=BUILD%20%28CMake%20VS%202022%29&style=for-the-badge)
+![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2192?label=BUILD%20%28CMake%29&style=for-the-badge)
+![Azure DevOps CMake Latest](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2193?label=BUILD%20%28CMake%20VS%202022%29&style=for-the-badge)
 
-![Azure DevOps WSL](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1661?label=BUILD%20%28WSL%20GCC%209%29&style=for-the-badge)
-![Azure DevOps WSL](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2136?label=BUILD%20%28WSL%20GCC%2011%29&style=for-the-badge)
-![Azure DevOps MinGW](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2007?label=BUILD%20%28MinGW%29&style=for-the-badge)
+![Azure DevOps WSL](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2194?label=BUILD%20%28WSL%20GCC%209%29&style=for-the-badge)
+![Azure DevOps WSL](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2195?label=BUILD%20%28WSL%20GCC%2011%29&style=for-the-badge)
+![Azure DevOps MinGW](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2196?label=BUILD%20%28MinGW%29&style=for-the-badge)
 
-![Azure DevOps test suite build](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/1153?label=BUILD%20%28TEST%20SUITE%29&style=for-the-badge)
-![Azure DevOps test suite build VS 2022](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2009?label=BUILD%20%28TEST%20SUITE%20VS%202022%29&style=for-the-badge)
+![Azure DevOps test suite build](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2197?label=BUILD%20%28TEST%20SUITE%29&style=for-the-badge)
+![Azure DevOps test suite build VS 2022](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2198?label=BUILD%20%28TEST%20SUITE%20VS%202022%29&style=for-the-badge)
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXMesh/wiki/X_jpg.jpg) **DirectXMesh**, a shared source library for performing various geometry content processing operations including generating normals and tangent frames, triangle adjacency computations, vertex cache optimization, and meshlet generation.
 

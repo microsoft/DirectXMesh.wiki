@@ -180,15 +180,6 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 
 > For VS 2019, use of the [16.11](https://walbourn.github.io/vs-2019-update-11/) is required as all previous versions are no longer supported.
 
-<table>
- <tr>
-  <td>DirectXMesh_XboxOneXDK_2017</td>
-  <td>Xbox One games building with VS 2017 using the Xbox One XDK (<I>April 2018 XDK or later</I>).</td>
- </tr>
-</table>
-
-> For VS 2017, use of the [15.9 update](https://walbourn.github.io/vs-2017-15-9-update/) is required.
-
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the _DirectXMesh_ project name and click OK. For a Universal Windows Platform (UWP) app or Xbox One solution, you need to set _Reference Assembly Output_ to false since DirectXMesh is a static C++ library and not a WinRT component.
 
 In your application's project settings, on the "C++ / General" page set Configuration to "All Configurations", set Platform to "All Platforms", and then add the relative path to `DirectXMesh;`--assuming you have the DirectXMesh folder in the same directory as your ``sln`` file, it should be `$(SolutionDir$)\DirectXMesh;`--to the _Additional Include Directories_ properties. Click Apply.
@@ -242,8 +233,10 @@ vcpkg install directxmesh:x64-uwp
 
 > ``arm``, ``arm64``, ``x86``, ``x64``, ``windows``, ``windows-static``, ``windows-static-md``, and ``uwp`` triplets are supported.
 
-The **vcpkg** port supports one optional feature. The default is to build without *DirectX 12* support.
+The **vcpkg** port supports three optional features. The default is to build without *DirectX 12* support except for UWP which always includes it.
 
+* ``tools``: Installs meshconvert.exe command-line tool
+* ``spectre``: Builds the library with Spectre-mitigation enabled
 * ``dx12``: Adds DirectX 12 API support functions for Windows 10/Windows 11.
 
 For [Windows Subsystem for Linux](https://docs.microsoft.com/windows/wsl/install-win10), use:

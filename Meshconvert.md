@@ -8,14 +8,7 @@ _The original tool imported from legacy X files. This version imports from WaveF
 ``Meshconvert.exe`` uses the following command syntax:
 
 ```
-meshconvert [-r]
-    [-n | -na | -ne] [-t | -tb] [-cw] [-op | -oplru] [-c] [-ta | -ga]
-    [-sdkmesh | -sdkmesh2 | -cmo | -vbo | -wf] [-nodds]
-    [-flip] [-flipu] [-flipv] [-flipz]
-    [-o <filename>] [-l] [-y]
-    [-ib32] [-fn <format>] [-fuv <format>] [-fc <format>]
-    [-nologo] [-flist <filename>]
-    <file-name(s)>
+meshconvert [options] <file-name(s)>
 ```
 
 The file-name parameter indicates the file(s) to convert.
@@ -23,7 +16,21 @@ The file-name parameter indicates the file(s) to convert.
 > The command-line parsing uses Windows-style `-` or `/` for options. It also has some POSIX-like behavior: it supports ``--version`` and ``--help`` command-line options, and the use of ``--`` disables further options parsing to support filenames that begin with `-` or `/` characters.
 
 # Optional Switches Description
+
+## File options
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
+
+**-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
+
+**-o _filename_**: specifies output filename which is otherwise generated from the input file name. Use of this switch supports only one input file.
+
+**-l**: Forces the output path & filename to all lower-case. *Windows file system is case-insensitive by default, but some programs like git are case-sensitive*.
+
+**-y**: overwrite existing output file if any. By default, the tool will abort if the output file already exists.
+
+
+
+## Normal/Tangent options
 
 **-n**: generate normals weighted by angle  
 **-na**: generate normals weighted by area  
@@ -32,7 +39,34 @@ The file-name parameter indicates the file(s) to convert.
 **-t**: generate tangents.   
 **-tb**: generate tangents and bi-tangents (aka bi-normals).
 
+**-fn _format_**: Sets the format for writing vertex normals/tangents/bi-normals for ``SDKMESH`` output: ``float3`` (the default), ``float16_4``, or ``r11g11b10`` (x2 biased). This switch is not supported by ``CMO`` or ``VBO``.
+
 **-cw**: faces are clockwise (defaults to counter-clockwise) for generating normal
+
+
+## Face-winding options
+
+**-flip**: reverses the winding of faces   
+
+
+## Texture coordinate options
+
+**-flipu**: inverts the u texture coordinate  
+**-flipv**: inverts the v texture coordinate (Direct3D vs. OpenGL image orientation)  
+
+
+## Vertex/index options
+
+**-flipz**: negates the z component (RH vs. LH view systems)
+
+**-ib32**: Forces the use of 32-bit indices for ``SDKMESH`` output. By default it will attempt to write 16-bit indices if possible. This switch is not supported by ``CMO`` or ``VBO``.
+
+**-fuv _format_**: Sets the format for writing vertex texture coordinates for ``SDKMESH`` output: ``float2`` (the default) or ``float16_2``. This switch is not supported by ``CMO`` or ``VBO``.
+
+**-fc _format_**: Sets the format for writing vertex color for ``SDKMESH`` output: ``bgra`` (the default), ``rgba``, ``float4``, ``float16_4``, ``rgba_10`` or ``r11g11b10``. This switch is not supported by ``CMO`` or ``VBO``.
+
+
+## Optimization options
 
 **-op**: vertex cache optimize the mesh (implies -c) using the Hoppe algorithm.   
 **-oplru**: vertex cache optimize the mesh (implies -c) using the Forsyth algorithm.
@@ -42,6 +76,9 @@ The file-name parameter indicates the file(s) to convert.
 **-ta**: when generating adjacency use topological adjacency (the default)   
 **-ga**: when generating adjacency use geometric adjacency (uses epsilon of 1e-5f)
 
+
+## Output format options
+
 **-sdkmesh**: output an ``SDKMESH`` file (the default)   
 **-sdkmesh2**: output an ``SDKMESH`` file with PBR materials   
 **-cmo**: output a Visual Studio ``CMO`` file (requires normals, tangents and texture coordinates)   
@@ -50,28 +87,10 @@ The file-name parameter indicates the file(s) to convert.
 
 **-nodds**: prevents extension renaming in exported materials. By default, texture filenames are converted from an existing image extension to .dds assuming they are going to be processed by 'texconv'. This flag prevents the renaming and leaves the original extension.
 
-**-flip**: reverses the winding of faces   
-**-flipu**: inverts the u texture coordinate  
-**-flipv**: inverts the v texture coordinate (Direct3D vs. OpenGL image orientation)  
-**-flipz**: negates the z component (RH vs. LH view systems)
 
-**-o _filename_**: specifies output filename which is otherwise generated from the input file name. Use of this switch supports only one input file.
-
-**-l**: Forces the output path & filename to all lower-case. *Windows file system is case-insensitive by default, but some programs like git are case-sensitive*.
-
-**-y**: overwrite existing output file if any. By default, the tool will abort if the output file already exists.
-
-**-ib32**: Forces the use of 32-bit indices for ``SDKMESH`` output. By default it will attempt to write 16-bit indices if possible. This switch is not supported by ``CMO`` or ``VBO``.
-
-**-fn _format_**: Sets the format for writing vertex normals/tangents/bi-normals for ``SDKMESH`` output: ``float3`` (the default), ``float16_4``, or ``r11g11b10`` (x2 biased). This switch is not supported by ``CMO`` or ``VBO``.
-
-**-fuv _format_**: Sets the format for writing vertex texture coordinates for ``SDKMESH`` output: ``float2`` (the default) or ``float16_2``. This switch is not supported by ``CMO`` or ``VBO``.
-
-**-fc _format_**: Sets the format for writing vertex color for ``SDKMESH`` output: ``bgra`` (the default), ``rgba``, ``float4``, ``float16_4``, ``rgba_10`` or ``r11g11b10``. This switch is not supported by ``CMO`` or ``VBO``.
+## Miscellaneous options
 
 **-nologo**: suppress copyright message.
-
-**-flist _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
 
 # Example
 

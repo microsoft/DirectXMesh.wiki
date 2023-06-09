@@ -20,7 +20,7 @@ meshconvert [-r]
 
 The file-name parameter indicates the file(s) to convert.
 
-The optional command-line switches are described in the following table.
+> The command-line parsing uses Windows-style `-` or `/` for options. It also has some POSIX-like behavior: it supports ``--version`` and ``--help`` command-line options, and the use of ``--`` disables further options parsing to support filenames that begin with `-` or `/` characters.
 
 # Optional Switches Description
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.

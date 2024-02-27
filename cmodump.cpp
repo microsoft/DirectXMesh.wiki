@@ -357,11 +357,10 @@ namespace
 //---------------------------------------------------------------------------------
 #define EOFCHECK if ( dataSize < usedSize ) { wprintf( L"ERROR: End of file\n" ); return -1; }
 
-int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
+int wmain(int argc, wchar_t* argv[])
 {
     using namespace VSD3DStarter;
 
-    UNREFERENCED_PARAMETER(envp);
     if (argc != 2 && argc != 3)
     {
         wprintf(L"Usage: %s <filename.cmo> [-full]\n", argv[0]);

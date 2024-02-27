@@ -1044,9 +1044,8 @@ namespace
 }
 
 //---------------------------------------------------------------------------------
-int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
+int wmain(int argc, wchar_t* argv[])
 {
-    UNREFERENCED_PARAMETER(envp);
     if (argc != 2 && argc != 3)
     {
         wprintf(L"Usage: %ls <filename.sdkmesh> | <filename.sdkmesh_anim> [-full]\n", argv[0]);

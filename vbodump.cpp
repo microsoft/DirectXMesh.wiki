@@ -187,11 +187,10 @@ namespace
 }
 
 //---------------------------------------------------------------------------------
-int wmain(int argc, wchar_t* argv[], wchar_t* envp[])
+int wmain(int argc, wchar_t* argv[])
 {
     using namespace VBO;
 
-    UNREFERENCED_PARAMETER(envp);
     if (argc != 2 && argc != 3)
     {
         wprintf(L"Usage: %s <filename.vbo> [-full]\n", argv[0]);

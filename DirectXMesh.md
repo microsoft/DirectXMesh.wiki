@@ -251,6 +251,18 @@ For [Windows Subsystem for Linux](https://docs.microsoft.com/windows/wsl/install
 
 > Non-Win32 support requires a C++17 conformant compiler & library. GNUC 9 will work; GNUC 11.3 or later is recommended.
 
+For Xbox Series X|S with the *Microsoft GDK with Xbox Extensions* installed:
+
+```
+./vcpkg install directxmesh:x64-xbox-scarlett
+```
+
+For Xbox One with the *Microsoft GDK with Xbox Extensions* installed:
+
+```
+./vcpkg install directxmesh:x64-xbox-xboxone
+```
+
 ## CMake
 
 You can reference the *DirectXMesh* CMake package using:

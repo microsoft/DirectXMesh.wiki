@@ -169,10 +169,6 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
   <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the latest installed Windows 10 SDK. <I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
-  <td>DirectXMesh_Windows10_2019</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2019 with the latest installed Windows 10 SDK. <I>This includes DirectX 12 support.</I</td>
- </tr>
- <tr>
   <td>DirectXMesh_GDK_2019</td>
   <td>Windows 10 and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>

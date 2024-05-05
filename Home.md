@@ -9,7 +9,6 @@ http://go.microsoft.com/fwlink/?LinkID=324981
 ![Azure DevOps VS 2019](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2188?label=BUILD%20%28VS%202019%29&style=for-the-badge)
 ![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2189?label=BUILD%20%28VS%202022%29&style=for-the-badge)
 ![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2190?label=BUILD%20%28GDK%29&style=for-the-badge)
-![Azure DevOps WSL](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2195?label=BUILD%20%28WSL%20GCC%2011%29&style=for-the-badge)
 
 ![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2192?label=BUILD%20%28CMake%29&style=for-the-badge)
 ![Azure DevOps CMake Latest](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2193?label=BUILD%20%28CMake%20VS%202022%29&style=for-the-badge)

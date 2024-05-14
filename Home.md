@@ -1,5 +1,7 @@
 http://go.microsoft.com/fwlink/?LinkID=324981
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/8938/badge)](https://www.bestpractices.dev/projects/8938)
+
 [![GitHub All Releases](https://img.shields.io/github/downloads/Microsoft/DirectXMesh/total?style=for-the-badge) ![GitHub Release Date](https://img.shields.io/github/release-date/Microsoft/DirectXMesh?style=for-the-badge)](https://github.com/microsoft/DirectXMesh/releases/latest)
 
 [![Nuget UWP](https://img.shields.io/nuget/dt/directxmesh_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxmesh_uwp/) [![Nuget Win32](https://img.shields.io/nuget/dt/directxmesh_desktop_2019?label=NuGet%20%28Win32%29&style=for-the-badge)](https://www.nuget.org/packages/directxmesh_desktop_2019/) [![Nuget Win10](https://img.shields.io/nuget/dt/directxmesh_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxmesh_desktop_win10/) [![Nuget VS 2017](https://img.shields.io/nuget/dt/directxmesh_desktop_2017?label=NuGet%20%28VS%202017%29&style=for-the-badge)](https://www.nuget.org/packages/directxmesh_desktop_2017/)

@@ -289,3 +289,7 @@ If using ``CMakePresets.json`` set the environment variable ``VCPKG_ROOT`` and a
 ```
 
 If not using **vcpkg**, you have to provide a per-configuration path to the individual installed package in the ``directxmesh_DIR`` variable. Otherwise the ``find_package`` will fail.
+
+# Additional Information
+
+[Implementation](https://github.com/microsoft/DirectXTK/wiki/Implementation)

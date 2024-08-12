@@ -14,11 +14,11 @@ Compiled Mesh Object (CMO) is a simple runtime format that is supported by the V
 
 CMO is supported as a runtime format for DirectXTK's Model class.
 
-[Visual Studio Starter Kit](http://aka.ms/vs3dkitwin)
+[Visual Studio Starter Kit](http://aka.ms/vs3dkitwin) ([VSD3DStarter.h](https://github.com/microsoftarchive/msdn-code-gallery-community-s-z/blob/master/Visual%20Studio%203D%20Starter%20Kit%20(Windows%208.1)/%5BC%2B%2B%5D-Visual%20Studio%203D%20Starter%20Kit%20(Windows%208.1)/C%2B%2B/VSD3DStarter.h))
 
 [Visual Studio content pipeline](https://docs.microsoft.com/visualstudio/designers/working-with-3-d-assets-for-games-and-apps)
 
-[DirectX Tool Kit](http://go.microsoft.com/fwlink/?LinkId=248929)
+[DirectX Tool Kit](http://go.microsoft.com/fwlink/?LinkId=248929) ([ModelLoadCMO.cpp](https://github.com/microsoft/DirectXTK/blob/main/Src/ModelLoadCMO.cpp))
 
 [[Meshconvert]]
 

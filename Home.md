@@ -57,6 +57,14 @@ For questions, consider using [Stack Overflow](https://stackoverflow.com/questio
 
 For bug reports and feature requests, please use GitHub [issues](https://github.com/microsoft/DirectXTK12/issues) for this project.
 
+# Security
+
+The DirectXMesh library functions are invoked by client code. While effort is made to validate parameters and arguments in code, the client code is responsible for validating any relevant user-input.
+
+This project is subject to Microsoft's Open Source [Security Policy](https://github.com/microsoft/DirectXMesh/blob/main/SECURITY.md).
+
+For a list of known vulnerabilities, see [GitHub](https://github.com/microsoft/DirectXMesh/security/advisories).
+
 # Contributing
 
 This project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit https://cla.opensource.microsoft.com.

@@ -151,11 +151,11 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXMesh_Desktop_2022_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2022 Community, Professional or higher with the latest installed Windows 10 SDK. <I>This includes DirectX 12 support.</I></td>
+  <td>Windows desktop applications for Windows 10 / Windows 11 building with VS 2022 Community, Professional or higher with the latest installed Windows 10 SDK. <I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
   <td>DirectXMesh_Windows10_2022</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2022 with the latest installed Windows 10 SDK. <I>This includes DirectX 12 support.</I</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2022 with the latest installed Windows SDK. <I>This includes DirectX 12 support.</I</td>
  </tr>
 </table>
 
@@ -166,7 +166,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXMesh_Desktop_2019_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the latest installed Windows 10 SDK. <I>This includes DirectX 12 support.</I></td>
+  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the latest installed Windows SDK. <I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
   <td>DirectXMesh_GDK_2019</td>
@@ -192,11 +192,11 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/nuget/what-is-nuget
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxmesh_desktop_win10/">directxmesh_desktop_win10</a></td>
-  <td>This NuGet package is configured for Windows desktop C++ applications building with VS 2019 or VS 2022 Community/Professional or higher for Windows 10. <I>This includes DirectX 12 support.</I></td>
+  <td>This NuGet package is configured for Windows desktop C++ applications building with VS 2022 Community/Professional or higher for Windows 10 / Windows 11. <I>This includes DirectX 12 support and ARM64 binaries.</I></td>
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxmesh_uwp/">directxmesh_uwp</a></td>
-  <td>This NuGet package is configured for Universal Windows Platform apps for Windows 10 building with VS 2019 or VS 2022 Community/Professional or higher. <I>This includes DirectX 12 support.</I></td>
+  <td>This NuGet package is configured for Universal Windows Platform apps for Windows 10 / Windows 11 building with VS 2022 Community/Professional or higher. <I>This includes DirectX 12 support and ARM64 binaries.</I></td>
  </tr>
 </table>
 

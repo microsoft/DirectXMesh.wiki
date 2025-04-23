@@ -25,7 +25,7 @@ http://go.microsoft.com/fwlink/?LinkID=324981
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXMesh/wiki/X_jpg.jpg) **DirectXMesh**, a shared source library for performing various geometry content processing operations including generating normals and tangent frames, triangle adjacency computations, vertex cache optimization, and meshlet generation.
 
-See this [blog post](https://walbourn.github.io/directxmesh/) for an overview
+See this [blog post](https://walbourn.github.io/directxmesh/) for an overview. For some recent changes, see [this blog post](https://walbourn.github.io/github-project-updates-2025/).
 
 [[DirectXMesh]] library
 

@@ -147,11 +147,11 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 <table>
  <tr>
   <td>DirectXMesh_Desktop_2022</td>
-  <td>Windows desktop applications for Windows 8.1 or later building with VS 2022 Community, Professional or higher with latest installed Windows 10 SDK.</td>
+  <td>Windows desktop applications for Windows 8.1 or later building with VS 2022 Community, Professional or higher with latest installed Windows SDK.</td>
  </tr>
  <tr>
   <td>DirectXMesh_Desktop_2022_Win10</td>
-  <td>Windows desktop applications for Windows 10 / Windows 11 building with VS 2022 Community, Professional or higher with the latest installed Windows 10 SDK. <I>This includes DirectX 12 support.</I></td>
+  <td>Windows desktop applications for Windows 10 / Windows 11 building with VS 2022 Community, Professional or higher with the latest installed Windows SDK. <I>This includes DirectX 12 support.</I></td>
  </tr>
  <tr>
   <td>DirectXMesh_Windows10_2022</td>
@@ -170,7 +170,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXMesh_GDK_2019</td>
-  <td>Windows 10 and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>Windows 10, Windows 11, and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
 </table>
 
@@ -258,6 +258,8 @@ For Xbox One with the *Microsoft GDK with Xbox Extensions* installed:
 ```
 ./vcpkg install directxmesh:x64-xbox-xboxone
 ```
+
+> If using vcpkg+MSBuild integration and the DLL versions of the libraries (i.e. not the *-static* triplets), you will need to manually define the preprocessor symbol `DIRECTX_MESH_IMPORT` or you will get link errors. This is automatically set for CMake integration when using CMake targets.
 
 ## CMake
 

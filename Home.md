@@ -65,6 +65,12 @@ This project is subject to Microsoft's Open Source [Security Policy](https://git
 
 For a list of known vulnerabilities, see [GitHub](https://github.com/microsoft/DirectXMesh/security/advisories).
 
+A [minisign](https://jedisct1.github.io/minisign/) signature file is attached to the GitHub release. To verify the signature, use:
+
+```
+minisign -Vm DirectXMesh-???.zip -P RWTzwEYN1MsFqkM7jZSD40qno+B4scRpbEYkiAvP6fpEE1D+r/IA9Dqc
+```
+
 # Contributing
 
 This project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit https://cla.opensource.microsoft.com.
@@ -92,4 +98,5 @@ Thanks to Matt Hurliman for his contribution of the meshlet generation functions
 Thanks to Adrian Stone (Game Angst) for the public domain implementation of Tom Forsyth's linear-speed vertex cache optimization, and thanks to Tom Forsyth for his contribution.
 
 Thanks to Andrew Farrier and Scott Matloff for their on-going help with code reviews.
+
 

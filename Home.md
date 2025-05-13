@@ -71,6 +71,8 @@ A [minisign](https://jedisct1.github.io/minisign/) signature file is attached to
 minisign -Vm DirectXMesh-???.zip -P RWTzwEYN1MsFqkM7jZSD40qno+B4scRpbEYkiAvP6fpEE1D+r/IA9Dqc
 ```
 
+The pre-built binaries attached to the release are Authenticode signed.
+
 # Contributing
 
 This project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit https://cla.opensource.microsoft.com.

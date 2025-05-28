@@ -48,3 +48,9 @@ end
 # "Hello, World"
 
 **TODO**
+
+# Further reading
+
+[[DirectXMesh]] provides details on how to build and link the library
+
+See [[meshconvert]] for more details on the command-line tool.

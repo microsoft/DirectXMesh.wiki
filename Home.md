@@ -27,6 +27,8 @@ http://go.microsoft.com/fwlink/?LinkID=324981
 
 See this [blog post](https://walbourn.github.io/directxmesh/) for an overview. For some recent changes, see [this blog post](https://walbourn.github.io/github-project-updates-2025/).
 
+[[Getting Started]]
+
 [[DirectXMesh]] library
 
 [[Utilities]]

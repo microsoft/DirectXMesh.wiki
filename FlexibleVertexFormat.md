@@ -33,6 +33,24 @@ The functions in this header are in the **FVF** C++ namespace.
 
 > There are two overloads for Direct3D 9 vertex decls. The ``uint32_t ComputeFVF(const D3DVERTEXELEMENT9* pDecl, size_t maxDeclLength);`` version is the more secure function since it's explictily bounded by a parameter.
 
+# Exceptions
+
+The majority of these functions are marked `noexcept` and return 0 on failure.
+
+The `CreateInputLayoutFromFVF` function makes use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
+
+# Remarks
+
+The functionality for these functions is similar to the legacy D3DX9 functions for working with FVF codes. These versions perform more bounds-checking and validation. In addition, these functions support the 4-float ``D3DFVF_XYZW`` FVF code which was not handled by the D3DX9 functions (it was added for use only for the programmable pipeline, and FVF codes were primarily associated with the fixed-function pipeline).
+
+* More than 8 texture coordinates are considered invalid FVF codes.
+
+* Use of 5 betas (``D3DFVF_XYZB5``) without ``D3DFVF_LASTBETA_UBYTE4`` or ``D3DFVF_LASTBETA_UBYTE4`` is considered an invalid FVF code.
+
+* If both ``D3DFVF_LASTBETA_UBYTE4`` and ``D3DFVF_LASTBETA_D3DCOLOR`` are used at the same time with one of the beta weight positions, then ``D3DFVF_LASTBETA_UBYTE4`` takes precedence.
+
+* The DirectX 11 / DirectX 12 input layouts are produced using the ``SV_Position`` semantic rather than ``POSITION``.
+
 # Examples
 
 Here is a simple example of creating a DirectX 11 input layout from a FVF code.
@@ -59,14 +77,3 @@ The resulting ``il`` vector contains 4 elements:
 { "TEXCOORD",    0, DXGI_FORMAT_R32G32_FLOAT,    0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
 ```
 
-# Remarks
-
-The functionality for these functions is similar to the legacy D3DX9 functions for working with FVF codes. These versions perform more bounds-checking and validation. In addition, these functions support the 4-float ``D3DFVF_XYZW`` FVF code which was not handled by the D3DX9 functions (it was added for use only for the programmable pipeline, and FVF codes were primarily associated with the fixed-function pipeline).
-
-* More than 8 texture coordinates are considered invalid FVF codes.
-
-* Use of 5 betas (``D3DFVF_XYZB5``) without ``D3DFVF_LASTBETA_UBYTE4`` or ``D3DFVF_LASTBETA_UBYTE4`` is considered an invalid FVF code.
-
-* If both ``D3DFVF_LASTBETA_UBYTE4`` and ``D3DFVF_LASTBETA_D3DCOLOR`` are used at the same time with one of the beta weight positions, then ``D3DFVF_LASTBETA_UBYTE4`` takes precedence.
-
-* The DirectX 11 / DirectX 12 input layouts are produced using the ``SV_Position`` semantic rather than ``POSITION``.

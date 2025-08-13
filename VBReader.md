@@ -82,6 +82,9 @@ The constructor can throw a C++ exception in the case of a failed memory allocat
 
 The `Initialize` and `GetElement` methods makes use of a Standard C++ Library container so may throw C++ exceptions in some cases.
 
+# Remarks
+The class does not support input layouts used for instancing.
+
 # Further reading
 
 [Semantics](https://docs.microsoft.com/windows/win32/direct3dhlsl/dx-graphics-hlsl-semantics)

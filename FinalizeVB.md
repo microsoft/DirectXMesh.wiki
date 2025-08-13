@@ -26,7 +26,7 @@ _dupVerts_ contains _nDupVerts_ elements indicating vertices that need duplicati
 
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG``, ``E_FAIL``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
 
 # Remarks
 

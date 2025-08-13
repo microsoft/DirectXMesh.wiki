@@ -27,7 +27,7 @@ _flags_: A combination of control flags
 
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
 
 # Remarks
 These functions assume the triangular mesh description is valid. See [[Validate]] and [[Clean]]

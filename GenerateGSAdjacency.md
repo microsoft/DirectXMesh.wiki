@@ -21,7 +21,7 @@ Note that _indices_ and _indicesAdj_ cannot be the same buffer (i.e. in-place ge
 
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``,``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
 
 # Remarks
 

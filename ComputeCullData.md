@@ -33,7 +33,7 @@ The _flags_ can be ``MESHLET_DEFAULT`` or ``MESHLET_WIND_CW``. By default, it as
 
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG`` or ``E_UNEXPECTED``).
 
 # Remarks
 

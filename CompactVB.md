@@ -22,7 +22,7 @@ _trailingUnused_ is the number of "unused" vertex positions at the end of the re
 
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG``, ``E_FAIL``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
 
 # Remarks
 

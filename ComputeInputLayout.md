@@ -33,7 +33,7 @@ _strides_: Returns the stride of each VB in the description (or 0 if that the sl
 
 # Exceptions
 
-These functions are marked `noexcept`.
+These functions are marked `noexcept`. The functions assert the input layout would pass an [[IsValid]] test. 
 
 # Example
 

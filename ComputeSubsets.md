@@ -9,7 +9,7 @@ std::vector<std::pair<size_t,size_t>> ComputeSubsets(
 ```
 
 # Returns
-The result is a ``std::vector`` of value pairs (as a ``std::pair<size_t,size_t>``) where each _first_ value is the offset in the faces array for the start of the attribute subset, and _second_ is the number of faces in that attribute subset.
+The result is a ``std::vector`` of value pairs (as a ``std::pair<size_t,size_t>``) where each _first_ value is the offset in the faces array for the start of the attribute subset, and _second_ is the number of faces in that attribute subset. On failure, the result is *empty* or contains a single subset containing all faces.
 
 # Exceptions
 This function makes use of *Standard C++ Library* containers so can throw C++ exceptions.

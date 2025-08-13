@@ -49,6 +49,12 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
 
 > There are models where the optimization fails to produce a faster ordering. For this reason, you should evaluate the original and optimized models with [[ComputeVertexCacheMissRate]]. If the new model is worse, use the original.
 
+# Exceptions
+
+In most cases these functions will succeed or return an ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
+These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
+
 # Example
 
 ```cpp

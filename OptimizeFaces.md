@@ -47,6 +47,12 @@ _vertexCache_ is the size of the vertex cache to assume for the optimization. If
 
 _restart_ is a threshold used to control when strips are restarted based. This number must be less than or equal to _vertexCache_, and is ignored for ``OPTFACES_STRIPORDER``.
 
+# Exceptions
+
+In most cases these functions will succeed or return an ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
+These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
+
 # Remarks
 This implements the same algorithm as D3DX with explicit control over the simulated vertex cache size. ``OPTFACES_V_DEFAULT`` / ``OPTFACES_R_DEFAULT`` is the same value that ``D3DXOptimizeFaces`` used (.e. ``D3DXMESHOPT_DEVICEINDEPENDENT``).
 
@@ -59,12 +65,6 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
 > There are models where the optimization fails to produce a faster ordering. For this reason, you should evaluate the original and optimized models with [[ComputeVertexCacheMissRate]]. If the new model is worse, use the original.
 
 Note that ``D3DXOptimizeFaces`` generated adjacency internally, but was low quality as it lacks access to the vertex position. Explicitly generating  with ``GenerateAdjacencyAndPointReps`` and then optimizing faces is more accurate and provides more programmer control.
-
-# Exceptions
-
-In most cases these functions will succeed or return an ``HRESULT`` error code (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
-
-These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 
 # Example
 

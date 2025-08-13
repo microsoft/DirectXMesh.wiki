@@ -18,9 +18,9 @@ _faceRemap_ indicates the new face ordering: ``oldLoc = faceRemap[newLoc]``. See
 
 # Exceptions
 
-In most cases these functions will succeed or return an ``HRESULT`` error code (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+In most cases this function will succeed or return an ``HRESULT`` error code (``E_INVALIDARG`` or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
 
-These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
+This function make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 
 # Remarks
 

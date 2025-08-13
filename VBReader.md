@@ -75,7 +75,7 @@ Most functions in this class are marked `noexcept` and only return `HRESULT` err
 
 The constructor can throw a C++ exception in the case of a failed memory allocation.
 
-The `Initialize` method makes use of a Standard C++ Library container so may throw C++ exceptions in some cases.
+The `Initialize` and `GetElement` methods makes use of a Standard C++ Library container so may throw C++ exceptions in some cases.
 
 # Further reading
 

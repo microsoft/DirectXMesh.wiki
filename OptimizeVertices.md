@@ -14,13 +14,19 @@ HRESULT OptimizeVertices(
 ```
 
 # Parameters
+
 _vertexRemap_ is an array describing the reordering, and must be _nVerts_ in size: ``oldLoc = vertexRemap[newLoc]``. See [[FinalizeIB]], [[FinalizeVB]], and [[FinalizeVBAndPointReps]] for details.
 
 > Note this matches the D3DXMesh::Optimize method and D3DXOptimizeVertices function definitions of the vertex remap array.
 
 _trailingUnused_ is an optional output parameter that returns the number of "unused" vertex positions in the remap array. In the optimized remap, these will always be at the end of the list. You can use this value in combination with [[CompactVB]] to trim out unused vertex data.
 
+# Exceptions
+
+These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+
 # Remarks
+
 Any 'unused' vertices are eliminated and the extra space is left at the end of the vertex buffer when applied.
 
 # Example

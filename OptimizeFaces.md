@@ -60,6 +60,12 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
 
 Note that ``D3DXOptimizeFaces`` generated adjacency internally, but was low quality as it lacks access to the vertex position. Explicitly generating  with ``GenerateAdjacencyAndPointReps`` and then optimizing faces is more accurate and provides more programmer control.
 
+# Exceptions
+
+In most cases these functions will succeed or return an ``HRESULT`` error code (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+
+These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
+
 # Example
 
 ```cpp

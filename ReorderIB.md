@@ -25,6 +25,10 @@ HRESULT ReorderIB(
 
 A _faceRemap_ is an array with _nFaces_ elements that describes how to reorder the faces of the original mesh. For each face in the optimized mesh, it provides the original location of that face (i.e. ``oldLoc = faceRemap[newLoc]``). See [[AttributeSort]] and [[OptimizeFaces]].
 
+# Exceptions
+
+These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+
 # Remarks
 
 This is the pseudo-code of how to apply a face remap.

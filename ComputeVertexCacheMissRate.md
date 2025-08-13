@@ -18,6 +18,10 @@ Pass ``OPTFACES_V_DEFAULT`` as the _vertexCache_ to evaluate the 'device indepen
 
 The resulting _acmr_ and _atvr_ are returned as out parameters. They are set to -1.f if there was an error with the input values.
 
+# Exceptions
+
+These functions make use of *Standard C++ Library* containers so can throw C++ exceptions.
+
 # Example
 
 ```cpp

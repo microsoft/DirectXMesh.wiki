@@ -8,8 +8,11 @@ std::vector<std::pair<size_t,size_t>> ComputeSubsets(
     const uint32_t* attributes, size_t nFaces );
 ```
 
-# Return values
+# Returns
 The result is a ``std::vector`` of value pairs (as a ``std::pair<size_t,size_t>``) where each _first_ value is the offset in the faces array for the start of the attribute subset, and _second_ is the number of faces in that attribute subset.
+
+# Exceptions
+This function makes use of *Standard C++ Library* containers so can throw C++ exceptions.
 
 # Remark
 For a sorted attribute array, it returns a minimum length list of subsets which covers all faces.

@@ -29,13 +29,19 @@ Depending on the flags combinations, _adjacency_ can be nullptr.
 
 _msgs_: An optional string description of the problems encountered. This is an empty string if the mesh is valid. Can be nullptr if messages are not desired.
 
-# Return values
+# Returns
 
 Returns ``S_OK`` if the mesh is valid with respect to the provided control flags.
 
 Will return ``E_FAIL`` if the mesh is not valid with respect to the provided control flags.
 
 Other possible failure codes include ``E_INVALIDARG`` and ``E_OUTOFMEMORY``.
+
+# Exceptions
+
+In most cases these functions will succeed or return an ``HRESULT`` error code (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+
+These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 
 # Example
 

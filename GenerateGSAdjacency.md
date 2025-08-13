@@ -19,6 +19,10 @@ _indicesAdj_: This is an index buffer for use with Geometry Shader (``D3D11_PRIM
 
 Note that _indices_ and _indicesAdj_ cannot be the same buffer (i.e. in-place generation is not supported).
 
+# Exceptions
+
+These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+
 # Remarks
 
 These functions assume the triangular mesh description, pointrep, and adjacency are valid. See [[Validate]]

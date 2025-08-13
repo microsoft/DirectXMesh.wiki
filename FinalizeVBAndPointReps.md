@@ -29,6 +29,10 @@ A _vertexRemap_ is an array with ``nVerts+nDupVerts`` elements that describes ho
 
 _dupVerts_ contains _nDupVerts_ elements indicating vertices that need duplicating. Each entry indicates the index of the original vbin vertex buffer to duplicate. The _vertexRemap_ array also indicates reorder information for the duplicated vertices (where ``oldLoc`` is greater than ``nVerts``). _dupVerts_ can be nullptr if _nDupVerts_ is 0.
 
+# Exceptions
+
+These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+
 # Remark
 
 This version is used to maintain the point reps array after a vertex remap. If the point reps are not needed, use [[FinalizeVB]] instead.

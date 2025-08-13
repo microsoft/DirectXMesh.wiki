@@ -27,7 +27,7 @@ _dupVerts_ is a vector of duplicated vertices to add to the end of the vertex bu
 
 If _breakBowties_ is true, BOWTIES cleanup of _adjacency_ is also performed.
 
-# Return values
+# Returns
 
 This function will fail if the _indices_ or _adjacency_ values are out-of-range (i.e. it fails a [[Validate]] call with ``VALIDATE_DEFAULT``).
 
@@ -42,6 +42,12 @@ This does not eliminate degenerate triangles, but if _adjacency_ is provided it 
 This function will ensure partial 'unused' faces are fully marked as unused, and if _adjacency_ is provided it ensures that unused triangles are not neighbors of other faces.
 
 This is an initial step in performing full mesh optimization, particularly the attribute duplication. Use of _breakBowties_ is optional for mesh optimization.
+
+# Exceptions
+
+In most cases these functions will succeed or return an ``HRESULT`` error code (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+
+These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 
 # Example
 

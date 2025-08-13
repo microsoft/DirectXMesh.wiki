@@ -61,6 +61,10 @@ float3 tan2 = cross( normal, tangent.xyz ) * tangent.w;
 
 In the overloads that take both _tangents_ and _bitangents_, either but not both can be nullptr.
 
+# Exceptions
+
+These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+
 # Remark
 
 Note that _bi-normal_ is another common term used for _bi-tangent_, although technically a bi-normal only applies in 2D and not 3D. The Direct3D HLSL semantic name for the _bi-tangent_ is ``BINORMAL``.

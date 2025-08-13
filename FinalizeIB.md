@@ -29,6 +29,10 @@ HRESULT FinalizeIB(
 
 A _vertexRemap_ is an array with _nVerts_ elements that describes how to reorder the vertices of the original mesh (i.e. ``oldLoc = vertexRemap[newLoc]``). See [[OptimizeVertices]].
 
+# Exceptions
+
+These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+
 # Remarks
 
 This should be done after all required face reordering. See [[ReorderIB]] and [[ReorderIBAndAdjacency]].

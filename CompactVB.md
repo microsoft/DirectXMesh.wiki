@@ -20,6 +20,10 @@ A _vertexRemap_ is an array with _nVerts_ elements that describes how to reorder
 
 _trailingUnused_ is the number of "unused" vertex positions at the end of the remap array. This is typically computed by [[OptimizeVertices]].
 
+# Exceptions
+
+These functions are marked `noexcept` and only return `HRESULT` error codes (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+
 # Remarks
 
 This function is typically used in conjunction with [[WeldVertices]].

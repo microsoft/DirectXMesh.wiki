@@ -19,11 +19,15 @@ size_t BytesPerElement(DXGI_FORMAT fmt);
 
 These functions all take a ``DXGI_FORMAT`` as input.
 
-# Return values
+# Returns
 
 ``IsValidVB``, ``IsValidIB`` return true if the input format is a valid format for a Direct3D vertex/index buffer.
 
 ``BytesPerElement`` returns the number of bytes used in a vertex/index buffer for the given DXGI format. It returns 0 for a format that is not a valid VB/IB. For example, ``DXGI_FORMAT_R32G32B32_FLOAT`` returns 12.
+
+# Exceptions
+
+These functions are marked `noexcept`.
 
 # Remarks
 

@@ -34,6 +34,12 @@ The function returns an ``HRESULT`` value for both success and failure. The valu
 
 It is recommended that after you perform welding that you use [[OptimizeVertices]] followed by [[CompactVB]] to remove all the unused vertices that result from welding.
 
+# Exceptions
+
+In most cases these functions will succeed or return an ``HRESULT`` error code (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``E_UNEXPECTED``).
+
+These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
+
 # Example
 
 ```cpp

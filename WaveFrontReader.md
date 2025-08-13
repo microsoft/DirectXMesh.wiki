@@ -43,6 +43,12 @@ template<class index_t> class WaveFrontReader;
 
 * **bounds**: Bounding box of vertex locations computed by the loader.
 
+# Exceptions
+
+In most cases the methods will succeed or return an ``HRESULT`` error code (typically ``E_INVALIDARGS``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_UNEXPECTED``, or an ``HRESULT_FROM_WIN32`` Win32 error code).
+
+These methods make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
+
 # Remarks
 
 Vertex data is limited to the following structure (``hasNormals`` and ``hasTexcoords`` member variables indicate if the relevant vertex data is valid):

@@ -35,7 +35,7 @@ The functions in this header are in the **FVF** C++ namespace.
 
 # Exceptions
 
-The majority of these functions are marked `noexcept` and return 0 on failure.
+The majority of these functions are marked `noexcept` and return 0 or *false* on failure.
 
 The `CreateInputLayoutFromFVF` function makes use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 

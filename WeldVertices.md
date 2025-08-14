@@ -26,7 +26,7 @@ _vertexRemap_ is an array describing the welded vertices, and must be _nVerts_ i
 
 _weldTest_ is invoked to compare two vertices which are candidates for welding based on the point-representatives.
 
-# Return value
+# Returns
 
 The function returns an ``HRESULT`` value for both success and failure. The value of ``S_FALSE`` indicates that no welding took place either because there were no candidates or because the _weldTest_ function always returned false. In case this, any _vertexRemap_ returned will be the identity.
 

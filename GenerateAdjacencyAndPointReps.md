@@ -25,9 +25,13 @@ If _pointRep_ is nullptr, it is still generated as part of the computation but i
 
 If both _pointRep_ and _adjacency_ are nullptr, these functions return an error code.
 
+# Returns
+
+Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
 # Exceptions
 
-In most cases these functions will succeed or return an ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+In most cases these functions will succeed or return a ``HRESULT`` error code.
 
 These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 

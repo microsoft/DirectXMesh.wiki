@@ -16,9 +16,13 @@ The _attributes_ array is sorted by this function, and is used as both an input 
 
 _faceRemap_ indicates the new face ordering: ``oldLoc = faceRemap[newLoc]``. See [[ReorderIB]] and [[ReorderIBAndAdjacency]] for details.
 
+# Returns
+
+Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG`` or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
 # Exceptions
 
-In most cases this function will succeed or return an ``HRESULT`` error code (``E_INVALIDARG`` or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+In most cases this function will succeed or return an ``HRESULT`` error code.
 
 This function make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 

@@ -21,9 +21,13 @@ _vertexRemap_ is an array describing the reordering, and must be _nVerts_ in siz
 
 _trailingUnused_ is an optional output parameter that returns the number of "unused" vertex positions in the remap array. In the optimized remap, these will always be at the end of the list. You can use this value in combination with [[CompactVB]] to trim out unused vertex data.
 
+# Returns
+
+Returns success or failure as a `HRESULT` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 

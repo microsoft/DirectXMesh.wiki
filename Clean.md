@@ -29,11 +29,19 @@ If _breakBowties_ is true, BOWTIES cleanup of _adjacency_ is also performed.
 
 # Returns
 
+Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_FAIL``, ``E_OUTOFMEMORY``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
 This function will fail if the _indices_ or _adjacency_ values are out-of-range (i.e. it fails a [[Validate]] call with ``VALIDATE_DEFAULT``).
 
 The return value of ``HRESULT_FROM_WIN32( ERROR_ARITHMETIC_OVERFLOW )`` indicates that the combined input nVerts plus the number of duplicated dupVerts exceeds 32-bits.
 
 > Since that cleanup occurs in phases, so some changes may have already been applied to provided buffers even on an error result.
+
+# Exceptions
+
+In most cases these functions will succeed or return a ``HRESULT`` error code.
+
+These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 
 # Remarks
 
@@ -42,12 +50,6 @@ This does not eliminate degenerate triangles, but if _adjacency_ is provided it 
 This function will ensure partial 'unused' faces are fully marked as unused, and if _adjacency_ is provided it ensures that unused triangles are not neighbors of other faces.
 
 This is an initial step in performing full mesh optimization, particularly the attribute duplication. Use of _breakBowties_ is optional for mesh optimization.
-
-# Exceptions
-
-In most cases these functions will succeed or return an ``HRESULT`` error code (``E_INVALIDARG``, ``E_FAIL``, ``E_OUTOFMEMORY``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
-
-These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 
 # Example
 

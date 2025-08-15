@@ -27,7 +27,7 @@ These functions all take a ``DXGI_FORMAT`` as input.
 
 # Exceptions
 
-These functions are marked `noexcept`.
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 

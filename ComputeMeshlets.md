@@ -67,9 +67,13 @@ The _maxPrims_ value controls the maximum number of primitives per meshlet, and 
 
 For the multisubset versions, the input _subsets_ is data in the same form as [[ComputeSubsets]]. _meshletSubsets_ returns subsets as offsets and counts into the _meshlets_ output array.
 
+# Returns
+
+Return success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, or ``E_UNEXPECTED``).
+
 # Exceptions
 
-In most cases these functions will succeed or return an ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, or ``E_UNEXPECTED``).
+In most cases these functions will succeed or return a ``HRESULT`` error code.
 
 These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 

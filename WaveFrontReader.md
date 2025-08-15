@@ -43,9 +43,11 @@ template<class index_t> class WaveFrontReader;
 
 * **bounds**: Bounding box of vertex locations computed by the loader.
 
-# Exceptions
+# Returns
 
-In most cases the methods will succeed or return an ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)``).
+Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)``).
+
+# Exceptions
 
 These methods make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 

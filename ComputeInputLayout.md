@@ -31,9 +31,17 @@ _offsets_: Returns the offset for each element in the description. Must have nDe
 
 _strides_: Returns the stride of each VB in the description (or 0 if that the slot is unused). Must have ``D3D1x_IA_VERTEX_INPUT_RESOURCE_SLOT_COUNT`` space. Can be nullptr.
 
+# Returns
+
+None.
+
 # Exceptions
 
-These functions are marked `noexcept`. The functions assert the input layout would pass an [[IsValid]] test. 
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
+# Remarks
+
+The functions assert the input layout would pass an [[IsValid]] test. 
 
 # Example
 

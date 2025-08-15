@@ -23,9 +23,13 @@ HRESULT ConcatenateMesh(
 
 *totalVerts* is the number of vertices already in the merged mesh before the call, and is updated to the total number of vertices in the merged mesh after the call.
 
+# Returns
+
+Returns success or failure as a `HRESULT` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
 # Exceptions
 
-This function is marked `noexcept` and only returns `HRESULT` error codes (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+This function is marked `noexcept`, and does not throw C++ exceptions.
 
 # Remarks
 

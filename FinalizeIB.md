@@ -29,9 +29,13 @@ HRESULT FinalizeIB(
 
 A _vertexRemap_ is an array with _nVerts_ elements that describes how to reorder the vertices of the original mesh (i.e. ``oldLoc = vertexRemap[newLoc]``). See [[OptimizeVertices]].
 
+# Returns
+
+Return success or failure as a `HRESULT` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 

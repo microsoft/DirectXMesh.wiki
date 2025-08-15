@@ -75,7 +75,12 @@ The ``GetElement11`` method can be used to obtain the original Direct3D 11 input
 
 The ``GetElement12`` method can be used to obtain the original Direct3D 12 input layout element from the semantic information.
 
+# Returns
+
+Return success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_BOUNDS``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, or ``HRESULT_FROM_WIN32(ERROR_INVALID_NAME)``).
+
 # Exceptions
+
 Most methods in this class are marked `noexcept` and only return `HRESULT` error codes.
 
 The constructor can throw a C++ exception in the case of a failed memory allocation.

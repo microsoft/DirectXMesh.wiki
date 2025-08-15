@@ -30,15 +30,15 @@ _weldTest_ is invoked to compare two vertices which are candidates for welding b
 
 The function returns an ``HRESULT`` value for both success and failure. The value of ``S_FALSE`` indicates that no welding took place either because there were no candidates or because the _weldTest_ function always returned false. In case this, any _vertexRemap_ returned will be the identity.
 
-# Remarks
-
-It is recommended that after you perform welding that you use [[OptimizeVertices]] followed by [[CompactVB]] to remove all the unused vertices that result from welding.
+Error codes for this function are ``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``.
 
 # Exceptions
 
-In most cases these functions will succeed or return an ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
-
 These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
+
+# Remarks
+
+It is recommended that after you perform welding that you use [[OptimizeVertices]] followed by [[CompactVB]] to remove all the unused vertices that result from welding.
 
 # Example
 

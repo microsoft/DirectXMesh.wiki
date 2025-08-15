@@ -31,9 +31,13 @@ The result is written into the _cullData_ array which must be of length _nMeshle
 
 The _flags_ can be ``MESHLET_DEFAULT`` or ``MESHLET_WIND_CW``. By default, it assumes the vertices are counter-clockwise for back facing.
 
+# Returns
+
+Returns success or failure as a `HRESULT` error code (``E_INVALIDARG`` or ``E_UNEXPECTED``).
+
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG`` or ``E_UNEXPECTED``).
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 

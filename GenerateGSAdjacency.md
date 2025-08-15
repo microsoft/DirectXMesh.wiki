@@ -19,9 +19,13 @@ _indicesAdj_: This is an index buffer for use with Geometry Shader (``D3D11_PRIM
 
 Note that _indices_ and _indicesAdj_ cannot be the same buffer (i.e. in-place generation is not supported).
 
+# Returns
+
+Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``,``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``,``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 

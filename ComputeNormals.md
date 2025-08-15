@@ -25,9 +25,13 @@ _flags_: A combination of control flags
 * ``CNORM_WEIGHT_EQUAL`` is used to compute vertex normals by average the face normals with equal weight.
 * ``CNORM_WIND_CW`` is used to indicate that the face winding order is clockwise, rather than the default of counter-clockwise winding. This impacts the direction of the generated face normals used in this computation.
 
+# Returns
+
+Returns success or failure as a `HRESULT` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 These functions assume the triangular mesh description is valid. See [[Validate]] and [[Clean]]

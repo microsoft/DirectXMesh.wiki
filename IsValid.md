@@ -23,9 +23,13 @@ bool IsValid( const D3D12_INPUT_LAYOUT_DESC& vbDecl );
 
 _vbDecl_: Input layout description, which is _nDecl_ elements long.
 
+# Returns
+
+None.
+
 # Exceptions
 
-These functions are marked `noexcept`.
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remark
 

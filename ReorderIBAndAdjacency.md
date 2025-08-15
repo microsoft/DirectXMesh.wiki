@@ -29,9 +29,13 @@ HRESULT ReorderIBAndAdjacency(
 
 A _faceRemap_ is an array with _nFaces_ elements that describes how to reorder the faces of the original mesh. For each face in the optimized mesh, it provides the original location of that face (i.e. ``oldLoc = faceRemap[newLoc]``). See [[AttributeSort]] and [[OptimizeFaces]].
 
+# Returns
+
+Returns success or failure as a `HRESULT` error code (``E_INVALIDARG``, ``E_FAIL``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG``, ``E_FAIL``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 

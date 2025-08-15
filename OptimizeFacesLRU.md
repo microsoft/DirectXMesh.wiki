@@ -39,6 +39,16 @@ _faceRemap_ is an array describing the reordering, and must have _nFaces_ entrie
 
 _vertexCache_ is the size of the vertex cache to simulate for the optimization. This number should range from 1 to 64, and defaults to 32.
 
+# Returns
+
+Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
+# Exceptions
+
+In most cases these functions will succeed or return a ``HRESULT`` error code.
+
+These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
+
 # Remarks
 The primary benefits of using Forsyth's algorithm are:
 
@@ -48,12 +58,6 @@ The primary benefits of using Forsyth's algorithm are:
 Degenerate and 'unused' faces are skipped by the optimization, so they do not appear in the remap order.
 
 > There are models where the optimization fails to produce a faster ordering. For this reason, you should evaluate the original and optimized models with [[ComputeVertexCacheMissRate]]. If the new model is worse, use the original.
-
-# Exceptions
-
-In most cases these functions will succeed or return an ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
-
-These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 
 # Example
 

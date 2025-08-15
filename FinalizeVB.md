@@ -18,15 +18,19 @@ HRESULT FinalizeVB(
 
 The _vbin_ buffer (or _vb_ for in-place finalize) must be _nVerts_*_stride_ bytes.
 
-The _vbout_ buffer must be (``nVerts+nDupVerts)*stride`` bytes.
+The _vbout_ buffer must be ``( nVerts + nDupVerts ) * stride`` bytes.
 
 A _vertexRemap_ is an array with ``nVerts+nDupVerts`` elements that describes how to reorder the vertices of the original mesh: ``oldLoc = vertexRemap[newLoc]``. See [[OptimizeVertices]]. It can be nullptr for an 'identity' remap when just performing duplication.
 
 _dupVerts_ contains _nDupVerts_ elements indicating vertices that need duplicating. Each entry indicates the index of the original vbin vertex buffer to duplicate. The _vertexRemap_ array also indicates reorder information for the duplicated vertices. _dupVerts_ can be nullptr if _nDupVerts_ is 0.
 
+# Returns
+
+Returns success or failure as a `HRESULT` error code (``E_INVALIDARG``, ``E_FAIL``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG``, ``E_FAIL``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 

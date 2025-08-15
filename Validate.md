@@ -35,11 +35,11 @@ Returns ``S_OK`` if the mesh is valid with respect to the provided control flags
 
 Will return ``E_FAIL`` if the mesh is not valid with respect to the provided control flags.
 
-Other possible failure codes include ``E_INVALIDARG`` and ``E_OUTOFMEMORY``.
+Other possible failure codes include ``E_INVALIDARG``, ``E_OUTOFMEMORY``, and ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``.
 
 # Exceptions
 
-In most cases these functions will succeed or return an ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+In most cases these functions will succeed or return a ``HRESULT`` error code.
 
 These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 

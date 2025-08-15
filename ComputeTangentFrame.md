@@ -61,9 +61,13 @@ float3 tan2 = cross( normal, tangent.xyz ) * tangent.w;
 
 In the overloads that take both _tangents_ and _bitangents_, either but not both can be nullptr.
 
+# Returns
+
+Return success or failure as a `HRESULT` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+
 # Exceptions
 
-These functions are marked `noexcept` and only return `HRESULT` error codes (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remark
 

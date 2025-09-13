@@ -73,7 +73,7 @@ A [minisign](https://jedisct1.github.io/minisign/) signature file is attached to
 minisign -Vm DirectXMesh-???.zip -P RWTzwEYN1MsFqkM7jZSD40qno+B4scRpbEYkiAvP6fpEE1D+r/IA9Dqc
 ```
 
-The pre-built binaries attached to the release are Authenticode signed.
+The pre-built binaries attached to the release are Authenticode signed with the *Microsoft 3rd Party Application Component* certificate.
 
 # Contributing
 

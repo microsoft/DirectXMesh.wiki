@@ -11,7 +11,7 @@ This is a simple reader for [WaveFront OBJ](https://wikipedia.org/wiki/Wavefront
 
 # Namespace
 
-The template class in this header is in the global C++ namespace.
+The template class in this header is in the **DX** C++ namespace.
 
 # Template class
 
@@ -69,14 +69,14 @@ This reader returns all vertex/index data as a single object as it ignores the `
 The ``WaveFrontReader`` supports both 16-bit and 32-bit indices via a C++ template:
 
 ```cpp
-WaveFrontReader<uint16_t> wfReader;
+DX::WaveFrontReader<uint16_t> wfReader;
 
 HRESULT hr = wfReader.Load(L"cup.obj");
 if (FAILED(hr))
 ```
 
 ```cpp
-WaveFrontReader<uint32_t> wfReader;
+DX::WaveFrontReader<uint32_t> wfReader;
 
 HRESULT hr = wfReader.Load(L"cup.obj");
 if (FAILED(hr))

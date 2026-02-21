@@ -90,6 +90,7 @@ using namespace DirectX;
 
 int main()
 {
+    // Read model from WaveFront OBJ file
     auto mesh = std::make_unique<DX::WaveFrontReader<uint16_t>>();
 
     HRESULT hr = mesh->Load(L"cup.obj");

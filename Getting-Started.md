@@ -194,7 +194,7 @@ int main()
     }
 
     written = fwrite(mesh->indices.data(), sizeof(uint16_t), nFaces * 3, f);
-    if (written != nFaces * 3)   
+    if (written != nFaces * 3)
     {
         wprintf(L"Failed writing index data to cup.vbo (%zu)\n", written);
         fclose(f);

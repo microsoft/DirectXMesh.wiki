@@ -9,7 +9,6 @@ http://go.microsoft.com/fwlink/?LinkID=324981
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXMesh?style=for-the-badge) ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXMesh?style=for-the-badge)
 
 ![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2189?label=BUILD%20%28VS%202022%29&style=for-the-badge)
-![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2190?label=BUILD%20%28GDK%29&style=for-the-badge)
 ![Azure DevOps GDK VS 2022](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2191?label=BUILD%20%28GDK%28VS%202022%29&&style=for-the-badge)
 
 ![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2192?label=BUILD%20%28CMake%29&style=for-the-badge)
@@ -40,8 +39,8 @@ See this [blog post](https://walbourn.github.io/directxmesh/) for an overview. F
 
 DirectXMesh is also available from the NuGet Gallery:
 - [Windows desktop app using VS 2019 or VS 2022](https://www.nuget.org/packages/directxmesh_desktop_2019/)
-- [Windows desktop app using VS 2019 or VS 2022 for Windows 10 / DX 12](https://www.nuget.org/packages/directxmesh_desktop_win10/)
-- [Universal Windows Platform apps using VS 2019 or VS 2022](https://www.nuget.org/packages/directxmesh_uwp/)
+- [Windows desktop app using VS 2022 for Windows 10 / DX 12](https://www.nuget.org/packages/directxmesh_desktop_win10/) *includes ARM64*
+- [Universal Windows Platform apps using VS 2022](https://www.nuget.org/packages/directxmesh_uwp/)
 
 # vcpkg C++ Package Manager
 

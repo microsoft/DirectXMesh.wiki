@@ -147,7 +147,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 <table>
  <tr>
   <td>DirectXMesh_Desktop_2026</td>
-  <td>Windows desktop applications for Windows 8.1 or later building with VS 2019 Community, Professional or higher with latest installed Windows 10 SDK.</td>
+  <td>Windows desktop applications for Windows 8.1 or later building with VS 2026 Community, Professional or higher with latest installed Windows 10 SDK.</td>
  </tr>
 </table>
 
@@ -187,10 +187,6 @@ Alternatively you can use [NuGet](https://docs.microsoft.com/nuget/what-is-nuget
 
 <table>
  <tr>
-  <td><a href="https://www.nuget.org/packages/directxmesh_desktop_2019/">directxmesh_desktop_2019</a></td>
-  <td>This NuGet package is configured for Windows desktop C++ applications building with VS 2019 or VS 2022 Community/Professional or higher for Windows 8.1 or later.</td>
- </tr>
- <tr>
   <td><a href="https://www.nuget.org/packages/directxmesh_desktop_win10/">directxmesh_desktop_win10</a></td>
   <td>This NuGet package is configured for Windows desktop C++ applications building with VS 2022 Community/Professional or higher for Windows 10 / Windows 11. <I>This includes DirectX 12 support and ARM64 binaries.</I></td>
  </tr>
@@ -205,6 +201,7 @@ You should use the NuGet interface to check for updates if you have an older ver
 ### Archived
 These packages are no longer supported:
 
+* [Windows desktop app using VS 2019](https://www.nuget.org/packages/directxmesh_desktop_2019/)
 * [Windows desktop app using VS 2017](https://www.nuget.org/packages/directxmesh_desktop_2017/)
 * [Windows desktop app using VS 2015](https://www.nuget.org/packages/directxmesh_desktop_2015/)
 

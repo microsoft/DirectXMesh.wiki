@@ -24,11 +24,11 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXMesh_GDK_2022</td>
-  <td>Windows 10, Windows 11, and Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>Windows 10, Windows 11, and Xbox games building with VS 2022 using the <a href="https://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
  <tr>
   <td>DirectXMesh_GDKX_2022</td>
-  <td>Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>Xbox games building with VS 2022 using the <a href="https://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
 </table>
 

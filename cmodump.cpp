@@ -5,7 +5,7 @@
 //
 // .CMO files are built by Visual Studio 2012 and an example renderer is provided
 // in the VS Direct3D Starter Kit
-// http://code.msdn.microsoft.com/Visual-Studio-3D-Starter-455a15f1
+// https://code.msdn.microsoft.com/Visual-Studio-3D-Starter-455a15f1
 //
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.

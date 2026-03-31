@@ -82,6 +82,6 @@ if ( FAILED( ReorderIB( mesh->indices.data(), nFaces, faceRemap.get(),
 
 # Further Reading
 
-[Post Transform Cache](http://www.opengl.org/wiki/Post_Transform_Cache)
+[Post Transform Cache](https://www.opengl.org/wiki/Post_Transform_Cache)
 
 Forsyth, T.; "Linear-Speed Vertex Cache Optimisation" [link](https://tomforsyth1000.github.io/papers/fast_vert_cache_opt.html)

@@ -103,7 +103,7 @@ if ( FAILED( ReorderIB( mesh->indices.data(), nFaces, faceRemap.get(),
 
 # Further Reading
 
-[Post Transform Cache](http://www.opengl.org/wiki/Post_Transform_Cache)
+[Post Transform Cache](https://www.opengl.org/wiki/Post_Transform_Cache)
 
 Hoppe, H.; "Optimization of mesh locality for transparent vertex caching", ACM SIGGRAPH 1999 Proceedings
-[link](http://research.microsoft.com/en-us/um/people/hoppe/proj/tvc/)
+[link](https://research.microsoft.com/en-us/um/people/hoppe/proj/tvc/)

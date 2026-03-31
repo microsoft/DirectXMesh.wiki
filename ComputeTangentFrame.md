@@ -124,6 +124,6 @@ if ( FAILED( ComputeTangentFrame( mesh->indices.data(), nFaces,
 ```
 
 # Further Reading
-Lengyel, Eric. "7.5 Tangent Space", Foundations of Game Engine Development: Volume 2 - Rendering, Terathon Software LLC (2019) [link](http://foundationsofgameenginedev.com/FGED2-sample.pdf)
+Lengyel, Eric. "7.5 Tangent Space", Foundations of Game Engine Development: Volume 2 - Rendering, Terathon Software LLC (2019) [link](https://foundationsofgameenginedev.com/FGED2-sample.pdf)
 
 Mittring, Martin. "Triangle Mesh Tangent Space Calculation". Shader X^4 Advanced Rendering Techniques, 2006

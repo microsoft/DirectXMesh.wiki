@@ -63,10 +63,10 @@ if ( FAILED( ComputeNormals( mesh->indices.data(), nFaces,
 # Further Reading
 
 S Jin, R R Lewis, and D West; "A comparison of algorithms for vertex normal computation".
-[link](http://www.tricity.wsu.edu/~bobl/personal/mypubs/2003_vertnorm_tvc.pdf)
+[link](https://www.tricity.wsu.edu/~bobl/personal/mypubs/2003_vertnorm_tvc.pdf)
 
 Nelson Max, "Weights for Computing Vertex Normals from Facet Normals"
 [link](https://computing.llnl.gov/vis/images/pdf/max_jgt99.pdf)
 
 Max Wagner, "Generating Vertex Normals"
-[link](http://www.emeyex.com/site/tuts/VertexNormals.pdf)
+[link](https://www.emeyex.com/site/tuts/VertexNormals.pdf)

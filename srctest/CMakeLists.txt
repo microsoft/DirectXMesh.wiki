@@ -5,7 +5,7 @@ cmake_minimum_required (VERSION 3.21)
 
 project (wikitest
   DESCRIPTION "DirectXMesh geometry Library Wiki Source Tester"
-  HOMEPAGE_URL "http://go.microsoft.com/fwlink/?LinkID=324981"
+  HOMEPAGE_URL "https://go.microsoft.com/fwlink/?LinkID=324981"
   LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)

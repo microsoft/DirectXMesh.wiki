@@ -5,7 +5,7 @@ There are a number of geometry container formats that are in common use with Dir
 # Autodesk FBX
 The Autodesk FBX file format is an interchange format for 3D assets. It is extremely useful as a source file format, but makes a poor runtime format as it's far too heavy-weight. The most common use of the FBX SDK is to create exporters that extract the needed data and writing to the a custom runtime format.
 
-[FBX SDK](http://autodesk.com/fbx)
+[FBX SDK](https://autodesk.com/fbx)
 
 [Samples Content Exporter](https://aka.ms/dxsdkcontentexporter)
 
@@ -14,11 +14,11 @@ Compiled Mesh Object (CMO) is a simple runtime format that is supported by the V
 
 CMO is supported as a runtime format for DirectXTK's Model class.
 
-[Visual Studio Starter Kit](http://aka.ms/vs3dkitwin) ([VSD3DStarter.h](https://github.com/microsoftarchive/msdn-code-gallery-community-s-z/blob/master/Visual%20Studio%203D%20Starter%20Kit%20(Windows%208.1)/%5BC%2B%2B%5D-Visual%20Studio%203D%20Starter%20Kit%20(Windows%208.1)/C%2B%2B/VSD3DStarter.h))
+[Visual Studio Starter Kit](https://aka.ms/vs3dkitwin) ([VSD3DStarter.h](https://github.com/microsoftarchive/msdn-code-gallery-community-s-z/blob/master/Visual%20Studio%203D%20Starter%20Kit%20(Windows%208.1)/%5BC%2B%2B%5D-Visual%20Studio%203D%20Starter%20Kit%20(Windows%208.1)/C%2B%2B/VSD3DStarter.h))
 
 [Visual Studio content pipeline](https://docs.microsoft.com/visualstudio/designers/working-with-3-d-assets-for-games-and-apps)
 
-[DirectX Tool Kit](http://go.microsoft.com/fwlink/?LinkId=248929) ([ModelLoadCMO.cpp](https://github.com/microsoft/DirectXTK/blob/main/Src/ModelLoadCMO.cpp))
+[DirectX Tool Kit](https://go.microsoft.com/fwlink/?LinkId=248929) ([ModelLoadCMO.cpp](https://github.com/microsoft/DirectXTK/blob/main/Src/ModelLoadCMO.cpp))
 
 [[Meshconvert]]
 
@@ -43,9 +43,9 @@ The SDKMesh format is a sample runtime format that was created for Direct3D 10 a
 
 SDKMESH is supported as a runtime format by DXUT's CDXUTSDKMesh loader class and DirectXTK's Model class.
 
-SDKMESH v2 was introduced for use with the _DirectX Tool Kit_ for [DX11](http://go.microsoft.com/fwlink/?LinkId=248929) / [DX12](http://go.microsoft.com/fwlink/?LinkID=615561) to support PBR materials definitions instead of traditional diffuse/specular materials.
+SDKMESH v2 was introduced for use with the _DirectX Tool Kit_ for [DX11](https://go.microsoft.com/fwlink/?LinkId=248929) / [DX12](https://go.microsoft.com/fwlink/?LinkID=615561) to support PBR materials definitions instead of traditional diffuse/specular materials.
 
-[DXUT for Direct3D 11](http://go.microsoft.com/fwlink/?LinkId=320437)
+[DXUT for Direct3D 11](https://go.microsoft.com/fwlink/?LinkId=320437)
 
 [Samples Content Exporter](https://aka.ms/dxsdkcontentexporter)
 
@@ -60,9 +60,9 @@ Vertex Buffer Object (VBO) is an extremely simple mesh format originally defined
 
 VBO is supported as a runtime format for DirectXTK's Model class.
 
-[Windows 8 app samples](http://code.msdn.microsoft.com/Windows-8-app-samples-4d76cbbf)
+[Windows 8 app samples](https://code.msdn.microsoft.com/Windows-8-app-samples-4d76cbbf)
 
-[DirectX Tool Kit](http://go.microsoft.com/fwlink/?LinkId=248929)
+[DirectX Tool Kit](https://go.microsoft.com/fwlink/?LinkId=248929)
 
 [[Meshconvert]]
 
@@ -75,7 +75,7 @@ Alias Wavefront OBJ is a text-based geometry format. It's simple format makes it
 
 The Visual Studio content pipeline supports this as a source format for creating CMO files.
 
-[Wikipedia article](http://wikipedia.org/wiki/Wavefront_.obj_file)
+[Wikipedia article](https://wikipedia.org/wiki/Wavefront_.obj_file)
 
 ## Example Code
 See the _Utilities_ folder in the distribution.

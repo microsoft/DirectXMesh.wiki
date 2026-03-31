@@ -146,6 +146,13 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 
 <table>
  <tr>
+  <td>DirectXMesh_Desktop_2026</td>
+  <td>Windows desktop applications for Windows 8.1 or later building with VS 2019 Community, Professional or higher with latest installed Windows 10 SDK.</td>
+ </tr>
+</table>
+
+<table>
+ <tr>
   <td>DirectXMesh_Desktop_2022</td>
   <td>Windows desktop applications for Windows 8.1 or later building with VS 2022 Community, Professional or higher with latest installed Windows SDK.</td>
  </tr>
@@ -157,24 +164,17 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
   <td>DirectXMesh_Windows10_2022</td>
   <td>Universal Windows Platform (UWP) apps building with VS 2022 with the latest installed Windows SDK. <I>This includes DirectX 12 support.</I</td>
  </tr>
-</table>
-
-<table>
  <tr>
-  <td>DirectXMesh_Desktop_2019</td>
-  <td>Windows desktop applications for Windows 8.1 or later building with VS 2019 Community, Professional or higher with latest installed Windows 10 SDK.</td>
+  <td>DirectXMesh_GDK_2022</td>
+  <td>Windows 10, Windows 11, and Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
  <tr>
-  <td>DirectXMesh_Desktop_2019_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the latest installed Windows SDK. <I>This includes DirectX 12 support.</I></td>
- </tr>
- <tr>
-  <td>DirectXMesh_GDK_2019</td>
-  <td>Windows 10, Windows 11, and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>DirectXMesh_GDKX_2022</td>
+  <td>Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
 </table>
 
-> For VS 2019, use of the [16.11](https://walbourn.github.io/vs-2019-update-11/) is required as all previous versions are no longer supported.
+> For VS 2022, use of the [17.12](https://walbourn.github.io/vs-2022-update-12/) is required as all previous versions are no longer supported.
 
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the _DirectXMesh_ project name and click OK. For a Universal Windows Platform (UWP) app or Xbox One solution, you need to set _Reference Assembly Output_ to false since DirectXMesh is a static C++ library and not a WinRT component.
 

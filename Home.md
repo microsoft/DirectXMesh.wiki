@@ -25,6 +25,8 @@ See this [blog post](https://walbourn.github.io/directxmesh/) for an overview. F
 
 [[Getting Started]]
 
+[[Integration]]
+
 [[DirectXMesh]] library
 
 [[Utilities]]

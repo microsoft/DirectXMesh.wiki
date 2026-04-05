@@ -4,7 +4,7 @@ https://go.microsoft.com/fwlink/?LinkID=324981
 
 [![GitHub All Releases](https://img.shields.io/github/downloads/Microsoft/DirectXMesh/total?style=for-the-badge) ![GitHub Release Date](https://img.shields.io/github/release-date/Microsoft/DirectXMesh?style=for-the-badge)](https://github.com/microsoft/DirectXMesh/releases/latest)
 
-[![Nuget UWP](https://img.shields.io/nuget/dt/directxmesh_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxmesh_uwp/) [![Nuget Win32](https://img.shields.io/nuget/dt/directxmesh_desktop_2019?label=NuGet%20%28Win32%29&style=for-the-badge)](https://www.nuget.org/packages/directxmesh_desktop_2019/) [![Nuget Win10](https://img.shields.io/nuget/dt/directxmesh_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxmesh_desktop_win10/)
+[![Nuget UWP](https://img.shields.io/nuget/dt/directxmesh_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxmesh_uwp/) [![Nuget Win10](https://img.shields.io/nuget/dt/directxmesh_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxmesh_desktop_win10/)
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXMesh?style=for-the-badge) ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXMesh?style=for-the-badge)
 
@@ -40,8 +40,7 @@ See this [blog post](https://walbourn.github.io/directxmesh/) for an overview. F
 # NuGet
 
 DirectXMesh is also available from the NuGet Gallery:
-- [Windows desktop app using VS 2019 or VS 2022](https://www.nuget.org/packages/directxmesh_desktop_2019/)
-- [Windows desktop app using VS 2022 for Windows 10 / DX 12](https://www.nuget.org/packages/directxmesh_desktop_win10/) *includes ARM64*
+- [Windows desktop app using VS 2022 or VS 2026 for Windows 10 / DX 12](https://www.nuget.org/packages/directxmesh_desktop_win10/) *includes ARM64*
 - [Universal Windows Platform apps using VS 2022](https://www.nuget.org/packages/directxmesh_uwp/)
 
 # vcpkg C++ Package Manager

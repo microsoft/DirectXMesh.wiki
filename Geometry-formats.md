@@ -10,7 +10,7 @@ The Autodesk FBX file format is an interchange format for 3D assets. It is extre
 [Samples Content Exporter](https://aka.ms/dxsdkcontentexporter)
 
 # CMO
-Compiled Mesh Object (CMO) is a simple runtime format that is supported by the Visual Studio content pipeline (introduced in VS 2012 and removed in VS 2019 17.9.3). This support provides the ability for Visual Studio to build a CMO from an Autodesk FBX, Collada DAE, or Wavefront OBJ file.
+Compiled Mesh Object (CMO) is a simple runtime format that is supported by the Visual Studio content pipeline (introduced in VS 2012 and removed in VS 2022 17.9.3). This support provides the ability for Visual Studio to build a CMO from an Autodesk FBX, Collada DAE, or Wavefront OBJ file.
 
 CMO is supported as a runtime format for DirectXTK's Model class.
 

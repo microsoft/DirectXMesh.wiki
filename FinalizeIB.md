@@ -16,7 +16,7 @@ HRESULT FinalizeIB(
 
 ```cpp
 HRESULT FinalizeIB(
-   const uint3_t* ibin, size_t nFaces,
+   const uint32_t* ibin, size_t nFaces,
    const uint32_t* vertexRemap, size_t nVerts,
    uint32_t* ibout );
 

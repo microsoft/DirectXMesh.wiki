@@ -37,7 +37,7 @@ _faceRemap_ is an array describing the reordering, and must have _nFaces_ entrie
 
 > Note this matches the D3DXMesh::Optimize method and D3DXOptimizeFaces function definitions of the face remap array.
 
-_vertexCache_ is the size of the vertex cache to simulate for the optimization. This number should range from 1 to 64, and defaults to 32.
+_lruCacheSize_ is the size of the vertex cache to simulate for the optimization. This number should range from 1 to 64, and defaults to 32.
 
 # Returns
 

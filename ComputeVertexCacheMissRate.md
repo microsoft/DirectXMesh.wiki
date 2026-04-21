@@ -14,7 +14,7 @@ void ComputeVertexCacheMissRate(
 ```
 
 # Parameters
-Pass ``OPTFACES_V_DEFAULT`` as the _vertexCache_ to evaluate the 'device independent' optimization for [[OptimizeFaces]].
+Pass ``OPTFACES_V_DEFAULT`` as the _cacheSize_ to evaluate the 'device independent' optimization for [[OptimizeFaces]].
 
 The resulting _acmr_ and _atvr_ are returned as out parameters. They are set to -1.f if there was an error with the input values.
 

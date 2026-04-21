@@ -67,7 +67,7 @@ A complete mesh optimization includes the following steps:
  <tr><td>Clean </td><td>Clean </td></tr>
  <tr><td>AttributeSort </td><td>AttributeSort </td></tr>
  <tr><td>ReorderIBAndAdjacency</td><td>ReorderIB</td></tr>
- <tr><td>OptimizeFaces</td><td>OptimizeFacesLRU</td></tr>
+ <tr><td>OptimizeFaces<br />OptimizeFacesEx</td><td>OptimizeFacesLRU<br />OptimizeFacesLRUEx</td></tr>
  <tr><td>ReorderIB</td><td>ReorderIB</td></tr>
  <tr><td>OptimizeVertices</td><td>OptimizeVertices</td></tr>
  <tr><td>FinalizeIB</td><td>FinalizeIB</td></tr>

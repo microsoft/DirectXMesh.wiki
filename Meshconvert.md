@@ -4,6 +4,14 @@ This DirectXMesh sample is an implementation of the **meshconvert** command-line
 
 _The original tool imported from legacy X files. This version imports from WaveFront Object (OBJ) or VBO files._
 
+# Installation
+
+```
+winget install Microsoft.DirectX.Mesh
+```
+
+> Meshconvert can be built from source in this project as well.
+
 # Syntax
 ``Meshconvert.exe`` uses the following command syntax:
 

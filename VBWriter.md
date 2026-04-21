@@ -41,7 +41,7 @@ if ( FAILED( writer->Initialize( layout, 2 ) ) )
 
 // For Direct3D 12, use:
 //    D3D12_INPUT_LAYOUT_DESC desc = { layout, 2 };
-//    if ( FAILED( reader->Initialize( desc ) ) )
+//    if ( FAILED( writer->Initialize( desc ) ) )
 
 auto vb = std::make_unique<uint8_t[]>(sizeof(Vertex) * nVerts);
 

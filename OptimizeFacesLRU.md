@@ -22,7 +22,7 @@ HRESULT OptimizeFacesLRU(
    uint32_t* faceRemap,
    uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
 
-HRESULT OptimizeFacesEx(
+HRESULT OptimizeFacesLRUEx(
    const uint32_t* indices, size_t nFaces,
    const uint32_t* attributes,
    uint32_t* faceRemap,

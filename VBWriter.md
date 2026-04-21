@@ -104,7 +104,7 @@ The `Initialize` and `GetElement` methods makes use of a Standard C++ Library co
 # Remarks
 The class does not support input layouts used for instancing.
 
-The **Release** method allows reusing an instance of this object.
+The `Release` method allows reusing an instance of this object.
 
 # Further reading
 

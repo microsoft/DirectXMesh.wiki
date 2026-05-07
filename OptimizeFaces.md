@@ -5,14 +5,14 @@ Reorders faces to improve post-transform vertex cache reuse using the Hoppe algo
 
 ```cpp
 HRESULT OptimizeFaces(
-   const uint16_t* indices, size_t nFaces,
+   const uint16_t* indices, size_t nFaces, size_t nVerts,
    const uint32_t* adjacency,
    uint32_t* faceRemap,
    uint32_t vertexCache = OPTFACES_V_DEFAULT,
    uint32_t restart = OPTFACES_R_DEFAULT );
 
  HRESULT OptimizeFacesEx(
-    const uint16_t* indices, size_t nFaces,
+    const uint16_t* indices, size_t nFaces, size_t nVerts,
     const uint32_t* adjacency, const uint32_t* attributes,
     uint32_t* faceRemap,
     uint32_t vertexCache = OPTFACES_V_DEFAULT,
@@ -21,14 +21,14 @@ HRESULT OptimizeFaces(
 
 ```cpp
 HRESULT OptimizeFaces(
-   const uint32_t* indices, size_t nFaces,
+   const uint32_t* indices, size_t nFaces, size_t nVerts,
    const uint32_t* adjacency,
    uint32_t* faceRemap,
    uint32_t vertexCache = OPTFACES_V_DEFAULT,
    uint32_t restart = OPTFACES_R_DEFAULT );
 
 HRESULT OptimizeFacesEx(
-   const uint32_t* indices, size_t nFaces,
+   const uint32_t* indices, size_t nFaces, size_t nVerts,
    const uint32_t* adjacency, const uint32_t* attributes,
    uint32_t* faceRemap,
    uint32_t vertexCache = OPTFACES_V_DEFAULT,
@@ -69,6 +69,8 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
 > There are models where the optimization fails to produce a faster ordering. For this reason, you should evaluate the original and optimized models with [[ComputeVertexCacheMissRate]]. If the new model is worse, use the original.
 
 Note that ``D3DXOptimizeFaces`` generated adjacency internally, but was low quality as it lacks access to the vertex position. Explicitly generating  with ``GenerateAdjacencyAndPointReps`` and then optimizing faces is more accurate and provides more programmer control.
+
+The *nVerts* parameter was added to these functions in the May 2026 release.
 
 # Example
 

@@ -5,12 +5,12 @@ Reorders faces to improve post-transform vertex cache reuse using the Forsyth al
 
 ```cpp
 HRESULT OptimizeFacesLRU(
-   const uint16_t* indices, size_t nFaces,
+   const uint16_t* indices, size_t nFaces, size_t nVerts,
    uint32_t* faceRemap,
    uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
 
 HRESULT OptimizeFacesLRUEx(
-   const uint16_t* indices, size_t nFaces,
+   const uint16_t* indices, size_t nFaces, size_t nVerts,
    const uint32_t* attributes,
    uint32_t* faceRemap,
    uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
@@ -18,12 +18,12 @@ HRESULT OptimizeFacesLRUEx(
 
 ```cpp
 HRESULT OptimizeFacesLRU(
-   const uint32_t* indices, size_t nFaces,
+   const uint32_t* indices, size_t nFaces, size_t nVerts,
    uint32_t* faceRemap,
    uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
 
 HRESULT OptimizeFacesLRUEx(
-   const uint32_t* indices, size_t nFaces,
+   const uint32_t* indices, size_t nFaces, size_t nVerts,
    const uint32_t* attributes,
    uint32_t* faceRemap,
    uint32_t lruCacheSize = OPTFACES_LRU_DEFAULT );
@@ -58,6 +58,8 @@ The primary benefits of using Forsyth's algorithm are:
 Degenerate and 'unused' faces are skipped by the optimization, so they do not appear in the remap order.
 
 > There are models where the optimization fails to produce a faster ordering. For this reason, you should evaluate the original and optimized models with [[ComputeVertexCacheMissRate]]. If the new model is worse, use the original.
+
+The *nVerts* parameter was added to these functions in the May 2026 release.
 
 # Example
 

@@ -94,7 +94,7 @@ for( size_t j = 0; j < nVerts; ++j )
    pos[ j ] = mesh->vertices[ j ].position;
 
 auto adj = std::make_unique<uint32_t[]>(mesh->indices.size());
-if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
+if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces, nVerts,
    pos.get(), nVerts, 0.f, nullptr, adj.get() ) ) )
    // Error
 

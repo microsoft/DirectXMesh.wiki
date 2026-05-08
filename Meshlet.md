@@ -1,0 +1,26 @@
+# Header
+
+# Meshlet
+
+```cpp
+struct Meshlet
+{
+    uint32_t VertCount;
+    uint32_t VertOffset;
+    uint32_t PrimCount;
+    uint32_t PrimOffset;
+};
+```
+
+# MeshletTriangle
+
+Encodes a triangle in a 30-bit structure that can be packed into `uint32_t` DWORD.
+
+```cpp
+struct MeshletTriangle
+{
+    uint32_t i0 : 10;
+    uint32_t i1 : 10;
+    uint32_t i2 : 10;
+};
+```

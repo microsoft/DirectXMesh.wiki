@@ -25,7 +25,7 @@ _vbDecl_: Input layout description, which is _nDecl_ elements long.
 
 # Returns
 
-None.
+True indicates a valid input layout.
 
 # Exceptions
 

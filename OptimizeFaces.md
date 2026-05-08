@@ -43,9 +43,9 @@ _faceRemap_ is an array describing the reordering, and must have _nFaces_ entrie
 
 > Note this matches the D3DXMesh::Optimize method and D3DXOptimizeFaces function definitions of the face remap array.
 
-_vertexCache_ is the size of the vertex cache to assume for the optimization. If ``OPTFACES_STRIPORDER`` is provided, then the vertex cache simulation is not used and the faces are put in "strip order". This number should typically range from 0 to 32.
+_vertexCache_ is the size of the vertex cache to assume for the optimization. If ``OPTFACES_V_STRIPORDER`` is provided, then the vertex cache simulation is not used and the faces are put in "strip order". This number should typically range from 0 to 32.
 
-_restart_ is a threshold used to control when strips are restarted based. This number must be less than or equal to _vertexCache_, and is ignored for ``OPTFACES_STRIPORDER``.
+_restart_ is a threshold used to control when strips are restarted based. This number must be less than or equal to _vertexCache_, and is ignored for ``OPTFACES_V_STRIPORDER``.
 
 # Returns
 
@@ -60,7 +60,7 @@ These functions make use of *Standard C++ Library* containers so can throw C++ e
 # Remarks
 This implements the same algorithm as D3DX with explicit control over the simulated vertex cache size. ``OPTFACES_V_DEFAULT`` / ``OPTFACES_R_DEFAULT`` is the same value that ``D3DXOptimizeFaces`` used (.e. ``D3DXMESHOPT_DEVICEINDEPENDENT``).
 
-Some vendors support a Direct3D 9 query ``D3DQUERYTYPE_VCACHE`` that reports the vertex cache optimization settings that are device specific. If OptMethod is 0, use ``OPTFACES_STRIPORDER``, otherwise pass CacheSize as _vertexCache_ and MagicNumber as _restart_. For some example code for checking this query, see [vcache.cpp](https://github.com/Microsoft/DirectXMesh/wiki/vcache.cpp).
+Some vendors support a Direct3D 9 query ``D3DQUERYTYPE_VCACHE`` that reports the vertex cache optimization settings that are device specific. If OptMethod is 0, use ``OPTFACES_V_STRIPORDER``, otherwise pass CacheSize as _vertexCache_ and MagicNumber as _restart_. For some example code for checking this query, see [vcache.cpp](https://github.com/Microsoft/DirectXMesh/wiki/vcache.cpp).
 
 Note that optimizing for a _vertexCache_ larger than is present on the hardware can result in poorer performance than the original mesh, so this value should be picked either for a known fixed device or conservatively.
 

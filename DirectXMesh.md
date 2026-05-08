@@ -144,6 +144,8 @@ The following standard parameters are used throughout the library:
 
 # Additional Information
 
+The `DIRECTX_MESH_VERSION` number indicates an API version. `123` would be version `1.2.3` and matches the CMakeLists.txt version value.
+
 [[Integration]]
 
 [Implementation](https://github.com/microsoft/DirectXTK/wiki/Implementation)

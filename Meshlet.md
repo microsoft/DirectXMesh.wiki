@@ -26,3 +26,7 @@ struct MeshletTriangle
     uint32_t i2 : 10;
 };
 ```
+
+# Constants
+
+The default values are `MESHLET_DEFAULT_MAX_VERTS` (128) and `MESHLET_DEFAULT_MAX_PRIMS` (128). The meshlet sizes can range from `MESHLET_MINIMUM_SIZE` (32) to `MESHLET_MAXIMUM_SIZE` (256).

@@ -70,9 +70,10 @@ if ( FAILED( mesh->Load( L"test.obj" ) ) )
    // Error
 
 size_t nFaces = mesh->indices.size() / 3;
+size_t nVerts = mesh->vertices.size();
 
 auto faceRemap = std::make_unique<uint32_t[]>(nFaces);
-if ( FAILED( OptimizeFacesLRU( mesh->indices.data(), nFaces,
+if ( FAILED( OptimizeFacesLRU( mesh->indices.data(), nFaces, nVerts,
    faceRemap.get() ) ) )
    // Error
 

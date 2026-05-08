@@ -1,7 +1,7 @@
 |[[DirectXMesh]]|
 |---|
 
-Returns the average cache miss ratio (ACMR) and average triangle vertex resuse (ATVR) for the post-transform vertex cache.
+Returns the average cache miss ratio (ACMR) and average triangle vertex reuse (ATVR) for the post-transform vertex cache.
 
 ```cpp
 void ComputeVertexCacheMissRate(

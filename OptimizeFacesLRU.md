@@ -39,6 +39,10 @@ _faceRemap_ is an array describing the reordering, and must have _nFaces_ entrie
 
 _lruCacheSize_ is the size of the vertex cache to simulate for the optimization. This number should range from 1 to 64, and defaults to 32.
 
+# Constants
+
+``OPTFACES_LRU_DEFAULT`` (32) default for the LRU algorithm.
+
 # Returns
 
 Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).

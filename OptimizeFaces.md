@@ -47,6 +47,13 @@ _vertexCache_ is the size of the vertex cache to assume for the optimization. If
 
 _restart_ is a threshold used to control when strips are restarted based. This number must be less than or equal to _vertexCache_, and is ignored for ``OPTFACES_V_STRIPORDER``.
 
+# Constants
+
+* ``OPTFACES_V_DEFAULT`` (12) was the default in the original D3DX9 implementation.
+* ``OPTFACES_R_DEFAULT`` (7) was the default in the original D3DX9 implementation.
+* ``OPTFACES_LRU_DEFAULT`` (32) default for the LRU algorithm.
+* ``OPTFACES_V_STRIPORDER`` indicates `OptimizeFaces` should just put it into tri strip order but not v-cache optimized.
+
 # Returns
 
 Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).

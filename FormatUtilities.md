@@ -8,7 +8,7 @@ bool IsValidVB(DXGI_FORMAT fmt);
 ```
 
 ```cpp
-bool IsValidIB(_In_ DXGI_FORMAT fmt);
+constexpr bool IsValidIB(_In_ DXGI_FORMAT fmt);
 ```
 
 ```cpp

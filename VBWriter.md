@@ -108,4 +108,4 @@ The `Release` method allows reusing an instance of this object.
 
 # Further reading
 
-[Semantics](https://docs.microsoft.com/windows/win32/direct3dhlsl/dx-graphics-hlsl-semantics)
+[Semantics](https://learn.microsoft.com/windows/win32/direct3dhlsl/dx-graphics-hlsl-semantics)

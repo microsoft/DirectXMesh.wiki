@@ -2,7 +2,7 @@ In addition to the [[DirectXMesh]] library and [[meshconvert]] tool, this reposi
 
 # FlexibleVertexFormat.h
 
-This header provides helpers for working with Direct3D 9 era [FVF codes](https://docs.microsoft.com/windows/win32/direct3d9/fixed-function-fvf-codes) and vertex decls. These are often written into older file formats like [[SDKMESH and X Files|Geometry formats]].
+This header provides helpers for working with Direct3D 9 era [FVF codes](https://learn.microsoft.com/windows/win32/direct3d9/fixed-function-fvf-codes) and vertex decls. These are often written into older file formats like [[SDKMESH and X Files|Geometry formats]].
 
 See [[FlexibleVertexFormat]] for full documentation on this header.
 

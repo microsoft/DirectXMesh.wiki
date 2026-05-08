@@ -31,4 +31,4 @@ These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 
-Depending on Direct3D hardware feature level, some 'valid' DXGI formats may not be supported by the given device at runtime. Refer to [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d12/hardware-feature-levels) for details.
+Depending on Direct3D hardware feature level, some 'valid' DXGI formats may not be supported by the given device at runtime. Refer to [Microsoft Learn](https://learn.microsoft.com/windows/win32/direct3d12/hardware-feature-levels) for details.

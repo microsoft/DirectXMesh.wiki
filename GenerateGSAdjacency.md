@@ -33,4 +33,4 @@ These functions assume the triangular mesh description, pointrep, and adjacency 
 
 # Further Reading
 
-[Primitive Topologies](https://docs.microsoft.com/windows/win32/direct3d11/d3d10-graphics-programming-guide-primitive-topologies)
+[Primitive Topologies](https://learn.microsoft.com/windows/win32/direct3d11/d3d10-graphics-programming-guide-primitive-topologies)

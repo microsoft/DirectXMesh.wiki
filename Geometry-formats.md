@@ -16,7 +16,7 @@ CMO is supported as a runtime format for DirectXTK's Model class.
 
 [Visual Studio Starter Kit](https://aka.ms/vs3dkitwin) ([VSD3DStarter.h](https://github.com/microsoftarchive/msdn-code-gallery-community-s-z/blob/master/Visual%20Studio%203D%20Starter%20Kit%20(Windows%208.1)/%5BC%2B%2B%5D-Visual%20Studio%203D%20Starter%20Kit%20(Windows%208.1)/C%2B%2B/VSD3DStarter.h))
 
-[Visual Studio content pipeline](https://docs.microsoft.com/visualstudio/designers/working-with-3-d-assets-for-games-and-apps)
+[Visual Studio content pipeline](https://learn.microsoft.com/visualstudio/designers/working-with-3-d-assets-for-games-and-apps)
 
 [DirectX Tool Kit](https://go.microsoft.com/fwlink/?LinkId=248929) ([ModelLoadCMO.cpp](https://github.com/microsoft/DirectXTK/blob/main/Src/ModelLoadCMO.cpp))
 
@@ -87,4 +87,4 @@ The XFile APIs are only supported by the legacy DirectX SDK in the D3DX9 DLL.
 
 The binary version of X files were intended as a runtime format, but the text version of X files have become a source file used by various community model libraries, and is supported by various freeware tools.
 
-See [Microsoft docs](https://docs.microsoft.com/windows/win32/direct3d9/dx9-graphics-reference-x-file-format)
+See [Microsoft docs](https://learn.microsoft.com/windows/win32/direct3d9/dx9-graphics-reference-x-file-format)

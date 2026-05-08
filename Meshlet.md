@@ -16,7 +16,7 @@ struct Meshlet
 
 # MeshletTriangle
 
-Encodes a triangle in a 30-bit structure that can be packed into `uint32_t` DWORD.
+Encodes a triangle in a 30-bit structure that can be packed into a `uint32_t` DWORD.
 
 ```cpp
 struct MeshletTriangle

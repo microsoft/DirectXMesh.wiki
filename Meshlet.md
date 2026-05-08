@@ -1,4 +1,6 @@
-# Header
+# Usage
+
+These structures are used with the [[ComputeMeshlets]] and [[ComputeCullData]] functions.
 
 # Meshlet
 

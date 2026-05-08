@@ -93,7 +93,7 @@ if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
    // Error
 
 auto faceRemap = std::make_unique<uint32_t[]>(nFaces);
-if ( FAILED( OptimizeFaces( mesh->indices.data(), nFaces, adj.get(),
+if ( FAILED( OptimizeFaces( mesh->indices.data(), nFaces, nVerts, adj.get(),
    faceRemap.get() ) ) )
    // Error
 

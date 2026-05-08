@@ -51,8 +51,7 @@ _restart_ is a threshold used to control when strips are restarted based. This n
 
 * ``OPTFACES_V_DEFAULT`` (12) was the default in the original D3DX9 implementation.
 * ``OPTFACES_R_DEFAULT`` (7) was the default in the original D3DX9 implementation.
-* ``OPTFACES_LRU_DEFAULT`` (32) default for the LRU algorithm.
-* ``OPTFACES_V_STRIPORDER`` indicates `OptimizeFaces` should just put it into tri strip order but not v-cache optimized.
+* ``OPTFACES_V_STRIPORDER`` (0) indicates `OptimizeFaces` should just put it into tri strip order but not v-cache optimized.
 
 # Returns
 

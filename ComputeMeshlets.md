@@ -32,7 +32,7 @@ HRESULT ComputeMeshlets(
     const uint16_t* indices, size_t nFaces,
     const XMFLOAT3* positions, size_t nVerts,
     const std::pair<size_t, size_t>* subsets, size_t nSubsets,
-    _In_reads_opt_(nFaces * 3) const uint32_t* adjacency,
+    const uint32_t* adjacency,
     std::vector<Meshlet>& meshlets,
     std::vector<uint8_t>& uniqueVertexIB,
     std::vector<MeshletTriangle>& primitiveIndices,

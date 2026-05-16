@@ -9,6 +9,7 @@ https://go.microsoft.com/fwlink/?LinkID=324981
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXMesh?style=for-the-badge)
 ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXMesh?style=for-the-badge)
 ![Vcpkg Version](https://img.shields.io/vcpkg/v/directxmesh?style=for-the-badge)
+![WinGet Package Version](https://img.shields.io/winget/v/Microsoft.DirectX.Mesh?style=for-the-badge&label=winget)
 
 ![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2189?label=BUILD%20%28VS%202022%29&style=for-the-badge)
 ![Azure DevOps GDK VS 2022](https://img.shields.io/azure-devops/build/mscodehub/c083e54b-cdc7-4b8b-8bf6-0d874500b610/2191?label=BUILD%20%28GDK%28VS%202022%29&&style=for-the-badge)

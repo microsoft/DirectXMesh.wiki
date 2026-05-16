@@ -21,6 +21,9 @@ https://go.microsoft.com/fwlink/?LinkID=324981
 ![GitHub Actions test suite VS 2022/VS2026](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXMesh/test.yml?style=for-the-badge&label=TEST%20SUITE%20(VS%202026))
 ![GitHub Actions native arm64 build](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXMesh/arm64.yml?style=for-the-badge&label=TEST%20SUITE%20(ARM64))
 
+![GitHub Actions Workflow Build Verification Test x64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXMesh/bvt.yml?style=for-the-badge&label=BVT%20(x64))
+![GitHub Actions Workflow Build Verification Test arm64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXMesh/arm64bvt.yml?style=for-the-badge&label=BVT%20(ARM64))
+
 ![DirectX Logo](https://github.com/Microsoft/DirectXMesh/wiki/X_jpg.jpg) **DirectXMesh**, a shared source library for performing various geometry content processing operations including generating normals and tangent frames, triangle adjacency computations, vertex cache optimization, and meshlet generation.
 
 See this [blog post](https://walbourn.github.io/directxmesh/) for an overview. For some recent changes, see [this blog post](https://walbourn.github.io/github-project-updates-2025/).

@@ -24,6 +24,7 @@ https://go.microsoft.com/fwlink/?LinkID=324981
 
 ![GitHub Actions Workflow Build Verification Test x64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXMesh/bvt.yml?style=for-the-badge&label=BVT%20(x64))
 ![GitHub Actions Workflow Build Verification Test arm64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXMesh/arm64bvt.yml?style=for-the-badge&label=BVT%20(ARM64))
+![GitHub Actions Workflow Super-Linter](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXMesh/lint.yml?style=for-the-badge&label=LINT)
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXMesh/wiki/X_jpg.jpg) **DirectXMesh**, a shared source library for performing various geometry content processing operations including generating normals and tangent frames, triangle adjacency computations, vertex cache optimization, and meshlet generation.
 

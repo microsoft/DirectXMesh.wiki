@@ -78,6 +78,7 @@ For a list of known vulnerabilities, see [GitHub](https://github.com/microsoft/D
 A [minisign](https://jedisct1.github.io/minisign/) signature file is attached to the GitHub release. To verify the signature, download the `.minisig` file and `.zip` and run:
 
 ```
+winget install --id jedisct1.minisign -e
 minisign -Vm DirectXMesh-???.zip -P RWTzwEYN1MsFqkM7jZSD40qno+B4scRpbEYkiAvP6fpEE1D+r/IA9Dqc
 ```
 

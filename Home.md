@@ -83,7 +83,7 @@ When you submit a pull request, a CLA bot will automatically determine whether y
 
 Tests for new features should also be submitted as a PR to the [Test Suite](https://github.com/walbourn/directxmeshtest/wiki) repository.
 
-Information on coding-style can be found [here](https://github.com/microsoft/DirectXTK/wiki/Implementation).
+Information on coding-style can be found [[here|Implementation]].
 
 # Code of Conduct
 

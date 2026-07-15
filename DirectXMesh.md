@@ -148,4 +148,4 @@ The `DIRECTX_MESH_VERSION` number indicates an API version. `123` would be versi
 
 [[Integration]]
 
-[Implementation](https://github.com/microsoft/DirectXTK/wiki/Implementation)
+[[Implementation]]

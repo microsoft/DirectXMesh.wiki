@@ -105,6 +105,7 @@ Thanks to Matt Hurliman for his contribution of the meshlet generation functions
 
 Thanks to Adrian Stone (Game Angst) for the public domain implementation of Tom Forsyth's linear-speed vertex cache optimization, and thanks to Tom Forsyth for his contribution.
 
-Thanks to Andrew Farrier and Scott Matloff for their on-going help with code reviews.
+Thanks to Andrew Farrier, Jon Martin, and Scott Matloff for their help with code reviews.
 
+Thanks to Shawn Hargreaves and Nada Ouf for their continued support for this library.
 

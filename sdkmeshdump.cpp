@@ -26,11 +26,21 @@
 using namespace DirectX;
 
 //--------------------------------------------------------------------------------------
-struct handle_closer { void operator()(HANDLE h) noexcept { if (h) CloseHandle(h); } };
+struct handle_closer
+{
+    void operator()(HANDLE h) noexcept
+    {
+        if (h)
+            CloseHandle(h);
+    }
+};
 
 using ScopedHandle = std::unique_ptr<void, handle_closer>;
 
-inline HANDLE safe_handle(HANDLE h) noexcept { return (h == INVALID_HANDLE_VALUE) ? nullptr : h; }
+inline HANDLE safe_handle(HANDLE h) noexcept
+{
+    return (h == INVALID_HANDLE_VALUE) ? nullptr : h;
+}
 
 //--------------------------------------------------------------------------------------
 namespace DXUT
@@ -52,7 +62,6 @@ namespace DXUT
     //      IB data
     // }
 
-
     // .SDDKANIM files
 
     // SDKANIMATION_FILE_HEADER
@@ -65,45 +74,45 @@ namespace DXUT
     // D3DDECLUSAGE_BLENDINDICES / D3DDECLTYPE_UBYTE4)?
     // (D3DDECLUSAGE_NORMAL / D3DDECLTYPE_FLOAT3, D3DDECLTYPE_FLOAT16_4, D3DDECLTYPE_SHORT4N, D3DDECLTYPE_UBYTE4N, or D3DDECLTYPE_DEC3N)?
     // (D3DDECLUSAGE_COLOR / D3DDECLTYPE_D3DCOLOR)?
-    // (D3DDECLUSAGE_TEXCOORD / D3DDECLTYPE_FLOAT1, D3DDECLTYPE_FLOAT2 or D3DDECLTYPE_FLOAT16_2, D3DDECLTYPE_FLOAT3 or D3DDECLTYPE_FLOAT16_4, D3DDECLTYPE_FLOAT4 or D3DDECLTYPE_FLOAT16_4)*
-    // (D3DDECLUSAGE_TANGENT / same as D3DDECLUSAGE_NORMAL)?
+    // (D3DDECLUSAGE_TEXCOORD / D3DDECLTYPE_FLOAT1, D3DDECLTYPE_FLOAT2 or D3DDECLTYPE_FLOAT16_2, D3DDECLTYPE_FLOAT3 or
+    // D3DDECLTYPE_FLOAT16_4, D3DDECLTYPE_FLOAT4 or D3DDECLTYPE_FLOAT16_4)* (D3DDECLUSAGE_TANGENT / same as D3DDECLUSAGE_NORMAL)?
     // (D3DDECLUSAGE_BINORMAL / same as D3DDECLUSAGE_NORMAL)?
 
     enum D3DDECLUSAGE
     {
-        D3DDECLUSAGE_POSITION = 0,
-        D3DDECLUSAGE_BLENDWEIGHT = 1,
+        D3DDECLUSAGE_POSITION     = 0,
+        D3DDECLUSAGE_BLENDWEIGHT  = 1,
         D3DDECLUSAGE_BLENDINDICES = 2,
-        D3DDECLUSAGE_NORMAL = 3,
-        D3DDECLUSAGE_TEXCOORD = 5,
-        D3DDECLUSAGE_TANGENT = 6,
-        D3DDECLUSAGE_BINORMAL = 7,
-        D3DDECLUSAGE_COLOR = 10,
+        D3DDECLUSAGE_NORMAL       = 3,
+        D3DDECLUSAGE_TEXCOORD     = 5,
+        D3DDECLUSAGE_TANGENT      = 6,
+        D3DDECLUSAGE_BINORMAL     = 7,
+        D3DDECLUSAGE_COLOR        = 10,
     };
 
     enum D3DDECLTYPE
     {
-        D3DDECLTYPE_FLOAT1 = 0,  // 1D float expanded to (value, 0., 0., 1.)
-        D3DDECLTYPE_FLOAT2 = 1,  // 2D float expanded to (value, value, 0., 1.)
-        D3DDECLTYPE_FLOAT3 = 2,  // 3D float expanded to (value, value, value, 1.)
-        D3DDECLTYPE_FLOAT4 = 3,  // 4D float
-        D3DDECLTYPE_D3DCOLOR = 4,  // 4D packed unsigned bytes mapped to 0. to 1. range
+        D3DDECLTYPE_FLOAT1   = 0, // 1D float expanded to (value, 0., 0., 1.)
+        D3DDECLTYPE_FLOAT2   = 1, // 2D float expanded to (value, value, 0., 1.)
+        D3DDECLTYPE_FLOAT3   = 2, // 3D float expanded to (value, value, value, 1.)
+        D3DDECLTYPE_FLOAT4   = 3, // 4D float
+        D3DDECLTYPE_D3DCOLOR = 4, // 4D packed unsigned bytes mapped to 0. to 1. range
         // Input is in D3DCOLOR format (ARGB) expanded to (R, G, B, A)
-        D3DDECLTYPE_UBYTE4 = 5,  // 4D unsigned byte
-        D3DDECLTYPE_UBYTE4N = 8,  // Each of 4 bytes is normalized by dividing to 255.0
-        D3DDECLTYPE_SHORT4N = 10,  // 4D signed short normalized (v[0]/32767.0,v[1]/32767.0,v[2]/32767.0,v[3]/32767.0)
-        D3DDECLTYPE_DEC3N = 14,  // 3D signed 10 10 10 format normalized and expanded to (v[0]/511.0, v[1]/511.0, v[2]/511.0, 1)
-        D3DDECLTYPE_FLOAT16_2 = 15,  // Two 16-bit floating point values, expanded to (value, value, 0, 1)
-        D3DDECLTYPE_FLOAT16_4 = 16,  // Four 16-bit floating point values
+        D3DDECLTYPE_UBYTE4    = 5,  // 4D unsigned byte
+        D3DDECLTYPE_UBYTE4N   = 8,  // Each of 4 bytes is normalized by dividing to 255.0
+        D3DDECLTYPE_SHORT4N   = 10, // 4D signed short normalized (v[0]/32767.0,v[1]/32767.0,v[2]/32767.0,v[3]/32767.0)
+        D3DDECLTYPE_DEC3N     = 14, // 3D signed 10 10 10 format normalized and expanded to (v[0]/511.0, v[1]/511.0, v[2]/511.0, 1)
+        D3DDECLTYPE_FLOAT16_2 = 15, // Two 16-bit floating point values, expanded to (value, value, 0, 1)
+        D3DDECLTYPE_FLOAT16_4 = 16, // Four 16-bit floating point values
 
-        D3DDECLTYPE_UNUSED = 17,  // When the type field in a decl is unused.
+        D3DDECLTYPE_UNUSED = 17,    // When the type field in a decl is unused.
 
         // These are extensions for DXGI-based versions of Direct3D
         D3DDECLTYPE_DXGI_R10G10B10A2_UNORM = 32 + DXGI_FORMAT_R10G10B10A2_UNORM,
-        D3DDECLTYPE_DXGI_R11G11B10_FLOAT = 32 + DXGI_FORMAT_R11G11B10_FLOAT,
+        D3DDECLTYPE_DXGI_R11G11B10_FLOAT   = 32 + DXGI_FORMAT_R11G11B10_FLOAT,
     };
 
-#pragma pack(push,4)
+#pragma pack(push, 4)
 
     struct D3DVERTEXELEMENT9
     {
@@ -120,21 +129,21 @@ namespace DXUT
     //--------------------------------------------------------------------------------------
     // Hard Defines for the various structures
     //--------------------------------------------------------------------------------------
-    constexpr uint32_t SDKMESH_FILE_VERSION = 101;
+    constexpr uint32_t SDKMESH_FILE_VERSION    = 101;
     constexpr uint32_t SDKMESH_FILE_VERSION_V2 = 200;
 
-    constexpr uint32_t MAX_VERTEX_ELEMENTS = 32;
-    constexpr uint32_t MAX_VERTEX_STREAMS = 16;
-    constexpr uint32_t MAX_FRAME_NAME = 100;
-    constexpr uint32_t MAX_MESH_NAME = 100;
-    constexpr uint32_t MAX_SUBSET_NAME = 100;
-    constexpr uint32_t MAX_MATERIAL_NAME = 100;
-    constexpr uint32_t MAX_TEXTURE_NAME = MAX_PATH;
-    constexpr uint32_t MAX_MATERIAL_PATH = MAX_PATH;
-    constexpr uint32_t INVALID_FRAME = uint32_t(-1);
-    constexpr uint32_t INVALID_MESH = uint32_t(-1);
-    constexpr uint32_t INVALID_MATERIAL = uint32_t(-1);
-    constexpr uint32_t INVALID_SUBSET = uint32_t(-1);
+    constexpr uint32_t MAX_VERTEX_ELEMENTS    = 32;
+    constexpr uint32_t MAX_VERTEX_STREAMS     = 16;
+    constexpr uint32_t MAX_FRAME_NAME         = 100;
+    constexpr uint32_t MAX_MESH_NAME          = 100;
+    constexpr uint32_t MAX_SUBSET_NAME        = 100;
+    constexpr uint32_t MAX_MATERIAL_NAME      = 100;
+    constexpr uint32_t MAX_TEXTURE_NAME       = MAX_PATH;
+    constexpr uint32_t MAX_MATERIAL_PATH      = MAX_PATH;
+    constexpr uint32_t INVALID_FRAME          = uint32_t(-1);
+    constexpr uint32_t INVALID_MESH           = uint32_t(-1);
+    constexpr uint32_t INVALID_MATERIAL       = uint32_t(-1);
+    constexpr uint32_t INVALID_SUBSET         = uint32_t(-1);
     constexpr uint32_t INVALID_ANIMATION_DATA = uint32_t(-1);
 
     //--------------------------------------------------------------------------------------
@@ -164,24 +173,24 @@ namespace DXUT
     enum FRAME_TRANSFORM_TYPE
     {
         FTT_RELATIVE = 0,
-        FTT_ABSOLUTE,		//This is not currently used but is here to support absolute transformations in the future
+        FTT_ABSOLUTE, // This is not currently used but is here to support absolute transformations in the future
     };
 
     //--------------------------------------------------------------------------------------
     // Structures.
     //--------------------------------------------------------------------------------------
-#pragma pack(push,8)
+#pragma pack(push, 8)
 
     struct SDKMESH_HEADER
     {
-        //Basic Info and sizes
+        // Basic Info and sizes
         uint32_t Version;
         uint8_t  IsBigEndian;
         uint64_t HeaderSize;
         uint64_t NonBufferDataSize;
         uint64_t BufferDataSize;
 
-        //Stats
+        // Stats
         uint32_t NumVertexBuffers;
         uint32_t NumIndexBuffers;
         uint32_t NumMeshes;
@@ -189,7 +198,7 @@ namespace DXUT
         uint32_t NumFrames;
         uint32_t NumMaterials;
 
-        //Offsets to Data
+        // Offsets to Data
         uint64_t VertexStreamHeadersOffset;
         uint64_t IndexStreamHeadersOffset;
         uint64_t MeshDataOffset;
@@ -200,11 +209,11 @@ namespace DXUT
 
     struct SDKMESH_VERTEX_BUFFER_HEADER
     {
-        uint64_t NumVertices;
-        uint64_t SizeBytes;
-        uint64_t StrideBytes;
+        uint64_t          NumVertices;
+        uint64_t          SizeBytes;
+        uint64_t          StrideBytes;
         D3DVERTEXELEMENT9 Decl[MAX_VERTEX_ELEMENTS];
-        uint64_t DataOffset;
+        uint64_t          DataOffset;
     };
 
     struct SDKMESH_INDEX_BUFFER_HEADER
@@ -217,12 +226,12 @@ namespace DXUT
 
     struct SDKMESH_MESH
     {
-        char Name[MAX_MESH_NAME];
-        uint8_t NumVertexBuffers;
+        char     Name[MAX_MESH_NAME];
+        uint8_t  NumVertexBuffers;
         uint32_t VertexBuffers[MAX_VERTEX_STREAMS];
         uint32_t IndexBuffer;
         uint32_t NumSubsets;
-        uint32_t NumFrameInfluences; //aka bones
+        uint32_t NumFrameInfluences; // aka bones
 
         DirectX::XMFLOAT3 BoundingBoxCenter;
         DirectX::XMFLOAT3 BoundingBoxExtents;
@@ -230,18 +239,18 @@ namespace DXUT
         union
         {
             uint64_t SubsetOffset;
-            INT* pSubsets;
+            INT*     pSubsets;
         };
         union
         {
-            uint64_t FrameInfluenceOffset;
+            uint64_t  FrameInfluenceOffset;
             uint32_t* pFrameInfluences;
         };
     };
 
     struct SDKMESH_SUBSET
     {
-        char Name[MAX_SUBSET_NAME];
+        char     Name[MAX_SUBSET_NAME];
         uint32_t MaterialID;
         uint32_t PrimitiveType;
         uint64_t IndexStart;
@@ -252,32 +261,32 @@ namespace DXUT
 
     struct SDKMESH_FRAME
     {
-        char Name[MAX_FRAME_NAME];
-        uint32_t Mesh;
-        uint32_t ParentFrame;
-        uint32_t ChildFrame;
-        uint32_t SiblingFrame;
+        char                Name[MAX_FRAME_NAME];
+        uint32_t            Mesh;
+        uint32_t            ParentFrame;
+        uint32_t            ChildFrame;
+        uint32_t            SiblingFrame;
         DirectX::XMFLOAT4X4 Matrix;
-        uint32_t AnimationDataIndex;		//Used to index which set of keyframes transforms this frame
+        uint32_t            AnimationDataIndex; // Used to index which set of keyframes transforms this frame
     };
 
     struct SDKMESH_MATERIAL
     {
-        char    Name[MAX_MATERIAL_NAME];
+        char Name[MAX_MATERIAL_NAME];
 
         // Use MaterialInstancePath
-        char    MaterialInstancePath[MAX_MATERIAL_PATH];
+        char MaterialInstancePath[MAX_MATERIAL_PATH];
 
         // Or fall back to d3d8-type materials
-        char    DiffuseTexture[MAX_TEXTURE_NAME];
-        char    NormalTexture[MAX_TEXTURE_NAME];
-        char    SpecularTexture[MAX_TEXTURE_NAME];
+        char DiffuseTexture[MAX_TEXTURE_NAME];
+        char NormalTexture[MAX_TEXTURE_NAME];
+        char SpecularTexture[MAX_TEXTURE_NAME];
 
         DirectX::XMFLOAT4 Diffuse;
         DirectX::XMFLOAT4 Ambient;
         DirectX::XMFLOAT4 Specular;
         DirectX::XMFLOAT4 Emissive;
-        float Power;
+        float             Power;
 
         uint64_t Force64_1;
         uint64_t Force64_2;
@@ -289,17 +298,17 @@ namespace DXUT
 
     struct SDKMESH_MATERIAL_V2
     {
-        char    Name[MAX_MATERIAL_NAME];
+        char Name[MAX_MATERIAL_NAME];
 
         // PBR materials
-        char    RMATexture[MAX_TEXTURE_NAME];
-        char    AlbedoTexture[MAX_TEXTURE_NAME];
-        char    NormalTexture[MAX_TEXTURE_NAME];
-        char    EmissiveTexture[MAX_TEXTURE_NAME];
+        char RMATexture[MAX_TEXTURE_NAME];
+        char AlbedoTexture[MAX_TEXTURE_NAME];
+        char NormalTexture[MAX_TEXTURE_NAME];
+        char EmissiveTexture[MAX_TEXTURE_NAME];
 
-        float   Alpha;
+        float Alpha;
 
-        char    Reserved[60];
+        char Reserved[60];
 
         uint64_t Force64_1;
         uint64_t Force64_2;
@@ -330,13 +339,13 @@ namespace DXUT
 
     struct SDKANIMATION_FRAME_DATA
     {
-        char FrameName[MAX_FRAME_NAME];
+        char     FrameName[MAX_FRAME_NAME];
         uint64_t DataOffset;
     };
 
 #pragma pack(pop)
 
-}; // namespace
+}; // namespace DXUT
 
 static_assert(sizeof(DXUT::D3DVERTEXELEMENT9) == 8, "Direct3D9 Decl structure size incorrect");
 static_assert(sizeof(DXUT::SDKMESH_HEADER) == 104, "SDK Mesh structure size incorrect");
@@ -353,25 +362,14 @@ static_assert(sizeof(DXUT::SDKANIMATION_FRAME_DATA) == 112, "SDK Mesh structure 
 
 namespace
 {
-    HRESULT LoadDataFromFile(_In_z_ const wchar_t* fileName,
-        std::unique_ptr<uint8_t[]>& data,
-        size_t& dataSize, bool anim)
+    HRESULT LoadDataFromFile(_In_z_ const wchar_t* fileName, std::unique_ptr<uint8_t[]>& data, size_t& dataSize, bool anim)
     {
         // open the file
 #if (_WIN32_WINNT >= 0x0602 /*_WIN32_WINNT_WIN8*/)
-        ScopedHandle hFile(safe_handle(CreateFile2(fileName,
-            GENERIC_READ,
-            FILE_SHARE_READ,
-            OPEN_EXISTING,
-            nullptr)));
+        ScopedHandle hFile(safe_handle(CreateFile2(fileName, GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING, nullptr)));
 #else
-        ScopedHandle hFile(safe_handle(CreateFileW(fileName,
-            GENERIC_READ,
-            FILE_SHARE_READ,
-            nullptr,
-            OPEN_EXISTING,
-            FILE_ATTRIBUTE_NORMAL,
-            nullptr)));
+        ScopedHandle hFile(
+            safe_handle(CreateFileW(fileName, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr)));
 #endif
         if (!hFile)
             return HRESULT_FROM_WIN32(GetLastError());
@@ -429,9 +427,8 @@ namespace
         return S_OK;
     }
 
-
     //---------------------------------------------------------------------------------
-    bool DumpAnimation(const wchar_t* fname, const uint8_t* meshData, size_t dataSize)
+    bool DumpAnimation(wchar_t const* fname, uint8_t const* meshData, size_t dataSize)
     {
         using namespace DXUT;
 
@@ -461,20 +458,23 @@ namespace
             return false;
         }
 
-        const wchar_t* type = nullptr;
+        wchar_t const* type = nullptr;
         switch (header->FrameTransformType)
         {
         case FTT_RELATIVE: type = L"Relative"; break;
         case FTT_ABSOLUTE: type = L"Absolute"; break;
 
-        default:
-            wprintf(L"ERROR: Unknown frame transform type %u\n", header->FrameTransformType);
-            return false;
+        default:           wprintf(L"ERROR: Unknown frame transform type %u\n", header->FrameTransformType); return false;
         }
 
-        wprintf(L"ANIM %ls\n\tVersion %u, %ls\n\t%u frames, %u keys, %ls, %u FPS\n", fname,
-            header->Version, (header->IsBigEndian) ? L"BigEndian" : L"LittleEndian",
-            header->NumFrames, header->NumAnimationKeys, type, header->AnimationFPS);
+        wprintf(L"ANIM %ls\n\tVersion %u, %ls\n\t%u frames, %u keys, %ls, %u FPS\n",
+            fname,
+            header->Version,
+            (header->IsBigEndian) ? L"BigEndian" : L"LittleEndian",
+            header->NumFrames,
+            header->NumAnimationKeys,
+            type,
+            header->AnimationFPS);
 
         if (dataSize < header->AnimationDataOffset
             || (dataSize < (header->AnimationDataOffset + header->NumFrames * sizeof(SDKANIMATION_FRAME_DATA))))
@@ -491,8 +491,7 @@ namespace
 
             size_t base = size_t(frameArray[j].DataOffset) + sizeof(SDKANIMATION_FILE_HEADER);
 
-            if (dataSize < base
-                || (dataSize < (base + header->NumAnimationKeys * sizeof(SDKANIMATION_DATA))))
+            if (dataSize < base || (dataSize < (base + header->NumAnimationKeys * sizeof(SDKANIMATION_DATA))))
             {
                 wprintf(L"ERROR: Not enough data in file for animation key\n");
                 return false;
@@ -502,9 +501,8 @@ namespace
         return true;
     }
 
-
     //---------------------------------------------------------------------------------
-    void DumpDecl(const DXUT::D3DVERTEXELEMENT9* decl, size_t max)
+    void DumpDecl(DXUT::D3DVERTEXELEMENT9 const* decl, size_t max)
     {
         using namespace DXUT;
 
@@ -521,61 +519,60 @@ namespace
                 wprintf(L"WARNING: Direct3D9 era tessellation not supported, method %u\n", decl[j].Method);
             }
 
-            const wchar_t* usage = nullptr;
+            wchar_t const* usage = nullptr;
             switch (decl[j].Usage)
             {
-            case D3DDECLUSAGE_POSITION: usage = L"POSITION"; break;
-            case D3DDECLUSAGE_BLENDWEIGHT: usage = L"BLENDWEIGHT"; break;
+            case D3DDECLUSAGE_POSITION:     usage = L"POSITION"; break;
+            case D3DDECLUSAGE_BLENDWEIGHT:  usage = L"BLENDWEIGHT"; break;
             case D3DDECLUSAGE_BLENDINDICES: usage = L"BLENDINDICES"; break;
-            case D3DDECLUSAGE_NORMAL: usage = L"NORMAL"; break;
-            case D3DDECLUSAGE_TEXCOORD: usage = L"TEXCOORD"; break;
-            case D3DDECLUSAGE_TANGENT: usage = L"TANGENT"; break;
-            case D3DDECLUSAGE_BINORMAL: usage = L"BINORMAL"; break;
-            case D3DDECLUSAGE_COLOR: usage = L"COLOR"; break;
-            default: usage = L"*Uknown*"; break;
+            case D3DDECLUSAGE_NORMAL:       usage = L"NORMAL"; break;
+            case D3DDECLUSAGE_TEXCOORD:     usage = L"TEXCOORD"; break;
+            case D3DDECLUSAGE_TANGENT:      usage = L"TANGENT"; break;
+            case D3DDECLUSAGE_BINORMAL:     usage = L"BINORMAL"; break;
+            case D3DDECLUSAGE_COLOR:        usage = L"COLOR"; break;
+            default:                        usage = L"*Uknown*"; break;
             }
 
-            const wchar_t* format = nullptr;
+            wchar_t const* format = nullptr;
             switch (decl[j].Type)
             {
-            case D3DDECLTYPE_FLOAT1: format = L"DXGI_FORMAT_R32_FLOAT"; break;
-            case D3DDECLTYPE_FLOAT2: format = L"DXGI_FORMAT_R32G32_FLOAT"; break;
-            case D3DDECLTYPE_FLOAT3: format = L"DXGI_FORMAT_R32G32B32_FLOAT"; break;
-            case D3DDECLTYPE_FLOAT4: format = L"DXGI_FORMAT_R32G32B32A32_FLOAT"; break;
-            case D3DDECLTYPE_D3DCOLOR: format = L"DXGI_FORMAT_B8G8R8A8_UNORM"; break;
-            case D3DDECLTYPE_UBYTE4: format = L"DXGI_FORMAT_R8G8B8A8_UINT"; break;
-            case D3DDECLTYPE_UBYTE4N: format = L"DXGI_FORMAT_R8G8B8A8_UNORM"; break;
-            case D3DDECLTYPE_SHORT4N: format = L"DXGI_FORMAT_R16G16B16A16_SNORM"; break;
-            case D3DDECLTYPE_DEC3N: format = L"*D3DDECLTYPE_DEC3N*"; break;
-            case D3DDECLTYPE_FLOAT16_2: format = L"DXGI_FORMAT_R16G16_FLOAT"; break;
-            case D3DDECLTYPE_FLOAT16_4: format = L"DXGI_FORMAT_R16G16B16A16_FLOAT"; break;
+            case D3DDECLTYPE_FLOAT1:                 format = L"DXGI_FORMAT_R32_FLOAT"; break;
+            case D3DDECLTYPE_FLOAT2:                 format = L"DXGI_FORMAT_R32G32_FLOAT"; break;
+            case D3DDECLTYPE_FLOAT3:                 format = L"DXGI_FORMAT_R32G32B32_FLOAT"; break;
+            case D3DDECLTYPE_FLOAT4:                 format = L"DXGI_FORMAT_R32G32B32A32_FLOAT"; break;
+            case D3DDECLTYPE_D3DCOLOR:               format = L"DXGI_FORMAT_B8G8R8A8_UNORM"; break;
+            case D3DDECLTYPE_UBYTE4:                 format = L"DXGI_FORMAT_R8G8B8A8_UINT"; break;
+            case D3DDECLTYPE_UBYTE4N:                format = L"DXGI_FORMAT_R8G8B8A8_UNORM"; break;
+            case D3DDECLTYPE_SHORT4N:                format = L"DXGI_FORMAT_R16G16B16A16_SNORM"; break;
+            case D3DDECLTYPE_DEC3N:                  format = L"*D3DDECLTYPE_DEC3N*"; break;
+            case D3DDECLTYPE_FLOAT16_2:              format = L"DXGI_FORMAT_R16G16_FLOAT"; break;
+            case D3DDECLTYPE_FLOAT16_4:              format = L"DXGI_FORMAT_R16G16B16A16_FLOAT"; break;
             case D3DDECLTYPE_DXGI_R10G10B10A2_UNORM: format = L"DXGI_FORMAT_R10G10B10A2_UNORM"; break;
-            case D3DDECLTYPE_DXGI_R11G11B10_FLOAT: format = L"DXGI_FORMAT_R11G11B10_FLOAT"; break;
-            default: format = L"*Unknown*"; break;
+            case D3DDECLTYPE_DXGI_R11G11B10_FLOAT:   format = L"DXGI_FORMAT_R11G11B10_FLOAT"; break;
+            default:                                 format = L"*Unknown*"; break;
             }
 
             wprintf(L"\t\t\"%ls\", %u, %ls, %u, %u\n", usage, decl[j].UsageIndex, format, decl[j].Stream, decl[j].Offset);
         }
     }
 
-
     //---------------------------------------------------------------------------------
     template<typename index_t>
-    void DumpIB(UINT id, const index_t* ib, size_t count, bool full)
+    void DumpIB(UINT id, index_t const* ib, size_t count, bool full)
     {
         bool ellipsis = false;
 
         size_t nFaces = count / 3;
 
         size_t lowbound = 5;
-        size_t hibound = (nFaces > 5) ? (nFaces - 5) : 0;
+        size_t hibound  = (nFaces > 5) ? (nFaces - 5) : 0;
 
         wprintf(L"\tIB #%u - %zu indices (%zu faces) %ls\n", id, count, nFaces, (sizeof(index_t) == 2) ? L"IT_16BIT" : L"IT_32BIT");
 
         if (!full)
             return;
 
-        const index_t* iptr = ib;
+        index_t const* iptr = ib;
         for (size_t j = 0; j < nFaces; ++j, iptr += 3)
         {
             if ((j >= lowbound) && (j < hibound))
@@ -592,17 +589,15 @@ namespace
         }
     }
 
-
     //---------------------------------------------------------------------------------
-    bool DumpMesh(const wchar_t* fname, const uint8_t* meshData, size_t dataSize, bool fulldump)
+    bool DumpMesh(wchar_t const* fname, uint8_t const* meshData, size_t dataSize, bool fulldump)
     {
         using namespace DXUT;
 
         auto header = reinterpret_cast<const SDKMESH_HEADER*>(meshData);
 
-        size_t headerSize = sizeof(SDKMESH_HEADER)
-            + header->NumVertexBuffers * sizeof(SDKMESH_VERTEX_BUFFER_HEADER)
-            + header->NumIndexBuffers * sizeof(SDKMESH_INDEX_BUFFER_HEADER);
+        size_t headerSize = sizeof(SDKMESH_HEADER) + header->NumVertexBuffers * sizeof(SDKMESH_VERTEX_BUFFER_HEADER)
+                            + header->NumIndexBuffers * sizeof(SDKMESH_INDEX_BUFFER_HEADER);
         if (header->HeaderSize != headerSize)
         {
             wprintf(L"ERROR: Not a valid SDKMESH file\n");
@@ -623,7 +618,10 @@ namespace
 
         if (header->Version != SDKMESH_FILE_VERSION && header->Version != SDKMESH_FILE_VERSION_V2)
         {
-            wprintf(L"ERROR: Unsupported SDKMESH file version %u. Requires %u or %u\n", header->Version, SDKMESH_FILE_VERSION, SDKMESH_FILE_VERSION_V2);
+            wprintf(L"ERROR: Unsupported SDKMESH file version %u. Requires %u or %u\n",
+                header->Version,
+                SDKMESH_FILE_VERSION,
+                SDKMESH_FILE_VERSION_V2);
             return false;
         }
 
@@ -657,9 +655,16 @@ namespace
             return false;
         }
 
-        wprintf(L"SDKMESH %ls\n\tVersion %u, %ls\n\t%u meshes, %u VBs, %u IBs, %u subsets, %u frames, %u materials\n", fname,
-            header->Version, (header->IsBigEndian) ? L"BigEndian" : L"LittleEndian",
-            header->NumMeshes, header->NumVertexBuffers, header->NumIndexBuffers, header->NumTotalSubsets, header->NumFrames, header->NumMaterials);
+        wprintf(L"SDKMESH %ls\n\tVersion %u, %ls\n\t%u meshes, %u VBs, %u IBs, %u subsets, %u frames, %u materials\n",
+            fname,
+            header->Version,
+            (header->IsBigEndian) ? L"BigEndian" : L"LittleEndian",
+            header->NumMeshes,
+            header->NumVertexBuffers,
+            header->NumIndexBuffers,
+            header->NumTotalSubsets,
+            header->NumFrames,
+            header->NumMaterials);
 
         // Sub-headers
         if (dataSize < header->VertexStreamHeadersOffset
@@ -678,8 +683,7 @@ namespace
         }
         auto ibArray = reinterpret_cast<const SDKMESH_INDEX_BUFFER_HEADER*>(meshData + header->IndexStreamHeadersOffset);
 
-        if (dataSize < header->MeshDataOffset
-            || (dataSize < (header->MeshDataOffset + header->NumMeshes * sizeof(SDKMESH_MESH))))
+        if (dataSize < header->MeshDataOffset || (dataSize < (header->MeshDataOffset + header->NumMeshes * sizeof(SDKMESH_MESH))))
         {
             wprintf(L"ERROR: Not enough data in file for sub-headers\n");
             return false;
@@ -694,8 +698,7 @@ namespace
         }
         auto subsetArray = reinterpret_cast<const SDKMESH_SUBSET*>(meshData + header->SubsetDataOffset);
 
-        if (dataSize < header->FrameDataOffset
-            || (dataSize < (header->FrameDataOffset + header->NumFrames * sizeof(SDKMESH_FRAME))))
+        if (dataSize < header->FrameDataOffset || (dataSize < (header->FrameDataOffset + header->NumFrames * sizeof(SDKMESH_FRAME))))
         {
             wprintf(L"ERROR: Not enough data in file for sub-headers\n");
             return false;
@@ -709,34 +712,32 @@ namespace
             return false;
         }
 
-        const SDKMESH_MATERIAL* materialArray = nullptr;
+        const SDKMESH_MATERIAL*    materialArray    = nullptr;
         const SDKMESH_MATERIAL_V2* materialArray_v2 = nullptr;
         if (header->Version == DXUT::SDKMESH_FILE_VERSION_V2)
         {
-            materialArray_v2 = reinterpret_cast<const DXUT::SDKMESH_MATERIAL_V2*>(meshData + header->MaterialDataOffset);
+            materialArray_v2 = reinterpret_cast<DXUT::SDKMESH_MATERIAL_V2 const*>(meshData + header->MaterialDataOffset);
         }
         else
         {
-            materialArray = reinterpret_cast<const DXUT::SDKMESH_MATERIAL*>(meshData + header->MaterialDataOffset);
+            materialArray = reinterpret_cast<DXUT::SDKMESH_MATERIAL const*>(meshData + header->MaterialDataOffset);
         }
 
         // Buffer data
         uint64_t bufferDataOffset = header->HeaderSize + header->NonBufferDataSize;
-        if ((dataSize < bufferDataOffset)
-            || (dataSize < bufferDataOffset + header->BufferDataSize))
+        if ((dataSize < bufferDataOffset) || (dataSize < bufferDataOffset + header->BufferDataSize))
         {
             wprintf(L"ERROR: Not enough data in file for buffer data\n");
             return false;
         }
-        const uint8_t* bufferData = meshData + bufferDataOffset;
+        uint8_t const* bufferData = meshData + bufferDataOffset;
 
         // Vertex Buffers
         for (UINT j = 0; j < header->NumVertexBuffers; ++j)
         {
             auto& vh = vbArray[j];
 
-            if (dataSize < vh.DataOffset
-                || (dataSize < vh.DataOffset + vh.SizeBytes))
+            if (dataSize < vh.DataOffset || (dataSize < vh.DataOffset + vh.SizeBytes))
             {
                 wprintf(L"ERROR: Not enough data in file for VB\n");
                 return false;
@@ -752,28 +753,21 @@ namespace
         {
             auto& ih = ibArray[j];
 
-            if (dataSize < ih.DataOffset
-                || (dataSize < ih.DataOffset + ih.SizeBytes))
+            if (dataSize < ih.DataOffset || (dataSize < ih.DataOffset + ih.SizeBytes))
             {
                 wprintf(L"ERROR: Not enough data in file for IB\n");
                 return false;
             }
 
-            auto indices = reinterpret_cast<const uint8_t*>(bufferData + (ih.DataOffset - bufferDataOffset));
+            auto indices = reinterpret_cast<uint8_t const*>(bufferData + (ih.DataOffset - bufferDataOffset));
 
             switch (ih.IndexType)
             {
-            case DXUT::IT_16BIT:
-                DumpIB(j, reinterpret_cast<const uint16_t*>(indices), static_cast<size_t>(ih.NumIndices), fulldump);
-                break;
+            case DXUT::IT_16BIT: DumpIB(j, reinterpret_cast<uint16_t const*>(indices), static_cast<size_t>(ih.NumIndices), fulldump); break;
 
-            case DXUT::IT_32BIT:
-                DumpIB(j, reinterpret_cast<const uint32_t*>(indices), static_cast<size_t>(ih.NumIndices), fulldump);
-                break;
+            case DXUT::IT_32BIT: DumpIB(j, reinterpret_cast<uint32_t const*>(indices), static_cast<size_t>(ih.NumIndices), fulldump); break;
 
-            default:
-                wprintf(L"WARNING: Unknown index type for IB #%u", j);
-                break;
+            default:             wprintf(L"WARNING: Unknown index type for IB #%u", j); break;
             }
         }
 
@@ -784,9 +778,7 @@ namespace
         {
             auto& mh = meshArray[meshIndex];
 
-            if (!mh.NumSubsets
-                || !mh.NumVertexBuffers
-                || mh.IndexBuffer >= header->NumIndexBuffers
+            if (!mh.NumSubsets || !mh.NumVertexBuffers || mh.IndexBuffer >= header->NumIndexBuffers
                 || mh.VertexBuffers[0] >= header->NumVertexBuffers)
             {
                 wprintf(L"WARNING: Invalid mesh '%hs' found - #%u\n", mh.Name, meshIndex);
@@ -802,8 +794,14 @@ namespace
                     wcscat_s(str, tmp);
                 }
 
-                wprintf(L"\t Mesh #%u '%hs'\n\t\t%u VBs [%ls ], %u IB, %u subsets, %u bones\n", meshIndex, mh.Name,
-                    mh.NumVertexBuffers, str, mh.IndexBuffer, mh.NumSubsets, mh.NumFrameInfluences);
+                wprintf(L"\t Mesh #%u '%hs'\n\t\t%u VBs [%ls ], %u IB, %u subsets, %u bones\n",
+                    meshIndex,
+                    mh.Name,
+                    mh.NumVertexBuffers,
+                    str,
+                    mh.IndexBuffer,
+                    mh.NumSubsets,
+                    mh.NumFrameInfluences);
 
                 wprintf(L"\t\tBoundsMin: (%f,%f,%f)\n",
                     double(mh.BoundingBoxCenter.x) - double(mh.BoundingBoxExtents.x),
@@ -814,8 +812,7 @@ namespace
                     double(mh.BoundingBoxCenter.y) + double(mh.BoundingBoxExtents.y),
                     double(mh.BoundingBoxCenter.z) + double(mh.BoundingBoxExtents.z));
 
-                if (dataSize < mh.SubsetOffset
-                    || (dataSize < mh.SubsetOffset + mh.NumSubsets * sizeof(UINT)))
+                if (dataSize < mh.SubsetOffset || (dataSize < mh.SubsetOffset + mh.NumSubsets * sizeof(UINT)))
                 {
                     wprintf(L"ERROR: Not enough data in file for subset\n");
                     return false;
@@ -837,39 +834,50 @@ namespace
                     {
                         auto& subset = subsetArray[sIndex];
 
-                        const wchar_t* primType = nullptr;
+                        wchar_t const* primType = nullptr;
                         switch (subset.PrimitiveType)
                         {
-                        case DXUT::PT_TRIANGLE_LIST:        primType = L"TriangleList"; break;
-                        case DXUT::PT_TRIANGLE_STRIP:       primType = L"TriangleStrip"; break;
-                        case DXUT::PT_LINE_LIST:            primType = L"LineList"; break;
-                        case DXUT::PT_LINE_STRIP:           primType = L"LineStrip"; break;
-                        case DXUT::PT_POINT_LIST:           primType = L"PointList"; break;
-                        case DXUT::PT_TRIANGLE_LIST_ADJ:    primType = L"TriangleListAdj"; break;
-                        case DXUT::PT_TRIANGLE_STRIP_ADJ:   primType = L"TriangleStripAdj"; break;
-                        case DXUT::PT_LINE_LIST_ADJ:        primType = L"LineListAdj"; break;
-                        case DXUT::PT_LINE_STRIP_ADJ:       primType = L"LineStripAdj"; break;
+                        case DXUT::PT_TRIANGLE_LIST:      primType = L"TriangleList"; break;
+                        case DXUT::PT_TRIANGLE_STRIP:     primType = L"TriangleStrip"; break;
+                        case DXUT::PT_LINE_LIST:          primType = L"LineList"; break;
+                        case DXUT::PT_LINE_STRIP:         primType = L"LineStrip"; break;
+                        case DXUT::PT_POINT_LIST:         primType = L"PointList"; break;
+                        case DXUT::PT_TRIANGLE_LIST_ADJ:  primType = L"TriangleListAdj"; break;
+                        case DXUT::PT_TRIANGLE_STRIP_ADJ: primType = L"TriangleStripAdj"; break;
+                        case DXUT::PT_LINE_LIST_ADJ:      primType = L"LineListAdj"; break;
+                        case DXUT::PT_LINE_STRIP_ADJ:     primType = L"LineStripAdj"; break;
 
                         case DXUT::PT_QUAD_PATCH_LIST:
                         case DXUT::PT_TRIANGLE_PATCH_LIST:
                             wprintf(L"ERROR: Direct3D9 era tessellation not supported, found in subset %u '%hs'\n", sIndex, subset.Name);
                             break;
 
-                        default:
-                            primType = L"*Unknown*";
-                            break;
+                        default: primType = L"*Unknown*"; break;
                         }
 
                         if (primType)
                         {
                             if (subset.MaterialID == INVALID_MATERIAL || subset.MaterialID >= header->NumMaterials)
                             {
-                                wprintf(L"WARNING: Subset %u '%hs' has invalid material index (%u, %u)\n", sIndex, subset.Name, subset.MaterialID, header->NumMaterials);
+                                wprintf(L"WARNING: Subset %u '%hs' has invalid material index (%u, %u)\n",
+                                    sIndex,
+                                    subset.Name,
+                                    subset.MaterialID,
+                                    header->NumMaterials);
                             }
                             else
                             {
-                                wprintf(L"\t\t Subset %u '%hs'\n\t\t\t material %u, %ls\n\t\t\tindex start %llu, index count %llu\n\t\t\tvertex start %llu, vertex count %llu\n", sIndex, subset.Name,
-                                    subset.MaterialID, primType, subset.IndexStart, subset.IndexCount, subset.VertexStart, subset.VertexCount);
+                                wprintf(
+                                    L"\t\t Subset %u '%hs'\n\t\t\t material %u, %ls\n\t\t\tindex start %llu, index count "
+                                    L"%llu\n\t\t\tvertex start %llu, vertex count %llu\n",
+                                    sIndex,
+                                    subset.Name,
+                                    subset.MaterialID,
+                                    primType,
+                                    subset.IndexStart,
+                                    subset.IndexCount,
+                                    subset.VertexStart,
+                                    subset.VertexCount);
                             }
                         }
                     }
@@ -877,8 +885,7 @@ namespace
 
                 if (mh.NumFrameInfluences > 0)
                 {
-                    if (dataSize < mh.FrameInfluenceOffset
-                        || (dataSize < mh.FrameInfluenceOffset + mh.NumFrameInfluences * sizeof(UINT)))
+                    if (dataSize < mh.FrameInfluenceOffset || (dataSize < mh.FrameInfluenceOffset + mh.NumFrameInfluences * sizeof(UINT)))
                     {
                         wprintf(L"ERROR: Not enough data in file for frame influences\n");
                         return false;
@@ -896,7 +903,7 @@ namespace
 
                         if (fulldump)
                         {
-                            // TODO - 
+                            // TODO -
                         }
                     }
                 }
@@ -971,11 +978,23 @@ namespace
                 }
 
                 wprintf(L"\t\t A: (%f, %f, %f, %f)\n\t\t D: (%f, %f, %f, %f)\n\t\t S: (%f, %f, %f, %f) ^%f\n\t\t E: (%f, %f, %f, %f)\n",
-                    double(mat.Ambient.x), double(mat.Ambient.y), double(mat.Ambient.z), double(mat.Ambient.w),
-                    double(mat.Diffuse.x), double(mat.Diffuse.y), double(mat.Diffuse.z), double(mat.Diffuse.w),
-                    double(mat.Specular.x), double(mat.Specular.y), double(mat.Specular.z), double(mat.Specular.w),
+                    double(mat.Ambient.x),
+                    double(mat.Ambient.y),
+                    double(mat.Ambient.z),
+                    double(mat.Ambient.w),
+                    double(mat.Diffuse.x),
+                    double(mat.Diffuse.y),
+                    double(mat.Diffuse.z),
+                    double(mat.Diffuse.w),
+                    double(mat.Specular.x),
+                    double(mat.Specular.y),
+                    double(mat.Specular.z),
+                    double(mat.Specular.w),
                     double(mat.Power),
-                    double(mat.Emissive.x), double(mat.Emissive.y), double(mat.Emissive.z), double(mat.Emissive.w));
+                    double(mat.Emissive.x),
+                    double(mat.Emissive.y),
+                    double(mat.Emissive.z),
+                    double(mat.Emissive.w));
             }
         }
 
@@ -1034,14 +1053,14 @@ namespace
                         wprintf(L"\t\t Animation %u\n", frame.AnimationDataIndex);
                     }
 
-                    // TODO - 
+                    // TODO -
                 }
             }
         }
 
         return true;
     }
-}
+} // namespace
 
 //---------------------------------------------------------------------------------
 int wmain(int argc, wchar_t* argv[])
@@ -1076,9 +1095,9 @@ int wmain(int argc, wchar_t* argv[])
             isanim = true;
     }
 
-    size_t dataSize = 0;
+    size_t                     dataSize = 0;
     std::unique_ptr<uint8_t[]> data;
-    HRESULT hr = LoadDataFromFile(argv[1], data, dataSize, isanim);
+    HRESULT                    hr = LoadDataFromFile(argv[1], data, dataSize, isanim);
     if (FAILED(hr))
     {
         wprintf(L"ERROR: failed to load %ls\n", argv[1]);

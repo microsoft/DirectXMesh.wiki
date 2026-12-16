@@ -9,8 +9,8 @@
 
 #include <wrl/client.h>
 
-#pragma comment(lib,"user32.lib")
-#pragma comment(lib,"d3d9.lib")
+#pragma comment(lib, "user32.lib")
+#pragma comment(lib, "d3d9.lib")
 
 using Microsoft::WRL::ComPtr;
 
@@ -24,13 +24,17 @@ int main()
     }
 
     D3DPRESENT_PARAMETERS d3dpp = {};
-    d3dpp.Windowed = TRUE;
-    d3dpp.SwapEffect = D3DSWAPEFFECT_COPY;
+    d3dpp.Windowed              = TRUE;
+    d3dpp.SwapEffect            = D3DSWAPEFFECT_COPY;
 
     ComPtr<IDirect3DDevice9Ex> pDevice;
-    if (FAILED(pDirect3D->CreateDeviceEx(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, GetDesktopWindow(),
-        D3DCREATE_SOFTWARE_VERTEXPROCESSING,
-        &d3dpp, nullptr, pDevice.GetAddressOf())))
+    if (FAILED(pDirect3D->CreateDeviceEx(D3DADAPTER_DEFAULT,
+            D3DDEVTYPE_HAL,
+            GetDesktopWindow(),
+            D3DCREATE_SOFTWARE_VERTEXPROCESSING,
+            &d3dpp,
+            nullptr,
+            pDevice.GetAddressOf())))
     {
         printf("ERROR\n");
         return 1;

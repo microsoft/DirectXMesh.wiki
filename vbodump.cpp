@@ -19,17 +19,27 @@
 using namespace DirectX;
 
 //---------------------------------------------------------------------------------
-struct handle_closer { void operator()(HANDLE h) noexcept { if (h) CloseHandle(h); } };
+struct handle_closer
+{
+    void operator()(HANDLE h) noexcept
+    {
+        if (h)
+            CloseHandle(h);
+    }
+};
 
 using ScopedHandle = std::unique_ptr<void, handle_closer>;
 
-inline HANDLE safe_handle(HANDLE h) noexcept { return (h == INVALID_HANDLE_VALUE) ? nullptr : h; }
+inline HANDLE safe_handle(HANDLE h) noexcept
+{
+    return (h == INVALID_HANDLE_VALUE) ? nullptr : h;
+}
 
 //---------------------------------------------------------------------------------
 namespace VBO
 {
 
-#pragma pack(push,1)
+#pragma pack(push, 1)
 
     struct header_t
     {
@@ -48,29 +58,18 @@ namespace VBO
 
     static_assert(sizeof(header_t) == 8, "VBO header size mismatch");
     static_assert(sizeof(vertex_t) == 32, "VBO header size mismatch");
-}; // namespace
+}; // namespace VBO
 
 namespace
 {
-    HRESULT LoadDataFromFile(_In_z_ const wchar_t* fileName,
-        std::unique_ptr<uint8_t[]>& data,
-        size_t& dataSize)
+    HRESULT LoadDataFromFile(_In_z_ const wchar_t* fileName, std::unique_ptr<uint8_t[]>& data, size_t& dataSize)
     {
         // open the file
 #if (_WIN32_WINNT >= 0x0602 /*_WIN32_WINNT_WIN8*/)
-        ScopedHandle hFile(safe_handle(CreateFile2(fileName,
-            GENERIC_READ,
-            FILE_SHARE_READ,
-            OPEN_EXISTING,
-            nullptr)));
+        ScopedHandle hFile(safe_handle(CreateFile2(fileName, GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING, nullptr)));
 #else
-        ScopedHandle hFile(safe_handle(CreateFileW(fileName,
-            GENERIC_READ,
-            FILE_SHARE_READ,
-            nullptr,
-            OPEN_EXISTING,
-            FILE_ATTRIBUTE_NORMAL,
-            nullptr)));
+        ScopedHandle hFile(
+            safe_handle(CreateFileW(fileName, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr)));
 #endif
         if (!hFile)
             return HRESULT_FROM_WIN32(GetLastError());
@@ -118,14 +117,13 @@ namespace
         return S_OK;
     }
 
-
     //---------------------------------------------------------------------------------
-    void DumpVB(const VBO::vertex_t* vb, size_t count, bool full)
+    void DumpVB(VBO::vertex_t const* vb, size_t count, bool full)
     {
         bool ellipsis = false;
 
         size_t lowbound = 5;
-        size_t hibound = (count > 5) ? (count - 5) : 0;
+        size_t hibound  = (count > 5) ? (count - 5) : 0;
 
         wprintf(L"%zu vertices\n", count);
 
@@ -145,30 +143,36 @@ namespace
                 continue;
             }
 
-            wprintf(L"%6zu:\tP:(%f, %f, %f)\n\tN:(%f, %f, %f)\n\tT:(%f, %f)\n", j + 1,
-                double(vptr->position.x), double(vptr->position.y), double(vptr->position.z),
-                double(vptr->normal.x), double(vptr->normal.y), double(vptr->normal.z),
-                double(vptr->textureCoordinate.x), double(vptr->textureCoordinate.y));
+            wprintf(L"%6zu:\tP:(%f, %f, %f)\n\tN:(%f, %f, %f)\n\tT:(%f, %f)\n",
+                j + 1,
+                double(vptr->position.x),
+                double(vptr->position.y),
+                double(vptr->position.z),
+                double(vptr->normal.x),
+                double(vptr->normal.y),
+                double(vptr->normal.z),
+                double(vptr->textureCoordinate.x),
+                double(vptr->textureCoordinate.y));
         }
     }
 
     //---------------------------------------------------------------------------------
     template<typename index_t>
-    void DumpIB(const index_t* ib, size_t count, bool full)
+    void DumpIB(index_t const* ib, size_t count, bool full)
     {
         bool ellipsis = false;
 
         size_t nFaces = count / 3;
 
         size_t lowbound = 5;
-        size_t hibound = (nFaces > 5) ? (nFaces - 5) : 0;
+        size_t hibound  = (nFaces > 5) ? (nFaces - 5) : 0;
 
         wprintf(L"%zu indices (%zu faces)\n", count, nFaces);
 
         if (!full)
             return;
 
-        const index_t* iptr = ib;
+        index_t const* iptr = ib;
         for (size_t j = 0; j < nFaces; ++j, iptr += 3)
         {
             if ((j >= lowbound) && (j < hibound))
@@ -184,7 +188,7 @@ namespace
             wprintf(L"%6zu:\t%u, %u, %u\n", j + 1, *iptr, *(iptr + 1), *(iptr + 2));
         }
     }
-}
+} // namespace
 
 //---------------------------------------------------------------------------------
 int wmain(int argc, wchar_t* argv[])
@@ -212,18 +216,18 @@ int wmain(int argc, wchar_t* argv[])
         }
     }
 
-    size_t dataSize = 0;
+    size_t                     dataSize = 0;
     std::unique_ptr<uint8_t[]> data;
-    HRESULT hr = LoadDataFromFile(argv[1], data, dataSize);
+    HRESULT                    hr = LoadDataFromFile(argv[1], data, dataSize);
     if (FAILED(hr))
     {
         wprintf(L"ERROR: failed to load %s\n", argv[1]);
         return -1;
     }
 
-    const uint8_t* meshData = data.get();
+    uint8_t const* meshData = data.get();
 
-    auto header = reinterpret_cast<const header_t*>(meshData);
+    auto   header   = reinterpret_cast<header_t const*>(meshData);
     size_t usedSize = sizeof(header_t);
 
     if (!header->numVertices || !header->numIndices)
@@ -237,7 +241,7 @@ int wmain(int argc, wchar_t* argv[])
     if (header->numVertices >= UINT16_MAX)
         wprintf(L"WARNING: Contains more vertices than can be addresed by a 16-bit index buffer!\n");
 
-    auto vb = reinterpret_cast<const vertex_t*>(meshData + usedSize);
+    auto vb = reinterpret_cast<vertex_t const*>(meshData + usedSize);
     usedSize += sizeof(vertex_t) * header->numVertices;
 
     if (usedSize > dataSize)
@@ -248,7 +252,7 @@ int wmain(int argc, wchar_t* argv[])
 
     DumpVB(vb, header->numVertices, fulldump);
 
-    auto ib = reinterpret_cast<const uint16_t*>(meshData + usedSize);
+    auto ib = reinterpret_cast<uint16_t const*>(meshData + usedSize);
     usedSize += sizeof(uint16_t) * header->numIndices;
 
     if (usedSize > dataSize)

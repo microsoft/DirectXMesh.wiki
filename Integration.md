@@ -122,6 +122,18 @@ For Xbox One with the *Microsoft GDK with Xbox Extensions* installed:
 
 # CMake
 
+Building from source requires CMake 3.21 or later and uses C++17. The library target advertises C++11 for consumers of the public headers.
+
+The principal build options are:
+
+| Option | Default | Purpose |
+|---|---|---|
+| `BUILD_TOOLS` | `ON` | Build meshconvert; forced off for UWP and Xbox console targets. |
+| `BUILD_DX12` | `ON` | Enable Direct3D 12 input-layout support on Windows; forced on for UWP and Xbox console targets. |
+| `BUILD_SHARED_LIBS` | `OFF` | Build a shared library instead of the default static library. On Windows this builds a DLL. |
+
+For Windows DLL builds, `DIRECTX_MESH_EXPORT` is private to the library target and `DIRECTX_MESH_IMPORT` is propagated to clients that link the CMake target. Do not define either symbol for static-library usage.
+
 You can reference the *DirectXMesh* CMake package using:
 
 ```
@@ -142,8 +154,8 @@ If using ``CMakePresets.json`` set the environment variable ``VCPKG_ROOT`` and a
 
 ```
 "cacheVariables": {
-  CMAKE_TOOLCHAIN_FILE": {
-    value": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+  "CMAKE_TOOLCHAIN_FILE": {
+    "value": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
     "type": "FILEPATH"
   }
 },

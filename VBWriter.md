@@ -95,11 +95,11 @@ Return success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUT
 
 # Exceptions
 
-Most methods in this class are marked `noexcept` and only return `HRESULT` error codes.
+`AddStream`, `Release`, and the move operations are marked `noexcept`.
 
 The constructor can throw a C++ exception in the case of a failed memory allocation.
 
-The `Initialize` and `GetElement` methods makes use of a Standard C++ Library container so may throw C++ exceptions in some cases.
+`Initialize`, the `Write` overloads, and the `GetElement` accessors are not declared `noexcept`. Semantic lookup uses Standard C++ Library strings, so these operations can throw on allocation failure.
 
 # Remarks
 The class does not support input layouts used for instancing.

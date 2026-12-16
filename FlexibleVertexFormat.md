@@ -25,6 +25,8 @@ The functions in this header are in the **FVF** C++ namespace.
 
 * **GetDeclLength**: This returns the length of a Direct3D 9 vertex decl. This function will return 0 if the walking of the decl exceeds ``MAXD3DDECLLENGTH`` (64).
 
+The `ComputeVertexSize` overloads and `GetDeclLength` are `constexpr` as of March 2026, allowing compile-time evaluation for constant inputs.
+
 * **CreateDeclFromFVF**: This computes a Direct3D 9 vertex decl as a vector based on the input FVF code. It returns false on failure (such as an invalid FVF code).
 
 * **CreateInputLayoutFromFVF**: This computes a DirectX11 or DirectX 12 input layout as a vector based on the input FVF code. It returns false on failure (such as an invalid FVF code).
@@ -41,7 +43,7 @@ Returns 0 or *false* on failure.
 
 The majority of these functions are marked `noexcept`, and do not throw C++ exceptions.
 
-The `CreateInputLayoutFromFVF` function makes use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
+The `CreateDeclFromFVF` and `CreateInputLayoutFromFVF` functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 
 # Remarks
 
@@ -80,4 +82,3 @@ The resulting ``il`` vector contains 4 elements:
 { "COLOR",       0, DXGI_FORMAT_B8G8R8A8_UNORM,  0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
 { "TEXCOORD",    0, DXGI_FORMAT_R32G32_FLOAT,    0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
 ```
-

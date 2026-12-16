@@ -67,9 +67,13 @@ The _maxPrims_ value controls the maximum number of primitives per meshlet, and 
 
 For the multisubset versions, the input _subsets_ is data in the same form as [[ComputeSubsets]]. _meshletSubsets_ returns subsets as offsets and counts into the _meshlets_ output array.
 
+Each input subset is a face offset/count pair describing the half-open range `[offset, offset + count)`, which must lie within _nFaces_. Adjacency links outside the current subset are not followed when forming its meshlets.
+
+All vertex indices must be less than _nVerts_. Unlike the face optimizers, this function does not accept all-bits-set unused index markers.
+
 # Returns
 
-Return success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, or ``E_UNEXPECTED``).
+Return success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, or ``E_UNEXPECTED``). Failure codes from internal adjacency generation, including `HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)`, are propagated.
 
 # Exceptions
 
@@ -80,7 +84,7 @@ These functions make use of *Standard C++ Library* containers so can throw C++ e
 # Example
 
 ```cpp
-auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+auto mesh = std::make_unique<DX::WaveFrontReader<uint16_t>>();
 
 if ( FAILED( mesh->Load( L"test.obj" ) ) )
    // Error
@@ -98,7 +102,7 @@ std::vector<MeshletTriangle> primitiveIndices;
 if ( FAILED( ComputeMeshlets( mesh->indices.data(), nFaces,
     pos.get(), nVerts,
     nullptr,
-    meshlets, uniqueVertexIB, primitiveIndices) )
+    meshlets, uniqueVertexIB, primitiveIndices ) ) )
     // Error
 
 auto uniqueVertexIndices = reinterpret_cast<const uint16_t*>(uniqueVertexIB.data());

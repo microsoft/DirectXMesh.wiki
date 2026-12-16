@@ -31,7 +31,9 @@ A _faceRemap_ is an array with _nFaces_ elements that describes how to reorder t
 
 # Returns
 
-Returns success or failure as a `HRESULT` error code (``E_INVALIDARG``, ``E_FAIL``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+Returns success or failure as a `HRESULT` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, or ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``).
+
+An out-of-range, non-unused face remap entry returns `E_UNEXPECTED`.
 
 # Exceptions
 

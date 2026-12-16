@@ -50,7 +50,7 @@ The ``CullData`` structure is defined with the following members:
 # Example
 
 ```cpp
-auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+auto mesh = std::make_unique<DX::WaveFrontReader<uint16_t>>();
 
 if ( FAILED( mesh->Load( L"test.obj" ) ) )
    // Error
@@ -68,7 +68,7 @@ std::vector<MeshletTriangle> primitiveIndices;
 if ( FAILED( ComputeMeshlets( mesh->indices.data(), nFaces,
     pos.get(), nVerts,
     nullptr,
-    meshlets, uniqueVertexIB, primitiveIndices) )
+    meshlets, uniqueVertexIB, primitiveIndices ) ) )
     // Error
 
 auto uniqueVertexIndices = reinterpret_cast<const uint16_t*>(uniqueVertexIB.data());
@@ -77,9 +77,9 @@ size_t vertIndices = uniqueVertexIB.size() / sizeof(uint16_t);
 std::vector<CullData> cull;
 cull.resize(meshlets.size());
 
-if ( FAILED( ComputeCullData(g_fmCubeVerts, 24,
+if ( FAILED( ComputeCullData(pos.get(), nVerts,
     meshlets.data(), meshlets.size(),
     uniqueVertexIndices, vertIndices,
-    primitiveIndices.data(), primitiveIndices.size(), cull.data()) )
+    primitiveIndices.data(), primitiveIndices.size(), cull.data() ) ) )
     // Error
 ```

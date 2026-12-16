@@ -39,6 +39,10 @@ See also [[OptimizeFacesLRU]]
 
 # Parameters
 
+_nVerts_ is the total number of vertices in the mesh, including unused vertices, not the number of indices. It must be nonzero and is used to bounds-check vertex indices.
+
+The `Ex` overloads take an _attributes_ array with _nFaces_ entries and optimize within attribute subsets.
+
 _faceRemap_ is an array describing the reordering, and must have _nFaces_ entries: ``oldLoc = faceRemap[newLoc]``. See [[ReorderIB]] and [[ReorderIBAndAdjacency]] for details.
 
 > Note this matches the D3DXMesh::Optimize method and D3DXOptimizeFaces function definitions of the face remap array.
@@ -55,7 +59,7 @@ _restart_ is a threshold used to control when strips are restarted based. This n
 
 # Returns
 
-Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
 
 # Exceptions
 
@@ -76,12 +80,12 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
 
 Note that ``D3DXOptimizeFaces`` generated adjacency internally, but was low quality as it lacks access to the vertex position. Explicitly generating  with ``GenerateAdjacencyAndPointReps`` and then optimizing faces is more accurate and provides more programmer control.
 
-The *nVerts* parameter was added to these functions in the May 2026 release.
+The *nVerts* parameter was added to all `OptimizeFaces` and `OptimizeFacesEx` overloads in the May 2026 release. This is a breaking change: callers must insert the vertex count between *nFaces* and *adjacency*. Out-of-range vertex indices or adjacency entries encountered during optimization return `E_UNEXPECTED`.
 
 # Example
 
 ```cpp
-auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+auto mesh = std::make_unique<DX::WaveFrontReader<uint16_t>>();
 
 if ( FAILED( mesh->Load( L"test.obj" ) ) )
    // Error

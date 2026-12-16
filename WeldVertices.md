@@ -8,13 +8,13 @@ HRESULT WeldVertices(
     uint16_t* indices, size_t nFaces,
     size_t nVerts, const uint32_t* pointRep,
     uint32_t* vertexRemap,
-    std::function<bool(uint32_t v0, uint32_t v1)> weldTest );
+    std::function<bool __cdecl(uint32_t v0, uint32_t v1)> weldTest );
 
 HRESULT WeldVertices(
     uint32_t* indices, size_t nFaces,
     size_t nVerts, const uint32_t* pointRep,
     uint32_t* vertexRemap,
-    std::function<bool(uint32_t v0, uint32_t v1)> weldTest );
+    std::function<bool __cdecl(uint32_t v0, uint32_t v1)> weldTest );
 ```
 
 # Parameters
@@ -32,6 +32,8 @@ The function returns an ``HRESULT`` value for both success and failure. The valu
 
 Error codes for this function are ``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``.
 
+Out-of-range point representatives return `E_UNEXPECTED`. When applying a weld, non-unused vertex indices are also checked against _nVerts_ and an out-of-range value returns `E_UNEXPECTED`. The index buffer may already be partially modified when an error is returned.
+
 # Exceptions
 
 These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
@@ -43,7 +45,7 @@ It is recommended that after you perform welding that you use [[OptimizeVertices
 # Example
 
 ```cpp
-auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+auto mesh = std::make_unique<DX::WaveFrontReader<uint16_t>>();
 
 if ( FAILED( mesh->Load( L"test.obj" ) ) )
    // Error
@@ -64,6 +66,7 @@ auto newIndices = std::make_unique<uint16_t[]>(nFaces * 3);
 memcpy(newIndices.get(), mesh->indices.data(), sizeof(uint16_t) * nFaces * 3);
 
 if ( FAILED( WeldVertices(newIndices.get(), nFaces, nVerts, preps.get(), nullptr,
+    [&](uint32_t v0, uint32_t v1)
     {
         static const XMVECTORF32 s_Epsilon = { { { 1e-20f, 1e-20f, 1e-20f, 1e-20f } } };
 
@@ -96,9 +99,12 @@ if ( FAILED( OptimizeVertices( newIndices.get(), nFaces, nVerts,
     vertRemap.get(), &trailingUnused ) ) )
    // Error
 
-auto vb = std::make_unique<WaveFrontReader<uint16_t>::Vertex>(nVerts - trailingUnused);
+if ( FAILED( FinalizeIB( newIndices.get(), nFaces, vertRemap.get(), nVerts ) ) )
+   // Error
+
+auto vb = std::make_unique<DX::WaveFrontReader<uint16_t>::Vertex[]>(nVerts - trailingUnused);
 if ( FAILED( CompactVB( mesh->vertices.data(),
-   sizeof(WaveFrontReader<uint16_t>::Vertex),
+   sizeof(DX::WaveFrontReader<uint16_t>::Vertex),
    nVerts, trailingUnused, vertRemap.get(), vb.get() ) ) )
    // Error
 ```

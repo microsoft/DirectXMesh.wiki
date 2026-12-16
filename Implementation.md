@@ -2,6 +2,8 @@
 
 The project includes an `.editorconfig` file which enforces basic editor and formatting conventions. There is a GitHub Action running GitHub's *super-linter* to run editorconfig-checker, yamllint, markdownlint, and other tools.
 
+Source formatting is also checked with clang-format as part the GitHub Super-linter pipeline. See the [README formatting instructions](https://github.com/microsoft/DirectXMesh/blob/main/README.md) for details.
+
 # Compiler conformance
 
 The public headers support C++11/C++14, and the library uses C++11/C++14 features and Standard Library. Command-line tools use C++17 for access to <filesystem> to properly implement long path names. Avoid all use of ``auto_ptr``, ``random_shuffle``, and other deprecated features. The library does not make use of newer C++17 language & library features such as ``string_view``, ``static_assert`` without a message, etc. although that may change in the future. The projects make use of ``/Wall``, ``/permissive-``, ``/Zc:__cplusplus``, and ``/analyze`` to ensure a high-level of C++ conformance.
@@ -32,7 +34,7 @@ Avoid using Windows "portability" types except when dealing directly with Win32 
 
 To provide type-safe bitmask flags, we make use of the ``DEFINE_ENUM_FLAG_OPERATORS`` macro (in winnt.h) to make an enum work as you'd expect for bitmask flags based on recommendations in the [C+ standard](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3485.pdf) under *17.5.2.1.3 Bitmask types*.
 
-The impact to client code is minimal, but mostly means you can't pass a ``0`` literal and must use the defined default value like ``WIC_LOADER_DEFAULT``.
+The impact to client code is minimal, but mostly means you can't pass a ``0`` literal and must use the defined default value like ``CNORM_DEFAULT``.
 
 We generally use ``enum`` rather than ``enum class`` because it simplifies testing the bitflags. For example, the following works with ``enum``:
 
@@ -82,7 +84,7 @@ public:
     VBReader(VBReader const&) = delete;
     VBReader& operator=(VBReader const&) = delete;
 
-    virtual ~VBReader();
+    ~VBReader();
     ...
 
 private:
@@ -135,5 +137,6 @@ For classes, the primary method is to export the whole class via `class DIRECTX_
 Note you do not dllexport `=default` or `=delete` methods.
 
 # Further Reading
+
 [Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)  
 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)

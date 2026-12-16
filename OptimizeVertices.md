@@ -36,7 +36,7 @@ Any 'unused' vertices are eliminated and the extra space is left at the end of t
 # Example
 
 ```cpp
-auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+auto mesh = std::make_unique<DX::WaveFrontReader<uint16_t>>();
 
 if ( FAILED( mesh->Load( L"test.obj" ) ) )
    // Error
@@ -54,7 +54,7 @@ if ( FAILED( GenerateAdjacencyAndPointReps( mesh->indices.data(), nFaces,
    // Error
 
 auto faceRemap = std::make_unique<uint32_t[]>(nFaces);
-if ( FAILED( OptimizeFaces( mesh->indices.data(), nFaces, adj.get(),
+if ( FAILED( OptimizeFaces( mesh->indices.data(), nFaces, nVerts, adj.get(),
    faceRemap.get() ) ) )
    // Error
 
@@ -70,11 +70,10 @@ if ( FAILED( OptimizeVertices( newIndices.get(), nFaces, nVerts, vertRemap.get()
 if ( FAILED( FinalizeIB( newIndices.get(), nFaces, vertRemap.get(), nVerts ) ) )
    // Error
 
-std::unique_ptr<WaveFrontReader<uint16_t>::Vertex> vb(
-   new WaveFrontReader<uint16_t>::Vertex[ nVerts ] );
+auto vb = std::make_unique<DX::WaveFrontReader<uint16_t>::Vertex[]>(nVerts);
 
 if ( FAILED( FinalizeVB( mesh->vertices.data(),
-   sizeof(WaveFrontReader<uint16_t>::Vertex),
+   sizeof(DX::WaveFrontReader<uint16_t>::Vertex),
    nVerts, nullptr, 0, vertRemap.get(), vb.get() ) ) )
    // Error
 ```

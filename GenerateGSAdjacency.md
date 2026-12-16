@@ -29,7 +29,7 @@ These functions are marked `noexcept`, and do not throw C++ exceptions.
 
 # Remarks
 
-These functions assume the triangular mesh description, pointrep, and adjacency are valid. See [[Validate]]
+These functions require valid mesh indices, point representatives, and adjacency. Neighbor face indices other than `uint32_t(-1)` must be less than _nFaces_. Vertex indices and non-unused point representatives encountered during generation are also bounds-checked against _nVerts_; out-of-range values return `E_UNEXPECTED`. See [[Validate]] for checking mesh indices and adjacency before processing.
 
 # Further Reading
 

@@ -7,12 +7,12 @@ Returns a failure ``HRESULT`` if the mesh description is invalid, and optionally
 HRESULT Validate(
    const uint16_t* indices, size_t nFaces, size_t nVerts,
    const uint32_t* adjacency,
-   VALIDATE_FLAGS flags, std::wstring* msgs );
+   VALIDATE_FLAGS flags, std::wstring* msgs = nullptr );
 
 HRESULT Validate(
    const uint32_t* indices, size_t nFaces, size_t nVerts,
    const uint32_t* adjacency,
-   VALIDATE_FLAGS flags, std::wstring* msgs );
+   VALIDATE_FLAGS flags, std::wstring* msgs = nullptr );
 ```
 
 # Parameters
@@ -21,7 +21,7 @@ _flags_: Combination of control flags to indicate what issues to detect.
 * ``VALIDATE_DEFAULT`` is used to detect the most basic problems such as invalid index entries. If _adjacency_ is provided, then that array is also validated.
 * ``VALIDATE_BACKFACING`` is used to detect a duplicate neighbor which usually indicates inconsistent winding order. This requires _adjacency_.
 * ``VALIDATE_BOWTIES`` is used to detect two fans of triangles that use the same vertex, but are not adjacent. This requires _adjacency_.
-* ``VALIDATE_DEGENERATE`` is used to detect degenerate triangles (i.e. 3 points forming only a line or a point). This does not require _adjacency_.
+* ``VALIDATE_DEGENERATE`` detects triangles with repeated vertex indices. It does not test positions for collinearity or coincident vertices with different indices. This does not require _adjacency_.
 * ``VALIDATE_UNUSED`` is used to detect issues with 'unused' triangles such as partial 'unused' faces. If _adjacency_ is provided, it also validates that 'unused' faces are not neighbors of other faces.
 * ``VALIDATE_ASYMMETRIC_ADJ`` is used to check that every neighbor face links back to the original face. This requires _adjacency_.
 
@@ -43,10 +43,16 @@ In most cases these functions will succeed or return a ``HRESULT`` error code.
 
 These functions make use of *Standard C++ Library* containers so can throw C++ exceptions in some cases.
 
+# Remarks
+
+The 2026 validation hardening checks out-of-range neighbor indices before following adjacency links. Bowtie detection skips degenerate and unused faces, including partially unused faces containing any `uint16_t(-1)` or `uint32_t(-1)` index. Use `VALIDATE_UNUSED` to report partially unused faces rather than allowing them to be skipped.
+
+Index and adjacency range checks run before bowtie traversal; an invalid mesh returns `E_FAIL` even when diagnostic messages are requested. These checks do not replace the caller's responsibility to provide buffers of the declared sizes.
+
 # Example
 
 ```cpp
-auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+auto mesh = std::make_unique<DX::WaveFrontReader<uint16_t>>();
 
 if ( FAILED( mesh->Load( L"test.obj" ) ) )
    // Error

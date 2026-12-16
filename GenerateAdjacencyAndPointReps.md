@@ -27,7 +27,7 @@ If both _pointRep_ and _adjacency_ are nullptr, these functions return an error 
 
 # Returns
 
-Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
+Returns success or failure as a ``HRESULT`` error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_UNEXPECTED``, or ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``).
 
 # Exceptions
 
@@ -37,14 +37,14 @@ These functions make use of *Standard C++ Library* containers so can throw C++ e
 
 # Remarks
 
-These functions assume the triangular mesh description is valid. See [[Validate]]
+These functions require a valid triangular mesh description. Out-of-range vertex indices encountered during generation return `E_UNEXPECTED`. See [[Validate]] for checking mesh indices before processing.
 
 # Example
 
 This computes a topological adjacency:
 
 ```cpp
-auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+auto mesh = std::make_unique<DX::WaveFrontReader<uint16_t>>();
 
 if ( FAILED( mesh->Load( L"test.obj" ) ) )
    // Error

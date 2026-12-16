@@ -30,4 +30,4 @@ These functions make use of *Standard C++ Library* containers so can throw C++ e
 
 # Remarks
 
-These functions assume the triangular mesh description and pointreps are valid. See [[Validate]]
+These functions require valid mesh indices and point representatives. Vertex indices and the point-representative values used for a face must be less than _nVerts_; an out-of-range value encountered during conversion returns `E_UNEXPECTED`. [[Validate]] checks mesh indices, but does not validate the point-representative array.

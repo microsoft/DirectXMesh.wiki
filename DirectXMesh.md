@@ -120,7 +120,7 @@ The following standard parameters are used throughout the library:
 
 * **indices**: A 16-bit or 32-bit indexed description of the triangles in a mesh. This must have ``3 * nFaces`` entries, and every group of 3 describes the vertices for a triangle face.
   * This is the index buffer data suited for use with ``D3D1x_PRIMITIVE_TOPOLOGY_TRIANGLELIST``.
-  * An entry of ``-1u`` is reserved as 'unused' (Direct3D interprets this special value as a strip restart). Any face containing one or more ``-1u`` entries is considered an 'unused' face.
+  * The all-bits-set value for the index type (`uint16_t(-1)` or `uint32_t(-1)`) is reserved as 'unused'. Algorithms that support unused faces treat any face containing this value as unused. In particular, [[ComputeMeshlets]] requires valid vertex indices and does not accept this marker.
 
 * **nFaces**: Number of triangular faces in the mesh.
 
@@ -145,6 +145,10 @@ The following standard parameters are used throughout the library:
 # Additional Information
 
 The `DIRECTX_MESH_VERSION` number indicates an API version. `123` would be version `1.2.3` and matches the CMakeLists.txt version value.
+
+## Breaking Change
+
+* **May 2026:** All `OptimizeFaces`, `OptimizeFacesEx`, `OptimizeFacesLRU`, and `OptimizeFacesLRUEx` overloads now require `nVerts` immediately after `nFaces`. Existing callers must supply the total vertex count. Index, adjacency, point-representative, and remap bounds checks were also strengthened; see the individual function pages for error reporting.
 
 [[Integration]]
 

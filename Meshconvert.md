@@ -23,12 +23,18 @@ The file-name parameter indicates the file(s) to convert.
 
 > The command-line parsing uses Windows-style `-` or `/` for options. It also has some POSIX-like behavior: it supports ``--version`` and ``--help`` command-line options, and the use of ``--`` disables further options parsing to support filenames that begin with `-` or `/` characters. There are 'GNU long options' style command-line parameters that use ``--`` as well.
 
+Running `meshconvert` without arguments prints brief usage. Use `meshconvert help`, `meshconvert /?`, or `meshconvert --help` for full help. Since March 2026, `meshconvert feedback` opens the project's GitHub issues page in the default browser. `help` and `feedback` must be the first argument.
+
+# Vertex colors
+
+Since the December 2026 release, OBJ input supports the non-standard `v x y z r g b` extension through [[WaveFrontReader]]. RGB colors are imported with alpha set to 1; positions without explicit colors use white when other positions in the file have colors. The imported colors can be written to SDKMESH or CMO output. `-fc` selects the SDKMESH color encoding; CMO uses its fixed packed color format. VBO and OBJ output do not preserve vertex colors.
+
 # Optional Switches Description
 
 ## File options
 **-r**: Input file names can contain wildcard characters (``?`` or ``*``). If this switch is used, subdirectories are also searched.
 
-**-flist _filename_**, **--file-type _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Does not support providing additional command-line arguments or the use of filename wildcards.
+**-flist _filename_**, **--file-list _filename_**: Uses the provided filename as a text file containing a list of input files (one per line). Ignores lines that begin with ``#`` (used for comments). Wildcards are expanded without recursion; prefix a later entry with `-` to exclude matching files from this list. Does not support providing additional command-line arguments.
 
 **-o _filename_**: specifies output filename which is otherwise generated from the input file name. Use of this switch supports only one input file.
 
@@ -40,9 +46,9 @@ The file-name parameter indicates the file(s) to convert.
 
 ## Normal/Tangent options
 
-**-n**, **--normal-by-angle**: generate normals weighted by angle  
-**-na**, **--normal-by-area**: generate normals weighted by area  
-**-ne**, **--normal-by-equal**: generate normals weighted equally
+**-n**, **--normals-by-angle**: generate normals weighted by angle  
+**-na**, **--normals-by-area**: generate normals weighted by area  
+**-ne**, **--normals-by-equal**: generate normals weighted equally
 
 **-t**, **--tangents**: generate tangents.   
 **-tb**, **--tangent-frame**: generate tangents and bi-tangents (aka bi-normals).
@@ -87,7 +93,7 @@ The file-name parameter indicates the file(s) to convert.
 
 ## Output format options
 
-**-ft _file-type_**, **--file-type _file-type_**: A file type for the output texture. Use one of the following. The default value is ``dds``.
+**-ft _file-type_**, **--file-type _file-type_**: A file type for the output mesh. Use one of the following. The default value is ``sdkmesh``.
   * `sdkmesh`: output an ``SDKMESH`` file (the default)
   * `sdkmesh2`: output an ``SDKMESH`` file with PBR materials
   * `cmo`: output a Visual Studio ``CMO`` file (requires normals, tangents and texture coordinates)

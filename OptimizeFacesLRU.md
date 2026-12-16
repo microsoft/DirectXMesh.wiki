@@ -33,6 +33,10 @@ See also [[OptimizeFaces]]
 
 # Parameters
 
+_nVerts_ is the total number of vertices in the mesh, including unused vertices, not the number of indices. It must be nonzero and is used to bounds-check vertex indices.
+
+The `Ex` overloads take an _attributes_ array with _nFaces_ entries and optimize within attribute subsets.
+
 _faceRemap_ is an array describing the reordering, and must have _nFaces_ entries: ``oldLoc = faceRemap[newLoc]``. See [[ReorderIB]] for details.
 
 > Note this matches the D3DXMesh::Optimize method and D3DXOptimizeFaces function definitions of the face remap array.
@@ -63,12 +67,12 @@ Degenerate and 'unused' faces are skipped by the optimization, so they do not ap
 
 > There are models where the optimization fails to produce a faster ordering. For this reason, you should evaluate the original and optimized models with [[ComputeVertexCacheMissRate]]. If the new model is worse, use the original.
 
-The *nVerts* parameter was added to these functions in the May 2026 release.
+The *nVerts* parameter was added to all `OptimizeFacesLRU` and `OptimizeFacesLRUEx` overloads in the May 2026 release. This is a breaking change: callers must insert the vertex count immediately after *nFaces*. Out-of-range vertex indices encountered during optimization return `E_UNEXPECTED`.
 
 # Example
 
 ```cpp
-auto mesh = std::make_unique<WaveFrontReader<uint16_t>>();
+auto mesh = std::make_unique<DX::WaveFrontReader<uint16_t>>();
 
 if ( FAILED( mesh->Load( L"test.obj" ) ) )
    // Error

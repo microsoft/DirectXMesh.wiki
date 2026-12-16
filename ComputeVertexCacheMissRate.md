@@ -16,7 +16,7 @@ void ComputeVertexCacheMissRate(
 # Parameters
 Pass ``OPTFACES_V_DEFAULT`` as the _cacheSize_ to evaluate the 'device independent' optimization for [[OptimizeFaces]].
 
-The resulting _acmr_ and _atvr_ are returned as out parameters. They are set to -1.f if there was an error with the input values.
+The resulting _acmr_ and _atvr_ are returned as out parameters. They are set to -1.f if there was an error with the input values, including an out-of-range vertex index, or if the scratch allocation fails. All-bits-set unused index entries are skipped.
 
 # Returns
 
@@ -24,7 +24,7 @@ None.
 
 # Exceptions
 
-These functions make use of *Standard C++ Library* containers so can throw C++ exceptions.
+The public functions are not declared `noexcept`.
 
 # Example
 
@@ -51,7 +51,7 @@ uint16_t g_fmCubeIndices16[ 12*3 ] =
 };
 
 float acmr, atvr;
-ComputeVertexCacheMissRate( cubeIndices, 12, 24, OPTFACES_V_DEFAULT, acmr, atvr );
+ComputeVertexCacheMissRate( g_fmCubeIndices16, 12, 24, OPTFACES_V_DEFAULT, acmr, atvr );
 
 // acmr is 2.f, atvr is 1.f
 ```
